@@ -19,7 +19,7 @@ A second app (wellbeing) comes later and will be built and installed the same wa
 - Log an expense in under 5 seconds, in two or three taps.
 - Show a trustworthy daily and weekly "left to spend" figure that adjusts every day.
 - Weekly (Mon–Sun) and monthly (salary-to-salary) tracking.
-- Fun and pretty: a mascot (Pip), pastel tiles, light theme, blue as the main colour.
+- Fun and pretty: Patchy the cat and the yarn world, white background, blue as the main colour.
 - Work fully offline. Data never leaves the phone.
 - Safe to publish as open source.
 
@@ -161,9 +161,11 @@ not change the daily allowance. If the category budgets add up to more than the 
 money, Plan shows a warning.
 
 **Status thresholds** (used for bars and the hero card):
-- on track: under 85% of budget used, or spending at or below pace
-- careful: 85–100%
-- over: above 100%
+- on track: under 85% of that budget used
+- careful: 85% to 100%
+- over: more than 100%
+
+There is no separate "pace" rule.
 
 Each status always shows an icon and a word, never colour alone.
 
@@ -176,8 +178,8 @@ Each status always shows an icon and a word, never colour alone.
   entry dated yesterday. Fixed costs whose day falls between the salary date and today
   are created as already paid, and the onboarding summary lists them so they can be
   unticked.
-- *Leftover when a new salary is logged:* a sheet asks "You have €64 left from last
-  period. Move to savings or add to this month?" Savings is the default, and the choice
+- *Leftover when a new salary is logged:* a sheet asks "You had ₹1,860 left last month.
+  What should Patchy do with it?" (Save it / Spend it) Savings is the default, and the choice
   is remembered as the default for next time. If the period ended in the minus, the sheet
   says so and that amount is subtracted from the new period.
 - *Recurring entries due while the app was closed* are created the next time it opens
@@ -541,14 +543,17 @@ too.
 
 - `entries`: id, type (expense|income), amount (integer cents), categoryId, note, date
   (YYYY-MM-DD), isFixed, isSalary, recurringId?, createdAt, updatedAt
-- `categories`: id, name, emoji, monthlyBudget (cents|null), order, archived
-- `recurring`: id, type, amount, categoryId, note, dayOfMonth, isFixed, active,
-  lastGenerated (YYYY-MM-DD)
-- `periods`: id, startDate, salaryEntryId, plannedEnd, carriedIn (cents),
-  savingsSetAside (cents), closedOn?
-- `settings`: savingsDefault, leftoverDefault, lastBackupAt, onboardingDone
+- `categories`: id, name, icon (icon-set name), color (yarn colour key), monthlyBudget
+  (paise|null), order, archived
+- `recurring`: id, type, amount, categoryId, note, dayOfMonth (1–31, clamped to the
+  month's length), isFixed, active, startDate (YYYY-MM-DD), skippedDates (dates whose
+  generated entry was deleted, so catch-up doesn't recreate them)
+- `periodChoices`: salaryEntryId, leftoverChoice (save|carry). Periods themselves are
+  derived from salary entries (§7); nothing else about a period is stored.
+- `settings`: savingsPerPeriod, leftoverDefault, lastBackupAt, onboardingDone,
+  partyShownFor
 
-Money is stored as integer cents, never floats. The backup file is a versioned JSON of
+Money is stored as integer paise (1/100 rupee), never floats. The backup file is a versioned JSON of
 all stores.
 
 ## 11. Privacy and security
@@ -569,9 +574,11 @@ shared as a package, so each app stays simple to build on its own.
 
 ## 13. Mockups
 
-`design/mockups-v3.html` (chosen, rendered to `mockups-v3-overview.png`); earlier rounds kept: `mockups-v1*`, `mockups.html` (v2), `styles.html` shows Home (week and month), Add
-expense, Activity, Plan, and Salary arrived. Numbers in the mockups are sample data.
-Number format: `€1,234.56`. The amount keypad uses `.` as the decimal key.
+**Final:** `design/mockups-v15.html` (rendered to `mockups-v15-overview.png`), with
+Home in more detail in `mockups-v14-home.html`. Earlier rounds are kept for history.
+Numbers in the mockups are sample data. Number format: Indian grouping, `₹1,24,500.00`
+(no paise shown on Home when the amount is whole). The amount keypad uses `.` as the
+decimal key.
 
 ## 14. Left to the builder
 
