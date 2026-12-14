@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tally — 3 style directions</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#DDE3EC;padding:40px 48px 56px;display:flex;gap:56px;align-items:flex-start;width:1500px;font-family:Nunito,system-ui,sans-serif}
+.col{display:flex;flex-direction:column;gap:22px;align-items:center}
+.cap{font:800 22px Nunito;color:#1B2440}
+.cap small{display:block;font:600 14px Nunito;color:#5E6880;margin-top:2px;text-align:center}
+.phone{width:390px;height:844px;border-radius:54px;position:relative;overflow:hidden;box-shadow:0 0 0 10px #12151C,0 30px 60px rgba(20,30,60,.25);flex:none}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:124px;height:36px;background:#000;border-radius:20px;z-index:50}
+.sb{height:54px;display:flex;align-items:center;justify-content:space-between;padding:6px 34px 0 46px;font:700 17px -apple-system,Inter,sans-serif;position:relative;z-index:5}
+.homeind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#111;z-index:60}
+.n{font-variant-numeric:tabular-nums}
+
+/* ================= A · CANDY ================= */
+.A{background:linear-gradient(180deg,#DDEBFF 0%,#EEF4FF 40%,#F8F6FF 100%);font-family:Nunito}
+.A .pad{padding:0 18px}
+.A .hdr{display:flex;justify-content:space-between;align-items:center;margin:6px 0 16px}
+.A .hdr .d{font:700 14px Nunito;color:#6B7590}
+.A .hdr h1{font:900 30px Nunito;color:#16203A;letter-spacing:-.01em}
+.A .av{width:46px;height:46px;border-radius:16px;background:#fff;display:grid;place-items:center;font-size:24px;box-shadow:0 4px 12px rgba(60,100,200,.12)}
+.A .hero{position:relative;background:#3D8BFF;border-radius:32px;padding:22px 22px 20px;color:#fff;overflow:hidden;box-shadow:0 14px 30px rgba(61,139,255,.35)}
+.A .hero .b1{position:absolute;width:190px;height:190px;border-radius:50%;background:#5FA2FF;right:-50px;top:-70px}
+.A .hero .b2{position:absolute;width:110px;height:110px;border-radius:50%;background:#2F7BEF;right:40px;bottom:-60px}
+.A .hero .spark{position:absolute;right:26px;top:22px;font-size:30px}
+.A .hero .l{font:800 15px Nunito;opacity:.92;position:relative}
+.A .hero .big{font:900 56px/1.05 Nunito;letter-spacing:-.02em;margin:6px 0 2px;position:relative}
+.A .hero .of{font:700 15px Nunito;opacity:.85;position:relative}
+.A .bar{height:16px;border-radius:10px;background:rgba(255,255,255,.28);margin:16px 0 14px;position:relative}
+.A .bar i{position:absolute;left:0;top:0;bottom:0;width:65%;border-radius:10px;background:#fff}
+.A .bar .coin{position:absolute;left:calc(65% - 14px);top:-6px;font-size:24px}
+.A .pill{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.2);border-radius:99px;padding:7px 12px;font:800 13px Nunito;position:relative}
+.A .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.A .tile{border-radius:26px;padding:16px;position:relative}
+.A .wide{grid-column:1/3;background:#fff;box-shadow:0 6px 16px rgba(60,100,200,.08)}
+.A .t-h{display:flex;justify-content:space-between;align-items:baseline}
+.A .t-h b{font:900 17px Nunito;color:#16203A}
+.A .t-h span{font:700 13px Nunito;color:#8A93A8}
+.A .t-big{font:900 26px Nunito;color:#16203A;margin:2px 0 10px}
+.A .t-big span{font:700 14px Nunito;color:#8A93A8}
+.A .days{display:flex;justify-content:space-between;align-items:flex-end;height:72px}
+.A .day{display:flex;flex-direction:column;align-items:center;gap:6px;font:800 12px Nunito;color:#9AA3B8;width:34px}
+.A .day i{display:block;width:26px;border-radius:9px;background:#BCD6FF}
+.A .day.over i{background:#FF8A8A}
+.A .day.now i{background:#3D8BFF}
+.A .day.now{color:#3D8BFF}
+.A .day.f i{background:#EEF2F8;height:8px}
+.A .cat{min-height:150px}
+.A .cat .e{font-size:30px}
+.A .cat .nm{font:900 16px Nunito;color:#16203A;margin-top:8px}
+.A .cat .lf{font:700 13px Nunito;color:#5E6880;margin-top:2px}
+.A .ring{position:absolute;right:14px;top:14px;width:48px;height:48px}
+.A .tabs{position:absolute;left:18px;right:18px;bottom:28px;height:72px;border-radius:28px;background:#fff;box-shadow:0 10px 30px rgba(60,100,200,.16);display:flex;justify-content:space-around;align-items:center}
+.A .tab{font-size:22px;width:52px;height:52px;border-radius:18px;display:grid;place-items:center;filter:grayscale(1);opacity:.55}
+.A .tab.on{background:#E3EEFF;filter:none;opacity:1}
+.A .plus{width:60px;height:60px;border-radius:22px;background:#3D8BFF;color:#fff;display:grid;place-items:center;font:900 34px Nunito;box-shadow:0 8px 18px rgba(61,139,255,.45);margin-top:-6px}
+
+/* ================= B · BOLD POP ================= */
+.B{background:#F4F6FB;font-family:'Bricolage Grotesque'}
+.B .top{position:absolute;left:0;right:0;top:0;height:438px;background:#1E5EFF;border-radius:0 0 44px 44px;overflow:hidden}
+.B .top .c1{position:absolute;width:300px;height:300px;border-radius:50%;border:44px solid #2F6DFF;right:-120px;top:-60px}
+.B .sb{color:#fff}
+.B .in{position:relative;padding:4px 22px 0;color:#fff;z-index:2}
+.B .d{font:500 16px 'Bricolage Grotesque';opacity:.8}
+.B .big{font:800 84px/0.95 'Bricolage Grotesque';letter-spacing:-.045em;margin:16px 0 4px}
+.B .big sup{font-size:40px;vertical-align:28px;letter-spacing:0;margin-right:2px}
+.B .lbl{font:600 19px 'Bricolage Grotesque'}
+.B .lbl span{opacity:.7;font-weight:500}
+.B .sticker{display:inline-block;background:#FFD84A;color:#14182B;font:700 14px 'Bricolage Grotesque';padding:8px 14px;border-radius:14px;transform:rotate(-3deg);margin-top:16px;box-shadow:0 4px 0 #D9AE1A}
+.B .dots{display:flex;justify-content:space-between;margin-top:26px}
+.B .dot{display:flex;flex-direction:column;align-items:center;gap:7px;font:600 13px 'Bricolage Grotesque';color:rgba(255,255,255,.75)}
+.B .dot i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:18px}
+.B .ok i{background:#fff;color:#1E5EFF;font-weight:800}
+.B .bad i{background:#FF6B6B;color:#fff}
+.B .now i{background:#FFD84A;color:#14182B;font:800 12px 'Bricolage Grotesque'}
+.B .now{color:#fff;font-weight:800}
+.B .fut i{border:2px dashed rgba(255,255,255,.45)}
+.B .body{position:absolute;top:410px;left:16px;right:16px}
+.B .card{background:#fff;border-radius:28px;padding:18px;box-shadow:0 10px 24px rgba(20,40,120,.10)}
+.B .card .h{display:flex;justify-content:space-between;font:600 15px 'Bricolage Grotesque';color:#6A7288}
+.B .card .v{font:800 34px 'Bricolage Grotesque';letter-spacing:-.03em;color:#14182B;margin:2px 0 12px}
+.B .card .v span{font:500 16px 'Bricolage Grotesque';color:#6A7288;letter-spacing:0}
+.B .chunk{height:18px;border-radius:10px;background:#E8EDFB;overflow:hidden}
+.B .chunk i{display:block;height:100%;width:44%;background:#1E5EFF;border-radius:10px}
+.B .row{display:flex;gap:10px;margin-top:14px}
+.B .cc{flex:1;border-radius:24px;padding:14px 12px;height:132px;display:flex;flex-direction:column;justify-content:space-between}
+.B .cc .e{font-size:26px}
+.B .cc .nm{font:600 13px 'Bricolage Grotesque';color:#3A4058}
+.B .cc .lf{font:800 22px 'Bricolage Grotesque';letter-spacing:-.02em;color:#14182B}
+.B .cc .lf small{display:block;font:500 12px 'Bricolage Grotesque';color:#5A6078;letter-spacing:0}
+.B .tabs{position:absolute;left:22px;right:22px;bottom:28px;height:68px;border-radius:34px;background:#14182B;display:flex;justify-content:space-around;align-items:center;padding:0 8px;z-index:10}
+.B .tab{color:#8C93AE;width:48px;height:48px;display:grid;place-items:center}
+.B .tab.on{color:#14182B;background:#FFD84A;border-radius:50%}
+.B .tab svg{width:24px;height:24px}
+.B .plus{width:52px;height:52px;border-radius:50%;background:#1E5EFF;color:#fff;display:grid;place-items:center}
+
+/* ================= C · PIP ================= */
+.C{background:linear-gradient(180deg,#BFE0FF 0%,#DDEFFF 45%,#F1F8FF 100%);font-family:Fredoka}
+.C .cloud{position:absolute;background:#fff;border-radius:99px;opacity:.85}
+.C .pad{padding:0 18px;position:relative}
+.C .hdr{display:flex;justify-content:space-between;align-items:center;margin:4px 0 4px}
+.C .hdr .d{font:500 15px Fredoka;color:#4F6A8F}
+.C .hdr h1{font:600 30px Fredoka;color:#14305C}
+.C .streak{background:#fff;border-radius:99px;padding:8px 14px;font:600 16px Fredoka;color:#14305C;box-shadow:0 4px 12px rgba(30,90,180,.12)}
+.C .scene{display:flex;align-items:flex-end;gap:6px;margin:6px 0 0;height:190px;position:relative}
+.C .bubble{position:absolute;left:150px;top:6px;right:0;background:#fff;border-radius:26px;padding:14px 16px;box-shadow:0 8px 20px rgba(30,90,180,.12)}
+.C .bubble::before{content:"";position:absolute;left:-10px;bottom:26px;border:12px solid transparent;border-right-color:#fff;border-left:0}
+.C .bubble .s{font:500 15px Fredoka;color:#4F6A8F}
+.C .bubble .v{font:700 40px/1.1 Fredoka;color:#1F6FFF;letter-spacing:-.01em}
+.C .bubble .t{font:500 15px Fredoka;color:#14305C}
+.C .card{background:#fff;border-radius:30px;padding:18px;margin-top:14px;box-shadow:0 8px 22px rgba(30,90,180,.10)}
+.C .card .h{display:flex;justify-content:space-between;align-items:baseline}
+.C .card .h b{font:600 19px Fredoka;color:#14305C}
+.C .card .h span{font:500 15px Fredoka;color:#4F6A8F}
+.C .coins{display:flex;justify-content:space-between;margin-top:14px}
+.C .coin{display:flex;flex-direction:column;align-items:center;gap:6px;font:500 13px Fredoka;color:#7D93B2}
+.C .coin.now{color:#1F6FFF;font-weight:600}
+.C .brow{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;margin-top:14px}
+.C .brow .e{font-size:24px}
+.C .brow .nm{font:500 16px Fredoka;color:#14305C}
+.C .brow .vv{font:600 15px Fredoka;color:#14305C}
+.C .brow .vv span{color:#7D93B2;font-weight:500}
+.C .thick{grid-column:2/4;height:14px;border-radius:8px;background:#EAF1FB;overflow:hidden;margin-top:-4px}
+.C .thick i{display:block;height:100%;border-radius:8px}
+.C .tag{font:600 12px Fredoka;color:#C66A00;background:#FFF0D6;border-radius:8px;padding:2px 7px;margin-left:6px}
+.C .tabs{position:absolute;left:0;right:0;bottom:0;height:96px;background:#fff;border-radius:30px 30px 0 0;box-shadow:0 -6px 20px rgba(30,90,180,.08);display:flex;justify-content:space-around;align-items:flex-start;padding-top:14px}
+.C .tab{display:flex;flex-direction:column;align-items:center;gap:2px;font:500 12px Fredoka;color:#9AABC4}
+.C .tab .ic{font-size:22px;filter:grayscale(1);opacity:.6}
+.C .tab.on{color:#1F6FFF}
+.C .tab.on .ic{filter:none;opacity:1}
+.C .plus{width:64px;height:64px;border-radius:50%;background:#1F6FFF;color:#fff;display:grid;place-items:center;font:600 36px Fredoka;margin-top:-34px;border:6px solid #fff;box-shadow:0 8px 18px rgba(31,111,255,.35)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="sbar" viewBox="0 0 70 14"><g fill="currentColor"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3.5" width="3" height="9.5" rx="1"/><rect x="15" y="1" width="3" height="12" rx="1"/><path d="M29 3.4a10.5 10.5 0 0 1 14 0l-1.5 1.6a8.3 8.3 0 0 0-11 0zm2.8 3a6.3 6.3 0 0 1 8.4 0l-1.6 1.6a4 4 0 0 0-5.2 0zm2.9 3a2 2 0 0 1 2.6 0L36 11z"/><rect x="48.5" y=".5" width="20" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="50.5" y="2.5" width="14" height="8" rx="2"/></g></symbol>
+  <symbol id="home" viewBox="0 0 24 24" fill="currentColor"><path d="M11.2 3.3a1.3 1.3 0 0 1 1.6 0l7.9 6.3c.3.3.5.7.5 1.1V19a2 2 0 0 1-2 2h-4v-6.2H9V21H5a2 2 0 0 1-2-2v-8.3c0-.4.2-.8.5-1.1z"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.5" cy="17.5" r="1.3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pie" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5v8.5h8.5A8.5 8.5 0 1 1 12 3.5z"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 4.5v15M4.5 12h15"/></symbol>
+  <!-- coin -->
+  <symbol id="coin-ok" viewBox="0 0 40 40"><circle cx="20" cy="21.5" r="17" fill="#E9A700"/><circle cx="20" cy="19" r="17" fill="#FFC93C"/><circle cx="20" cy="19" r="12.5" fill="none" stroke="#F0AE12" stroke-width="2"/><text x="20" y="25" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="16" fill="#C98A00">€</text></symbol>
+  <symbol id="coin-bad" viewBox="0 0 40 40"><circle cx="20" cy="21.5" r="17" fill="#E05656"/><circle cx="20" cy="19" r="17" fill="#FF8080"/><path d="M14 13l12 12M26 13 14 25" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></symbol>
+  <symbol id="coin-now" viewBox="0 0 40 40"><circle cx="20" cy="19" r="16" fill="#fff" stroke="#1F6FFF" stroke-width="3"/><path d="M20 3a16 16 0 0 1 13.9 24H20z" fill="#BFD6FF"/><circle cx="20" cy="19" r="16" fill="none" stroke="#1F6FFF" stroke-width="3"/></symbol>
+  <symbol id="coin-fut" viewBox="0 0 40 40"><circle cx="20" cy="19" r="15.5" fill="none" stroke="#C9D8EE" stroke-width="2.5" stroke-dasharray="4 4"/></symbol>
+</defs></svg>
+
+<!-- ============ A ============ -->
+<div class="col">
+<div class="cap">A · Candy<small>Soft pastels, bubbly rounded font, tiles</small></div>
+<div class="phone A">
+  <div class="island"></div>
+  <div class="sb"><span>9:41</span><svg width="70" height="14" style="color:#111"><use href="#sbar"/></svg></div>
+  <div class="pad">
+    <div class="hdr"><div><div class="d">Thursday, 17 Dec</div><h1>Hey you 👋</h1></div><div class="av">🐷</div></div>
+    <div class="hero">
+      <div class="b1"></div><div class="b2"></div><div class="spark">✨</div>
+      <div class="l">You can still spend today</div>
+      <div class="big n">€23.60</div>
+      <div class="of">of your €36.40 for today</div>
+      <div class="bar"><i></i><span class="coin">🪙</span></div>
+      <div class="pill">🎉 +€1.80 saved from yesterday</div>
+    </div>
+    <div class="grid">
+      <div class="tile wide">
+        <div class="t-h"><b>This week</b><span>14 – 20 Dec</span></div>
+        <div class="t-big n">€135.60 <span>left of €242</span></div>
+        <div class="days">
+          <div class="day"><i style="height:44px"></i>M</div>
+          <div class="day"><i style="height:26px"></i>T</div>
+          <div class="day over"><i style="height:62px"></i>W</div>
+          <div class="day now"><i style="height:18px"></i>T</div>
+          <div class="day f"><i></i>F</div>
+          <div class="day f"><i></i>S</div>
+          <div class="day f"><i></i>S</div>
+        </div>
+      </div>
+      <div class="tile cat" style="background:#FFE7D6">
+        <svg class="ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="#FFD0B0" stroke-width="7"/><circle cx="24" cy="24" r="19" fill="none" stroke="#FF8A3D" stroke-width="7" stroke-linecap="round" stroke-dasharray="81 120" transform="rotate(-90 24 24)"/></svg>
+        <div class="e">🛒</div><div class="nm">Groceries</div><div class="lf">€17.80 left this week</div>
+      </div>
+      <div class="tile cat" style="background:#FFF3BF">
+        <svg class="ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="#FFE68A" stroke-width="7"/><circle cx="24" cy="24" r="19" fill="none" stroke="#E5A800" stroke-width="7" stroke-linecap="round" stroke-dasharray="105 120" transform="rotate(-90 24 24)"/></svg>
+        <div class="e">🍜</div><div class="nm">Eating out</div><div class="lf">Almost there! €3.50 left</div>
+      </div>
+    </div>
+  </div>
+  <div class="tabs">
+    <div class="tab on">🏠</div><div class="tab">📋</div><div class="plus">+</div><div class="tab">🎯</div><div class="tab">⚙️</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+</div>
+
+<!-- ============ B ============ -->
+<div class="col">
+<div class="cap">B · Bold pop<small>Big blue block, huge numbers, stickers</small></div>
+<div class="phone B">
+  <div class="top"><div class="c1"></div></div>
+  <div class="island"></div>
+  <div class="sb"><span>9:41</span><svg width="70" height="14"><use href="#sbar"/></svg></div>
+  <div class="in">
+    <div class="d">Thursday, 17 December</div>
+    <div class="big n"><sup>€</sup>23.60</div>
+    <div class="lbl">left to spend today <span>· of €36.40</span></div>
+    <div class="sticker">✌️ +€1.80 bonus from yesterday</div>
+    <div class="dots">
+      <div class="dot ok"><i>✓</i>M</div>
+      <div class="dot ok"><i>✓</i>T</div>
+      <div class="dot bad"><i>😬</i>W</div>
+      <div class="dot now"><i>NOW</i>T</div>
+      <div class="dot fut"><i></i>F</div>
+      <div class="dot fut"><i></i>S</div>
+      <div class="dot fut"><i></i>S</div>
+    </div>
+  </div>
+  <div class="body">
+    <div class="card">
+      <div class="h"><span>This week</span><span>14 – 20 Dec</span></div>
+      <div class="v n">€135.60 <span>left of €242.20</span></div>
+      <div class="chunk"><i></i></div>
+    </div>
+    <div class="row">
+      <div class="cc" style="background:#C8F1DC"><div class="e">🛒</div><div><div class="nm">Groceries</div><div class="lf n">€17.80<small>left this week</small></div></div></div>
+      <div class="cc" style="background:#FFD9B5"><div class="e">🍜</div><div><div class="nm">Eating out</div><div class="lf n">€3.50<small>almost gone!</small></div></div></div>
+      <div class="cc" style="background:#DDD6FF"><div class="e">🚆</div><div><div class="nm">Transport</div><div class="lf n">€4.20<small>left this week</small></div></div></div>
+    </div>
+  </div>
+  <div class="tabs">
+    <div class="tab on"><svg><use href="#home"/></svg></div>
+    <div class="tab"><svg><use href="#list"/></svg></div>
+    <div class="plus"><svg width="24" height="24"><use href="#plus"/></svg></div>
+    <div class="tab"><svg><use href="#pie"/></svg></div>
+    <div class="tab"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></div>
+  </div>
+  <div class="homeind" style="background:#111"></div>
+</div>
+</div>
+
+<!-- ============ C ============ -->
+<div class="col">
+<div class="cap">C · Pip the coin<small>A cute mascot that cheers you on, coins &amp; streaks</small></div>
+<div class="phone C">
+  <div class="cloud" style="width:120px;height:34px;left:-20px;top:150px"></div>
+  <div class="cloud" style="width:80px;height:26px;left:40px;top:136px"></div>
+  <div class="cloud" style="width:140px;height:38px;right:-40px;top:70px;opacity:.6"></div>
+  <div class="island"></div>
+  <div class="sb"><span>9:41</span><svg width="70" height="14" style="color:#111"><use href="#sbar"/></svg></div>
+  <div class="pad">
+    <div class="hdr"><div><div class="d">Thursday, 17 Dec</div><h1>Hi there!</h1></div><div class="streak">🔥 5 days</div></div>
+    <div class="scene">
+      <!-- Pip -->
+      <svg width="150" height="170" viewBox="0 0 150 170">
+        <ellipse cx="72" cy="162" rx="46" ry="7" fill="#9CC3F2" opacity=".5"/>
+        <path d="M50 150q-4 10 6 10h10q4 0 3-6zM84 150q-4 10 6 10h10q4 0 3-6z" fill="#1857D6"/>
+        <ellipse cx="72" cy="96" rx="58" ry="60" fill="#2F7BFF"/>
+        <ellipse cx="72" cy="104" rx="40" ry="38" fill="#5A98FF"/>
+        <path d="M22 70q-22 -6 -14 -26" stroke="#2F7BFF" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <circle cx="10" cy="40" r="10" fill="#2F7BFF"/>
+        <ellipse cx="50" cy="80" rx="13" ry="15" fill="#fff"/><ellipse cx="94" cy="80" rx="13" ry="15" fill="#fff"/>
+        <circle cx="53" cy="83" r="7.5" fill="#0E1E45"/><circle cx="97" cy="83" r="7.5" fill="#0E1E45"/>
+        <circle cx="56" cy="79" r="2.6" fill="#fff"/><circle cx="100" cy="79" r="2.6" fill="#fff"/>
+        <ellipse cx="36" cy="102" rx="9" ry="5" fill="#FF9BB8" opacity=".8"/><ellipse cx="108" cy="102" rx="9" ry="5" fill="#FF9BB8" opacity=".8"/>
+        <path d="M58 104q14 14 28 0" stroke="#0E1E45" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+        <text x="72" y="140" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="22" fill="#CFE1FF">€</text>
+        <path d="M60 32q12 -22 24 0" stroke="#2F7BFF" stroke-width="10" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div class="bubble">
+        <div class="s">You can still spend</div>
+        <div class="v n">€23.60</div>
+        <div class="t">today. Nice going! 🎉</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="h"><b>Your week</b><span>€135.60 left</span></div>
+      <div class="coins">
+        <div class="coin"><svg width="40" height="40"><use href="#coin-ok"/></svg>Mon</div>
+        <div class="coin"><svg width="40" height="40"><use href="#coin-ok"/></svg>Tue</div>
+        <div class="coin"><svg width="40" height="40"><use href="#coin-bad"/></svg>Wed</div>
+        <div class="coin now"><svg width="40" height="40"><use href="#coin-now"/></svg>Today</div>
+        <div class="coin"><svg width="40" height="40"><use href="#coin-fut"/></svg>Fri</div>
+        <div class="coin"><svg width="40" height="40"><use href="#coin-fut"/></svg>Sat</div>
+        <div class="coin"><svg width="40" height="40"><use href="#coin-fut"/></svg>Sun</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="h"><b>Budgets</b><span>this week</span></div>
+      <div class="brow"><div class="e">🛒</div><div class="nm">Groceries</div><div class="vv n">€38.20 <span>/ €56</span></div><div></div><div class="thick"><i style="width:68%;background:#2F7BFF"></i></div></div>
+      <div class="brow"><div class="e">🍜</div><div class="nm">Eating out<span class="tag">almost!</span></div><div class="vv n">€24.50 <span>/ €28</span></div><div></div><div class="thick"><i style="width:88%;background:#FFA43A"></i></div></div>
+    </div>
+  </div>
+  <div class="tabs">
+    <div class="tab on"><span class="ic">🏠</span>Home</div>
+    <div class="tab"><span class="ic">📋</span>Activity</div>
+    <div class="plus">+</div>
+    <div class="tab"><span class="ic">🎯</span>Plan</div>
+    <div class="tab"><span class="ic">⚙️</span>Settings</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+</div>
+
+</body>
+</html>
