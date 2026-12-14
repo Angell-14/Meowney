@@ -20,6 +20,7 @@ export function App() {
   const store = useStore();
   return (
     <div class="app">
+      <div class="statusbar" aria-hidden="true" />
       {!store.db.persistent && <div class="pad"><div class="banner" role="note">This preview can't save on this device, so changes disappear when you close it.</div></div>}
       <main key={r} class="screen"><Screen /></main>
       {showDock && (

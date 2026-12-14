@@ -11,7 +11,7 @@
 .ob-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .ob-chips .chip-toggle{display:flex;align-items:center;gap:6px;height:40px}
 .ob-bill{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
-.ob-in{border:0;background:#F5F7FB;border-radius:12px;height:40px;padding:0 10px;font:700 15px var(--body);color:var(--ink);min-width:0}
+.ob-in{border:0;background:#F5F7FB;border-radius:12px;height:40px;padding:0 10px;font:700 16px var(--body);color:var(--ink);min-width:0}
 .ob-in.name{flex:1}
 .ob-in.amt{width:84px}
 .ob-in.day{width:44px;text-align:center}

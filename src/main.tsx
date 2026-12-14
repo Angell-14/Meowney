@@ -12,6 +12,9 @@ import { registerSW } from 'virtual:pwa-register';
 
 document.getElementById('sprite')!.innerHTML = sprite;
 
+// iPhone: no pinch-zoom inside the app (Safari's own pinch gesture events).
+for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+
 async function boot() {
   let db: Db;
   try { db = await openDb(); await db.all(); } catch { db = memoryDb(); }

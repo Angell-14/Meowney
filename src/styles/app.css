@@ -55,7 +55,7 @@
 .caret{display:inline-block;width:3px;height:48px;background:var(--blue);vertical-align:-6px;margin-left:3px;border-radius:2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .meta{display:flex;gap:8px}
-.pill-input{flex:1;display:flex;align-items:center;gap:8px;height:46px;border-radius:16px;background:#F5F7FB;padding:0 14px;font:700 15px var(--body);color:var(--ink)}
+.pill-input{flex:1;display:flex;align-items:center;gap:8px;height:46px;border-radius:16px;background:#F5F7FB;padding:0 14px;font:700 16px var(--body);color:var(--ink)}
 .pill-input input{flex:1;min-width:0;border:0;background:none;font:inherit;color:inherit;outline:none}
 .pill-input svg{width:18px;height:18px;color:var(--ink-3);flex:none}
 .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 8px;margin-top:8px}
@@ -69,7 +69,7 @@
 .textbtn.danger{color:var(--red)}
 
 /* lists */
-.search{display:flex;align-items:center;gap:10px;height:48px;border-radius:24px;background:#F3F6FA;padding:0 16px;font:700 15px var(--body);color:var(--ink-3)}
+.search{display:flex;align-items:center;gap:10px;height:48px;border-radius:24px;background:#F3F6FA;padding:0 16px;font:700 16px var(--body);color:var(--ink-3)}
 .search input{flex:1;border:0;background:none;font:inherit;color:var(--ink);outline:none}
 .search svg{width:18px;height:18px;color:var(--ink-3)}
 .filters{display:flex;gap:8px;margin:10px 0 16px;flex-wrap:wrap}
@@ -110,8 +110,14 @@
 .meta .pill-input{min-width:0}.meta{align-items:center}
 .install-tip{margin:8px 0 0;align-items:center}.install-tip span{flex:1}
 
-.dayfix{display:inline-flex;align-items:center;font:700 15px var(--body);color:var(--ink)}
+.dayfix{display:inline-flex;align-items:center;font:700 16px var(--body);color:var(--ink)}
 .dayfix input{width:2.2ch;padding:0;margin:0 1px 0 6px;text-align:right;font:inherit;-moz-appearance:textfield;appearance:textfield}
 .dayfix input::-webkit-outer-spin-button,.dayfix input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 /* with a sheet open, the toast moves to the top so it never covers the sheet's buttons */
 body:has(.sheet-wrap) .toast{bottom:auto;top:calc(14px + var(--safe-top))}
+
+/* iPhone: never zoom. Inputs under 16px make iOS zoom in when tapped, and double-tap zooms too. */
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+input,textarea,select{font-size:max(16px,1em)}
+/* A solid strip under the status bar, so content scrolling up never shows through behind the clock. */
+.statusbar{position:fixed;top:0;left:0;right:0;height:var(--safe-top);background:#fff;z-index:35;pointer-events:none}
