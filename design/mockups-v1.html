@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tally — mockups</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#F4F2EE; --surface:#FFFFFF; --hairline:#E8E4DD; --track:#EFECE6;
+  --ink:#16181B; --ink-2:#5E636B; --ink-3:#9A9EA5;
+  --forest:#163F33; --forest-2:#235A49; --mint:#CFEBDD; --mint-2:#9FD3BA;
+  --good:#13854E; --good-bg:#E3F3EA;
+  --careful:#C77700; --careful-fill:#F2A93B; --careful-bg:#FCF1DC;
+  --over:#C8372D; --over-bg:#FBE6E3;
+  --sans: -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --round: ui-rounded, "SF Pro Rounded", "Inter Display", "Inter", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:#D9D5CE;color:var(--ink);-webkit-font-smoothing:antialiased;padding:48px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
+.label{width:100%;font:600 13px var(--sans);color:#6d6a64;letter-spacing:.06em;text-transform:uppercase;margin-bottom:-36px}
+.phone{width:390px;height:844px;background:var(--bg);border-radius:54px;position:relative;overflow:hidden;box-shadow:0 0 0 10px #111,0 30px 60px rgba(0,0,0,.25);flex:none}
+.num{font-family:var(--round);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+/* status bar */
+.sb{height:54px;display:flex;align-items:center;justify-content:space-between;padding:6px 34px 0 42px;font:600 16px var(--sans)}
+.sb .icons{display:flex;gap:6px;align-items:center}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:124px;height:36px;background:#000;border-radius:20px;z-index:50}
+
+.scroll{position:absolute;top:54px;left:0;right:0;bottom:0;overflow:hidden;padding:0 20px 120px}
+
+/* headers */
+.eyebrow{font:500 13px var(--sans);color:var(--ink-2);margin-top:6px}
+.h1{font:700 30px/1.15 var(--sans);letter-spacing:-.02em;margin:2px 0 14px}
+.toprow{display:flex;justify-content:space-between;align-items:flex-end}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--surface);border:1px solid var(--hairline);display:grid;place-items:center;margin-bottom:16px}
+
+/* hero */
+.hero{background:var(--forest);color:#fff;border-radius:24px;padding:18px 20px 18px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(207,235,221,.16),rgba(207,235,221,0) 70%)}
+.hero .row{display:flex;justify-content:space-between;align-items:center}
+.hero .lbl{font:500 14px var(--sans);color:var(--mint)}
+.chip{font:600 12px var(--sans);padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1);color:#E6F4EC}
+.hero .big{font:600 56px/1 var(--round);letter-spacing:-.035em;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.hero .big small{font-size:30px;letter-spacing:-.02em;opacity:.9}
+.hero .of{font:400 14px var(--sans);color:rgba(255,255,255,.72)}
+.hbar{height:8px;border-radius:99px;background:rgba(255,255,255,.14);margin:16px 0 12px;overflow:hidden}
+.hbar i{display:block;height:100%;border-radius:99px;background:var(--mint)}
+.hero .foot{display:flex;justify-content:space-between;font:500 13px var(--sans);color:rgba(255,255,255,.8)}
+.hero .foot b{color:#fff;font-weight:600}
+.up{color:var(--mint)}
+
+/* segmented */
+.seg{display:flex;background:#E9E6E0;border-radius:12px;padding:3px;margin:18px 0 14px}
+.seg span{flex:1;text-align:center;font:600 14px var(--sans);padding:8px 0;border-radius:9px;color:var(--ink-2)}
+.seg span.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 .5px rgba(0,0,0,.04)}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--hairline);border-radius:20px;padding:16px 16px;margin-bottom:12px}
+.ct{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.ct h3{font:600 17px var(--sans);letter-spacing:-.01em}
+.ct .meta{font:500 13px var(--sans);color:var(--ink-3)}
+.sec{font:600 12px var(--sans);color:var(--ink-3);letter-spacing:.05em;text-transform:uppercase;margin:18px 4px 8px;display:flex;justify-content:space-between}
+.sec a{color:var(--forest-2);text-transform:none;letter-spacing:0;font-size:14px;text-decoration:none}
+.leftline{font:400 15px var(--sans);color:var(--ink-2);margin-bottom:12px}
+.leftline b{font:600 22px var(--round);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+/* week chart */
+.wk{display:flex;gap:10px;height:118px;align-items:flex-end;position:relative;padding-top:8px}
+.wk .ref{position:absolute;left:0;right:0;border-top:1.5px dashed #B9B4AB}
+.wk .ref span{position:absolute;right:0;top:-18px;font:500 11px var(--sans);color:var(--ink-3);background:var(--surface);padding-left:4px}
+.wk .d{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.wk .b{width:100%;max-width:30px;border-radius:6px 6px 3px 3px;background:#3A3D42;position:relative}
+.wk .b.today{background:var(--forest-2)}
+.wk .b.over{background:var(--over)}
+.wk .b.future{background:var(--track);height:6px!important;border-radius:3px}
+.wk .b .v{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font:600 11px var(--round);white-space:nowrap;color:var(--ink)}
+.wk .dl{font:500 12px var(--sans);color:var(--ink-3)}
+.wk .dl.t{color:var(--ink);font-weight:700}
+
+/* budget rows */
+.brow{display:grid;grid-template-columns:40px 1fr auto;gap:0 12px;align-items:center;padding:10px 0}
+.brow+.brow{border-top:1px solid #F1EEE9}
+.emo{width:40px;height:40px;border-radius:12px;background:#F4F2EE;display:grid;place-items:center;font-size:20px}
+.bn{font:500 15px var(--sans)}
+.bv{font:500 14px var(--round);color:var(--ink-2);text-align:right;font-variant-numeric:tabular-nums}
+.bv b{color:var(--ink);font-weight:600}
+.bbar{grid-column:2/4;height:6px;border-radius:99px;background:var(--track);margin-top:8px;overflow:hidden}
+.bbar i{display:block;height:100%;border-radius:99px;background:#3A3D42}
+.bbar i.careful{background:var(--careful-fill)}
+.bbar i.over{background:var(--over)}
+.status{display:inline-flex;align-items:center;gap:4px;font:600 12px var(--sans);padding:2px 7px;border-radius:99px;margin-left:6px;vertical-align:1px}
+.status.careful{color:var(--careful);background:var(--careful-bg)}
+.status.over{color:var(--over);background:var(--over-bg)}
+.status.good{color:var(--good);background:var(--good-bg)}
+
+/* list rows */
+.lrow{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:9px 0}
+.lrow+.lrow{border-top:1px solid #F1EEE9}
+.lt{font:500 15px var(--sans)}
+.ls{font:400 13px var(--sans);color:var(--ink-3);margin-top:1px}
+.la{font:600 15px var(--round);font-variant-numeric:tabular-nums;text-align:right}
+.la.inc{color:var(--good)}
+.la small{display:block;font:400 12px var(--sans);color:var(--ink-3);margin-top:1px}
+
+/* tab bar */
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:88px;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border-top:1px solid var(--hairline);display:flex;justify-content:space-around;padding:8px 10px 0;z-index:20}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font:500 10.5px var(--sans);color:var(--ink-3);width:64px}
+.tab.on{color:var(--ink)}
+.tab svg{width:26px;height:26px}
+.fab{width:56px;height:56px;border-radius:50%;background:var(--forest);display:grid;place-items:center;margin-top:-22px;box-shadow:0 8px 20px rgba(22,63,51,.35),0 0 0 5px var(--bg)}
+.homeind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#111;z-index:60}
+
+/* month */
+.split{display:flex;height:10px;gap:2px;margin:12px 0 14px}
+.split i{border-radius:99px}
+.wf{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;padding:7px 0;font:400 15px var(--sans)}
+.wf .dot{width:10px;height:10px;border-radius:3px}
+.wf .v{font:500 15px var(--round);font-variant-numeric:tabular-nums}
+.wf.total{border-top:1px solid var(--hairline);margin-top:4px;padding-top:12px;font-weight:600}
+.wf.total .v{font-weight:700;font-size:17px}
+.mchart{display:flex;gap:12px;align-items:flex-end;height:120px;margin-top:22px}
+.mchart .c{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.mchart .b{width:100%;max-width:34px;border-radius:6px 6px 3px 3px;background:#D6D2CA}
+.mchart .b.cur{background:var(--forest-2)}
+.mchart .l{font:500 12px var(--sans);color:var(--ink-3)}
+.mchart .l.t{color:var(--ink);font-weight:700}
+.mchart .v{font:600 11px var(--round);color:var(--ink-2)}
+.stat2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.stat2 .card{margin:0;padding:14px}
+.stat2 .k{font:500 13px var(--sans);color:var(--ink-2)}
+.stat2 .n{font:600 22px var(--round);letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.stat2 .s{font:400 12px var(--sans);color:var(--ink-3);margin-top:2px}
+
+/* sheet */
+.dim{position:absolute;inset:0;background:rgba(20,22,25,.38);z-index:30}
+.sheet{position:absolute;left:0;right:0;bottom:0;top:58px;background:var(--surface);border-radius:28px 28px 0 0;z-index:40;padding:8px 20px 0;display:flex;flex-direction:column}
+.grab{width:38px;height:5px;border-radius:3px;background:#DDD9D2;margin:0 auto 10px}
+.shead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.shead .x{width:32px;height:32px;border-radius:50%;background:#F2EFEA;display:grid;place-items:center}
+.pill2{display:flex;background:#F2EFEA;border-radius:10px;padding:3px}
+.pill2 span{font:600 14px var(--sans);padding:6px 16px;border-radius:8px;color:var(--ink-2)}
+.pill2 span.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.amt{text-align:center;margin:14px 0 4px;font:600 64px/1 var(--round);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.amt .cur{font-size:34px;color:var(--ink-3);vertical-align:16px;margin-right:4px;letter-spacing:0}
+.amt .caret{display:inline-block;width:3px;height:52px;background:var(--forest-2);vertical-align:-6px;margin-left:3px;border-radius:2px}
+.after{text-align:center;font:500 13px var(--sans);color:var(--ink-2);margin-bottom:14px}
+.after b{color:var(--good);font-weight:600}
+.fields{display:flex;gap:8px;margin-bottom:14px}
+.field{flex:1;display:flex;align-items:center;gap:8px;background:#F5F3EF;border-radius:12px;padding:0 12px;height:42px;font:400 15px var(--sans);color:var(--ink)}
+.field.date{flex:none;font-weight:500}
+.field .ph{color:var(--ink-3)}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 4px;margin-bottom:12px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:5px;font:500 11.5px var(--sans);color:var(--ink-2)}
+.cat .e{width:48px;height:48px;border-radius:15px;background:#F4F2EE;display:grid;place-items:center;font-size:23px;border:2px solid transparent}
+.cat.on .e{background:var(--good-bg);border-color:var(--forest-2)}
+.cat.on{color:var(--ink);font-weight:600}
+.sugg{display:flex;gap:6px;margin-bottom:12px;overflow:hidden}
+.sugg span{flex:none;font:500 13px var(--sans);padding:7px 11px;border-radius:99px;border:1px solid var(--hairline);color:var(--ink-2);white-space:nowrap}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto}
+.key{height:58px;border-radius:12px;display:grid;place-items:center;font:500 24px var(--round);background:#F5F3EF}
+.save{height:54px;border-radius:16px;background:var(--ink);color:#fff;font:600 17px var(--sans);display:grid;place-items:center;margin:10px 0 34px}
+.save.forest{background:var(--forest)}
+
+/* activity */
+.search{display:flex;align-items:center;gap:8px;height:40px;border-radius:12px;background:#E9E6E0;padding:0 12px;color:var(--ink-3);font:400 16px var(--sans);margin-bottom:12px}
+.chips{display:flex;gap:8px;margin-bottom:6px}
+.chips span{font:600 13px var(--sans);padding:7px 14px;border-radius:99px;background:var(--surface);border:1px solid var(--hairline);color:var(--ink-2)}
+.chips span.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.dayh{display:flex;justify-content:space-between;font:600 13px var(--sans);color:var(--ink-2);margin:16px 4px 6px}
+.dayh .num{color:var(--ink-3);font-weight:500}
+.card.list{padding:4px 16px}
+.tag{font:600 10.5px var(--sans);color:var(--ink-3);border:1px solid var(--hairline);border-radius:5px;padding:1px 5px;margin-left:6px;letter-spacing:.02em;vertical-align:1px}
+
+/* plan */
+.rrow{display:grid;grid-template-columns:1fr auto 16px;gap:8px;align-items:center;padding:11px 0;font:400 15px var(--sans)}
+.rrow+.rrow{border-top:1px solid #F1EEE9}
+.rrow .d{font:400 13px var(--sans);color:var(--ink-3)}
+.rrow .v{font:500 15px var(--round);font-variant-numeric:tabular-nums}
+
+/* salary sheet */
+.opt{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1.5px solid var(--hairline);border-radius:16px;margin-bottom:10px}
+.opt.on{border-color:var(--forest-2);background:#F6FBF8}
+.radio{width:22px;height:22px;border-radius:50%;border:2px solid #CFCAC1;flex:none;margin-top:1px}
+.opt.on .radio{border:7px solid var(--forest-2)}
+.opt .t{font:600 15px var(--sans)}
+.opt .s{font:400 13px var(--sans);color:var(--ink-2);margin-top:2px}
+.preview{background:var(--forest);color:#fff;border-radius:18px;padding:16px 18px;margin-top:6px}
+.preview .k{font:500 13px var(--sans);color:var(--mint)}
+.preview .n{font:600 34px var(--round);letter-spacing:-.03em;margin-top:2px}
+.preview .s{font:400 13px var(--sans);color:rgba(255,255,255,.75);margin-top:2px}
+</style>
+</head>
+<body>
+
+<!-- ICON DEFS -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M8.5 6.5h11M8.5 12h11M8.5 17.5h11"/><circle cx="4.5" cy="6.5" r=".9" fill="currentColor"/><circle cx="4.5" cy="12" r=".9" fill="currentColor"/><circle cx="4.5" cy="17.5" r=".9" fill="currentColor"/></symbol>
+    <symbol id="i-plan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6 6"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h8"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 1.9 20.5h20.2zm-1 6h2v5.5h-2zm0 7.3h2v2h-2z"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l3 3-3 3"/><path d="M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3"/><path d="M20 13v2a3 3 0 0 1-3 3H4"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 6H9l-6 6 6 6h12z"/><path d="m16 9.5-5 5M11 9.5l5 5"/></symbol>
+    <symbol id="i-sb" viewBox="0 0 70 14"><g fill="#111"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3.5" width="3" height="9.5" rx="1"/><rect x="15" y="1" width="3" height="12" rx="1"/><path d="M29 3.4a10.5 10.5 0 0 1 14 0l-1.5 1.6a8.3 8.3 0 0 0-11 0zm2.8 3a6.3 6.3 0 0 1 8.4 0l-1.6 1.6a4 4 0 0 0-5.2 0zm2.9 3a2 2 0 0 1 2.6 0L36 11z"/><rect x="48.5" y=".5" width="20" height="12" rx="3.5" fill="none" stroke="#111" opacity=".4"/><rect x="50.5" y="2.5" width="14" height="8" rx="2"/><rect x="69.5" y="4.5" width="1" height="4" rx=".5" opacity=".4"/></g></symbol>
+  </defs>
+</svg>
+
+<div class="label">Tally — finance app mockups · light theme</div>
+
+<!-- ============ 1. HOME · WEEK ============ -->
+<div class="phone" id="s1">
+  <div class="island"></div>
+  <div class="sb"><span>9:41</span><svg width="70" height="14"><use href="#i-sb"/></svg></div>
+  <div class="scroll">
+    <div class="toprow">
+      <div><div class="eyebrow">Thursday, 17 December</div><div class="h1">Today</div></div>
+    </div>
+
+    <div class="hero">
+      <div class="row"><span class="lbl">Left to spend today</span><span class="chip">Day 16 of 35</span></div>
+      <div class="big">€23<small>.60</small></div>
+      <div class="of">of your €36.40 daily budget</div>
+      <div class="hbar"><i style="width:35%"></i></div>
+      <div class="foot"><span>Spent today <b class="num">€12.80</b></span><span class="up">+€1.80 saved yesterday</span></div>
+    </div>
+
+    <div class="seg"><span class="on">This week</span><span>This month</span></div>
+
+    <div class="card">
+      <div class="ct"><h3>Mon 14 – Sun 20 Dec</h3><span class="meta">Week 51</span></div>
+      <div class="leftline"><b>€135.60</b> left of €242.20</div>
+      <div class="wk">
+        <div class="ref" style="bottom:calc(18px + 34.6/45*82px)"><span>€34.60/day</span></div>
+        <div class="d"><div class="b" style="height:calc(31.2/45*82px)"></div><span class="dl">M</span></div>
+        <div class="d"><div class="b" style="height:calc(18.5/45*82px)"></div><span class="dl">T</span></div>
+        <div class="d"><div class="b over" style="height:calc(44.1/45*82px)"><span class="v">€44.10</span></div><span class="dl">W</span></div>
+        <div class="d"><div class="b today" style="height:calc(12.8/45*82px)"><span class="v">€12.80</span></div><span class="dl t">T</span></div>
+        <div class="d"><div class="b future"></div><span class="dl">F</span></div>
+        <div class="d"><div class="b future"></div><span class="dl">S</span></div>
+        <div class="d"><div class="b future"></div><span class="dl">S</span></div>
+      </div>
+    </div>
+
+    <div class="sec"><span>Budgets this week</span><a>Edit</a></div>
+    <div class="card" style="padding:6px 16px">
+      <div class="brow"><div class="emo">🛒</div><div class="bn">Groceries</div><div class="bv"><b>€38.20</b> / €56</div><div class="bbar"><i style="width:68%"></i></div></div>
+      <div class="brow"><div class="emo">🍜</div><div class="bn">Eating out <span class="status careful"><svg width="11" height="11"><use href="#i-warn"/></svg>Careful</span></div><div class="bv"><b>€24.50</b> / €28</div><div class="bbar"><i class="careful" style="width:88%"></i></div></div>
+      <div class="brow"><div class="emo">🚆</div><div class="bn">Transport</div><div class="bv"><b>€9.80</b> / €14</div><div class="bbar"><i style="width:70%"></i></div></div>
+    </div>
+  </div>
+
+  <div class="tabbar">
+    <div class="tab on"><svg><use href="#i-home"/></svg>Home</div>
+    <div class="tab"><svg><use href="#i-list"/></svg>Activity</div>
+    <div class="tab"><div class="fab"><svg width="26" height="26" style="color:#fff"><use href="#i-plus"/></svg></div></div>
+    <div class="tab"><svg><use href="#i-plan"/></svg>Plan</div>
+    <div class="tab"><svg><use href="#i-gear"/></svg>Settings</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+
+<!-- ============ 2. HOME · MONTH (scrolled) ============ -->
+<div class="phone" id="s2">
+  <div class="island"></div>
+  <div class="sb"><span>9:41</span><svg width="70" height="14"><use href="#i-sb"/></svg></div>
+  <div class="scroll">
+    <div class="seg" style="margin-top:8px"><span>This week</span><span class="on">This month</span></div>
+
+    <div class="card">
+      <div class="ct"><h3>Salary period</h3><span class="meta">2 Dec – 5 Jan</span></div>
+      <div class="leftline"><b>€702.40</b> left of €1,186.01</div>
+      <div class="split" aria-hidden="true">
+        <i style="flex:483.6;background:#3A3D42"></i>
+        <i style="flex:702.4;background:var(--track)"></i>
+      </div>
+      <div style="display:flex;justify-content:space-between;font:500 13px var(--sans);color:var(--ink-2)"><span>Spent <b class="num" style="color:var(--ink)">€483.60</b></span><span>19 days left <span class="status good">✓ On track</span></span></div>
+    </div>
+
+    <div class="stat2">
+      <div class="card"><div class="k">Income</div><div class="n" style="color:var(--good)">€2,480</div><div class="s">Salary · 2 Dec</div></div>
+      <div class="card"><div class="k">Fixed costs</div><div class="n">€993.99</div><div class="s">5 of 6 paid</div></div>
+    </div>
+
+    <div class="card">
+      <div class="ct"><h3>Spending per month</h3><span class="meta">Last 6</span></div>
+      <div class="mchart">
+        <div class="c"><span class="v">€1,042</span><div class="b" style="height:calc(1042/1300*80px)"></div><span class="l">Jul</span></div>
+        <div class="c"><span class="v">€1,215</span><div class="b" style="height:calc(1215/1300*80px)"></div><span class="l">Aug</span></div>
+        <div class="c"><span class="v">€980</span><div class="b" style="height:calc(980/1300*80px)"></div><span class="l">Sep</span></div>
+        <div class="c"><span class="v">€1,130</span><div class="b" style="height:calc(1130/1300*80px)"></div><span class="l">Oct</span></div>
+        <div class="c"><span class="v">€1,064</span><div class="b" style="height:calc(1064/1300*80px)"></div><span class="l">Nov</span></div>
+        <div class="c"><span class="v" style="color:var(--forest-2)">€484</span><div class="b cur" style="height:calc(484/1300*80px)"></div><span class="l t">Dec</span></div>
+      </div>
+    </div>
+
+    <div class="sec"><span>Coming up</span><a>See all</a></div>
+    <div class="card" style="padding:4px 16px">
+      <div class="lrow"><div class="emo">📺</div><div><div class="lt">Netflix</div><div class="ls">Sat, 19 Dec · fixed</div></div><div class="la">€13.99</div></div>
+      <div class="lrow"><div class="emo">🏠</div><div><div class="lt">Rent</div><div class="ls">Fri, 1 Jan · fixed</div></div><div class="la">€850.00</div></div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab on"><svg><use href="#i-home"/></svg>Home</div>
+    <div class="tab"><svg><use href="#i-list"/></svg>Activity</div>
+    <div class="tab"><div class="fab"><svg width="26" height="26" style="color:#fff"><use href="#i-plus"/></svg></div></div>
+    <div class="tab"><svg><use href="#i-plan"/></svg>Plan</div>
+    <div class="tab"><svg><use href="#i-gear"/></svg>Settings</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+
+<!-- ============ 3. ADD EXPENSE ============ -->
+<div class="phone" id="s3">
+  <div class="island"></div>
+  <div class="sb" style="color:#fff"><span>9:41</span><svg width="70" height="14" style="filter:invert(1)"><use href="#i-sb"/></svg></div>
+  <div class="dim"></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="shead">
+      <div class="x"><svg width="16" height="16"><use href="#i-x"/></svg></div>
+      <div class="pill2"><span class="on">Expense</span><span>Income</span></div>
+      <div style="width:32px"></div>
+    </div>
+    <div class="amt"><span class="cur">€</span>12.80<span class="caret"></span></div>
+    <div class="after">Left today after this: <b class="num">€10.80</b></div>
+    <div class="fields">
+      <div class="field"><svg width="18" height="18" style="color:var(--ink-3)"><use href="#i-note"/></svg>REWE</div>
+      <div class="field date"><svg width="18" height="18" style="color:var(--ink-3)"><use href="#i-cal"/></svg>Today</div>
+    </div>
+    <div class="cats">
+      <div class="cat on"><div class="e">🛒</div>Groceries</div>
+      <div class="cat"><div class="e">🍜</div>Eating out</div>
+      <div class="cat"><div class="e">🚆</div>Transport</div>
+      <div class="cat"><div class="e">🛍️</div>Shopping</div>
+      <div class="cat"><div class="e">🎉</div>Fun</div>
+      <div class="cat"><div class="e">💊</div>Health</div>
+      <div class="cat"><div class="e">☕</div>Coffee</div>
+      <div class="cat"><div class="e">🎁</div>Gifts</div>
+      <div class="cat"><div class="e">🏠</div>Home</div>
+      <div class="cat"><div class="e" style="font-size:18px;color:var(--ink-3)">•••</div>More</div>
+    </div>
+    <div class="sugg"><span>↺ REWE · Groceries</span><span>↺ Coffee · €4.20</span><span>↺ Lidl · Groceries</span></div>
+    <div class="keys">
+      <div class="key">1</div><div class="key">2</div><div class="key">3</div>
+      <div class="key">4</div><div class="key">5</div><div class="key">6</div>
+      <div class="key">7</div><div class="key">8</div><div class="key">9</div>
+      <div class="key">.</div><div class="key">0</div><div class="key"><svg width="26" height="26"><use href="#i-back"/></svg></div>
+    </div>
+    <div class="save">Add expense</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+
+<!-- ============ 4. ACTIVITY ============ -->
+<div class="phone" id="s4">
+  <div class="island"></div>
+  <div class="sb"><span>9:41</span><svg width="70" height="14"><use href="#i-sb"/></svg></div>
+  <div class="scroll">
+    <div class="h1" style="margin-top:8px">Activity</div>
+    <div class="search"><svg width="18" height="18"><use href="#i-search"/></svg>Search shops, notes, categories</div>
+    <div class="chips"><span class="on">All</span><span>Expenses</span><span>Income</span><span>Fixed</span></div>
+
+    <div class="dayh"><span>Today</span><span class="num">−€12.80</span></div>
+    <div class="card list">
+      <div class="lrow"><div class="emo">🛒</div><div><div class="lt">REWE</div><div class="ls">Groceries</div></div><div class="la">−€12.80</div></div>
+    </div>
+
+    <div class="dayh"><span>Wednesday, 16 Dec</span><span class="num">−€44.10</span></div>
+    <div class="card list">
+      <div class="lrow"><div class="emo">🍜</div><div><div class="lt">Ramen with Lea</div><div class="ls">Eating out</div></div><div class="la">−€24.50</div></div>
+      <div class="lrow"><div class="emo">🛍️</div><div><div class="lt">Socks &amp; scarf</div><div class="ls">Shopping</div></div><div class="la">−€15.40</div></div>
+      <div class="lrow"><div class="emo">☕</div><div><div class="lt">Coffee</div><div class="ls">Coffee</div></div><div class="la">−€4.20</div></div>
+    </div>
+
+    <div class="dayh"><span>Tuesday, 15 Dec</span><span class="num">−€38.50</span></div>
+    <div class="card list">
+      <div class="lrow"><div class="emo">📱</div><div><div class="lt">Phone plan <span class="tag">FIXED</span></div><div class="ls">Bills</div></div><div class="la">−€20.00</div></div>
+      <div class="lrow"><div class="emo">🛒</div><div><div class="lt">Lidl</div><div class="ls">Groceries</div></div><div class="la">−€18.50</div></div>
+    </div>
+
+    <div class="dayh"><span>Monday, 14 Dec</span><span class="num">−€31.20</span></div>
+    <div class="card list">
+      <div class="lrow"><div class="emo">🚆</div><div><div class="lt">Deutschlandticket top-up</div><div class="ls">Transport</div></div><div class="la">−€9.80</div></div>
+      <div class="lrow"><div class="emo">🛒</div><div><div class="lt">Edeka</div><div class="ls">Groceries</div></div><div class="la">−€6.90</div></div>
+      <div class="lrow"><div class="emo">🍜</div><div><div class="lt">Lunch</div><div class="ls">Eating out</div></div><div class="la">−€14.50</div></div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><svg><use href="#i-home"/></svg>Home</div>
+    <div class="tab on"><svg><use href="#i-list"/></svg>Activity</div>
+    <div class="tab"><div class="fab"><svg width="26" height="26" style="color:#fff"><use href="#i-plus"/></svg></div></div>
+    <div class="tab"><svg><use href="#i-plan"/></svg>Plan</div>
+    <div class="tab"><svg><use href="#i-gear"/></svg>Settings</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+
+<!-- ============ 5. PLAN ============ -->
+<div class="phone" id="s5">
+  <div class="island"></div>
+  <div class="sb"><span>9:41</span><svg width="70" height="14"><use href="#i-sb"/></svg></div>
+  <div class="scroll">
+    <div class="h1" style="margin-top:8px;margin-bottom:2px">Plan</div>
+    <div class="eyebrow" style="margin:0 0 14px">Salary period · 2 Dec – 5 Jan · 35 days</div>
+
+    <div class="card">
+      <div class="ct"><h3>How your salary is split</h3></div>
+      <div class="split">
+        <i style="flex:993.99;background:#3A3D42"></i>
+        <i style="flex:300;background:var(--mint-2)"></i>
+        <i style="flex:1186;background:var(--forest-2)"></i>
+      </div>
+      <div class="wf"><span></span><span>Salary</span><span class="v">€2,480.00</span></div>
+      <div class="wf"><span class="dot" style="background:#3A3D42"></span><span>Fixed costs</span><span class="v">−€993.99</span></div>
+      <div class="wf"><span class="dot" style="background:var(--mint-2)"></span><span>Savings</span><span class="v">−€300.00</span></div>
+      <div class="wf total"><span class="dot" style="background:var(--forest-2)"></span><span>Spending money</span><span class="v">€1,186.01</span></div>
+      <div style="font:400 13px var(--sans);color:var(--ink-2);margin-top:6px">≈ <b class="num" style="color:var(--ink)">€33.90</b> a day · <b class="num" style="color:var(--ink)">€237</b> a week</div>
+    </div>
+
+    <div class="sec"><span>Fixed costs · monthly</span><a>+ Add</a></div>
+    <div class="card" style="padding:2px 16px">
+      <div class="rrow"><div>🏠 Rent <div class="d">1st of month</div></div><span class="v">€850.00</span><svg width="14" height="14" style="color:var(--ink-3)"><use href="#i-chev"/></svg></div>
+      <div class="rrow"><div>🛡️ Insurance <div class="d">1st of month</div></div><span class="v">€45.00</span><svg width="14" height="14" style="color:var(--ink-3)"><use href="#i-chev"/></svg></div>
+      <div class="rrow"><div>🌐 Internet <div class="d">3rd of month</div></div><span class="v">€35.00</span><svg width="14" height="14" style="color:var(--ink-3)"><use href="#i-chev"/></svg></div>
+      <div class="rrow"><div>🏋️ Gym <div class="d">1st of month</div></div><span class="v">€30.00</span><svg width="14" height="14" style="color:var(--ink-3)"><use href="#i-chev"/></svg></div>
+      <div class="rrow"><div>📱 Phone <div class="d">15th of month</div></div><span class="v">€20.00</span><svg width="14" height="14" style="color:var(--ink-3)"><use href="#i-chev"/></svg></div>
+      <div class="rrow"><div>📺 Netflix <div class="d">19th of month</div></div><span class="v">€13.99</span><svg width="14" height="14" style="color:var(--ink-3)"><use href="#i-chev"/></svg></div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><svg><use href="#i-home"/></svg>Home</div>
+    <div class="tab"><svg><use href="#i-list"/></svg>Activity</div>
+    <div class="tab"><div class="fab"><svg width="26" height="26" style="color:#fff"><use href="#i-plus"/></svg></div></div>
+    <div class="tab on"><svg><use href="#i-plan"/></svg>Plan</div>
+    <div class="tab"><svg><use href="#i-gear"/></svg>Settings</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+
+<!-- ============ 6. SALARY ARRIVED ============ -->
+<div class="phone" id="s6">
+  <div class="island"></div>
+  <div class="sb" style="color:#fff"><span>9:41</span><svg width="70" height="14" style="filter:invert(1)"><use href="#i-sb"/></svg></div>
+  <div class="dim"></div>
+  <div class="sheet" style="top:250px">
+    <div class="grab"></div>
+    <div class="shead"><div style="width:32px"></div><span style="font:600 17px var(--sans)">Salary arrived</span><div class="x"><svg width="16" height="16"><use href="#i-x"/></svg></div></div>
+    <div class="amt" style="font-size:52px;margin-top:18px"><span class="cur" style="font-size:28px;vertical-align:12px">€</span>2,480.00</div>
+    <div class="after" style="margin-bottom:18px">Received <b style="color:var(--ink)">today, Mon 4 Jan</b> · Edit</div>
+
+    <div class="sec" style="margin-top:0">You have €64.20 left from last period</div>
+    <div class="opt on"><div class="radio"></div><div><div class="t">Move to savings</div><div class="s">Keeps this month's budget clean</div></div></div>
+    <div class="opt"><div class="radio"></div><div><div class="t">Add to this month</div><div class="s">+€1.95 to your daily budget</div></div></div>
+
+    <div class="preview">
+      <div class="k">Your new daily budget</div>
+      <div class="n">€35.70</div>
+      <div class="s">for 33 days, until Fri 5 Feb · €250 a week</div>
+    </div>
+    <div class="save forest" style="margin-top:auto">Start new period</div>
+  </div>
+  <div class="homeind"></div>
+</div>
+
+</body>
+</html>

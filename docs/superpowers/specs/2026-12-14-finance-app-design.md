@@ -207,65 +207,55 @@ streaming, insurance, or add your own) → savings amount → done, showing the 
 daily allowance. Step 5 is the tip for adding the app to the home screen, shown only when
 the app is opened in a normal Safari tab.
 
-## 9. Visual design (light theme)
+## 9. Visual design (light theme, blue) — v2
 
-**Character:** calm, warm and premium, like a well-made paper notebook. It's not a bank
-dashboard and it's not an AI template. There's a single bold moment on screen (the hero
-card), and everything else is quiet.
+v1 (warm beige, dark-green hero card, emoji tiles) was rejected by the owner as looking
+"AI-made". v2 follows current native iPhone apps: Apple's own apps, and real finance apps
+such as Cashew (its App Store screenshots were reviewed). It uses iOS grouped lists, iOS
+type sizes, an iOS 26-style floating tab bar, the iOS decimal keypad, and blue as the
+only brand colour.
+
+**Character:** looks like it belongs on the iPhone, not like a template. It's plain and
+confident, gets its order from typography and spacing, and uses colour only for meaning.
 
 **Colour tokens**
 
 | Token | Value | Use |
 |---|---|---|
-| `bg` | `#F4F2EE` | App background (warm paper) |
-| `surface` | `#FFFFFF` | Cards, sheets |
-| `hairline` | `#E8E4DD` | Card borders, dividers |
-| `ink` | `#16181B` | Primary text, primary buttons |
-| `ink-2` | `#5E636B` | Secondary text |
-| `ink-3` | `#9A9EA5` | Tertiary text, placeholders |
-| `forest` | `#163F33` | Hero card, brand |
-| `forest-2` | `#235A49` | Hero card details |
-| `mint` | `#CFEBDD` | Hero accents and progress on forest, positive chips |
-| `good` | `#13854E` | On-track text, icons and bars |
-| `careful` | `#C77700` | Careful text and icons (bar fill `#F2A93B`) |
-| `over` | `#C8372D` | Over-budget text, icons and bars |
-| `track` | `#EFECE6` | Unfilled bar track |
+| `bg` | `#F2F2F7` | App background (iOS grouped background) |
+| `surface` | `#FFFFFF` | Grouped lists, cards, sheets |
+| `sep` | `#E6E6EB` | Row separators (inset to the text) |
+| `fill` / `fill-2` | `#EEEEF2` / `#E3E3E8` | Progress tracks, segmented control, search field |
+| `label` | `#0B0B0F` | Primary text |
+| `label-2` | `#6C6C72` | Secondary text |
+| `label-3` | `#A3A3AA` | Tertiary text, axis labels |
+| `blue` | `#0A6CFF` | Brand: buttons, links, active tab, today, progress |
+| `blue-soft` | `#A9C9FF` | Past days and months in charts, savings segment |
+| `blue-tint` | `#E8F1FF` | Info callouts, salary icon background |
+| `green` | `#1E9E4A` | Income, "On track" |
+| `orange` | `#E07A00` (fill `#FF9F0A`) | "Almost at limit" |
+| `red` | `#E5352B` | Over budget |
 
-Category identity comes from **emoji plus name**, not colour. That avoids a nine-hue
-palette and keeps colour for meaning (status) only. Bars are `ink` when neutral and take a
-status colour only when careful or over.
+**Category icons:** a round 38pt badge with a light tint and a coloured line glyph, as
+in Cashew, Apple Wallet and Revolut. Each category always shows its name next to the
+badge, so colour is never the only identifier. Fixed costs use neutral grey badges.
 
-**Typography:** the system font, so it's SF Pro on iPhone and no font files need
-downloading. Money figures use SF Pro Rounded (`ui-rounded`) with tabular numbers.
+**Typography:** system font (SF Pro). Money uses SF Pro Display, bold, with tabular
+numbers. Large titles are 34 bold, section headers 22 bold with a blue "See all", rows
+17 regular with 13pt secondary lines (iOS sizes).
 
-| Style | Size / weight |
-|---|---|
-| Hero number | 56 / semibold, rounded, tight letter-spacing |
-| Large title | 30 / bold |
-| Card title | 17 / semibold |
-| Body | 16 / regular |
-| Secondary | 14 / regular, `ink-2` |
-| Caption | 12 / medium, uppercase tracking +0.04em for section labels |
+**Components:** iOS large-title headers; inset grouped lists (16pt radius) with inset
+separators; iOS segmented control (Week / Month, Expense / Income); a floating capsule
+tab bar (Home, Activity, Plan, Settings) with a separate round blue **+** button; sheets
+with blue **Cancel** and **Add** text buttons; the iOS decimal keypad; iOS checkmark rows
+for single choices.
 
-**Shape and space:** 4pt grid; 20pt screen margins; cards 20pt radius, 1px hairline
-border, no heavy shadows (one soft shadow for floating elements only). Tap targets are at
-least 44pt. Progress bars are 8pt high and fully rounded.
+**Charts:** blue bars, light blue for past values and full blue for today or this month,
+red only for an over-budget day, and a dashed line for the daily budget. Only today's or
+the highlighted bar gets a value label. Tapping a bar shows its value.
 
-**Motion:** subtle and functional. Sheets slide up with iOS-like spring timing, numbers
-count when they change, and a light haptic-style press scale (0.97) on buttons. Respects
-"Reduce Motion".
-
-**Iconography:** simple 1.75pt line icons, drawn inline as SVG with no icon font or CDN.
-
-**Charts** (dataviz rules): week view uses 7 thin rounded day bars, with a dashed
-reference line at the daily allowance and today highlighted. The 6-month chart is a single
-series of rounded bars, with the current period highlighted and the others in `ink` at
-low emphasis. Tapping a bar shows its value. A table fallback is available for screen
-readers.
-
-**Accessibility:** WCAG AA contrast for text, VoiceOver labels on all controls and
-figures, and status always given as an icon plus a word. Supports Dynamic Type up to
-the largest standard size without breaking the layout.
+**Motion and accessibility:** as in v1. iOS sheet and spring timing; respects Reduce
+Motion; WCAG AA text contrast; VoiceOver labels; Dynamic Type.
 
 ## 10. Data model (IndexedDB)
 
@@ -299,7 +289,7 @@ shared as a package, so each app stays simple to build on its own.
 
 ## 13. Mockups
 
-`design/mockups.html` (rendered to `design/*.png`) shows Home (week and month), Add
+`design/mockups.html` (v2, rendered to `design/s1–s6.png` and `mockups-overview.png`; v1 kept as `mockups-v1*`) shows Home (week and month), Add
 expense, Activity, Plan, and Salary arrived. Numbers in the mockups are sample data.
 Number format: `€1,234.56`. The amount keypad uses `.` as the decimal key.
 
