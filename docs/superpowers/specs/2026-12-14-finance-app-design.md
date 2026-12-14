@@ -19,7 +19,7 @@ A second app (wellbeing) comes later and will be built and installed the same wa
 - Log an expense in under 5 seconds, in two or three taps.
 - Show a trustworthy daily and weekly "left to spend" figure that adjusts every day.
 - Weekly (Mon–Sun) and monthly (salary-to-salary) tracking.
-- Look and feel like a polished native iPhone app, in a light theme.
+- Fun and pretty: a mascot (Pip), pastel tiles, light theme, blue as the main colour.
 - Work fully offline. Data never leaves the phone.
 - Safe to publish as open source.
 
@@ -207,55 +207,84 @@ streaming, insurance, or add your own) → savings amount → done, showing the 
 daily allowance. Step 5 is the tip for adding the app to the home screen, shown only when
 the app is opened in a normal Safari tab.
 
-## 9. Visual design (light theme, blue) — v2
+## 9. Visual design — v3 "Pip + Candy" (chosen)
 
-v1 (warm beige, dark-green hero card, emoji tiles) was rejected by the owner as looking
-"AI-made". v2 follows current native iPhone apps: Apple's own apps, and real finance apps
-such as Cashew (its App Store screenshots were reviewed). It uses iOS grouped lists, iOS
-type sizes, an iOS 26-style floating tab bar, the iOS decimal keypad, and blue as the
-only brand colour.
+History: v1 (beige and dark green) and v2 (plain iOS, blue) were rejected as
+"looking AI-made" and "not fun". From three playful directions (`design/styles.html`)
+the owner picked **C (mascot)** and **A (candy pastels)**. v3 combines them.
 
-**Character:** looks like it belongs on the iPhone, not like a template. It's plain and
-confident, gets its order from typography and spacing, and uses colour only for meaning.
+**Inspirations:**
+- Duolingo and Finch, for a mascot with moods and streaks.
+- Buddy and Cashew, for pastel tiles, a bubbly rounded look and emoji categories.
+- Daily-allowance apps, for one big "spend today" number.
+
+**Character:** fun, warm and encouraging. It celebrates good days and never scolds.
+
+**Pip, the mascot:** a round blue character with a € on its belly. It lives on Home in a
+speech bubble that gives today's number. Pip has four moods, driven by the same status
+rules as §7:
+- happy: under 85% of today's budget used
+- worried: 85% to 100%
+- sad: over budget. The message is always kind: "It's ok! Tomorrow's budget adjusts."
+- party: payday, or a 7-day streak
+
+Pip is drawn as inline SVG, with no image files.
+
+**Streak:** the number of days in a row ending yesterday where flexible spending stayed
+within that day's allowance. It's shown as a "🔥 5 days" chip on Home. A 7-day streak
+triggers party Pip once.
+
+**Week as coins:** 7 coins, Monday to Sunday.
+- gold coin: day within allowance
+- red coin with ✕: over
+- today: a blue ring that fills as you spend
+- future days: dashed outline
+
+Activity uses the same coin next to each day's total.
 
 **Colour tokens**
 
 | Token | Value | Use |
 |---|---|---|
-| `bg` | `#F2F2F7` | App background (iOS grouped background) |
-| `surface` | `#FFFFFF` | Grouped lists, cards, sheets |
-| `sep` | `#E6E6EB` | Row separators (inset to the text) |
-| `fill` / `fill-2` | `#EEEEF2` / `#E3E3E8` | Progress tracks, segmented control, search field |
-| `label` | `#0B0B0F` | Primary text |
-| `label-2` | `#6C6C72` | Secondary text |
-| `label-3` | `#A3A3AA` | Tertiary text, axis labels |
-| `blue` | `#0A6CFF` | Brand: buttons, links, active tab, today, progress |
-| `blue-soft` | `#A9C9FF` | Past days and months in charts, savings segment |
-| `blue-tint` | `#E8F1FF` | Info callouts, salary icon background |
-| `green` | `#1E9E4A` | Income, "On track" |
-| `orange` | `#E07A00` (fill `#FF9F0A`) | "Almost at limit" |
-| `red` | `#E5352B` | Over budget |
+| `sky` background | gradient `#C6E3FF` → `#E2F0FF` → `#F4F9FF` | App background, with soft white clouds on top screens |
+| `surface` | `#FFFFFF` | Cards (28pt radius, soft blue shadow) |
+| `ink` / `ink-2` / `ink-3` | `#14305C` / `#4F6A8F` / `#8FA3C0` | Text (navy, not black) |
+| `blue` | `#2F7BFF` (dark `#1857D6`, light `#BFD6FF`, extra-light `#E6F0FF`) | Brand, Pip, buttons, today, main numbers |
+| Pastels (tile background / accent) | peach `#FFE7D6`/`#FF8A3D`, lemon `#FFF3BF`/`#E5A800`, mint `#D9F5E6`/`#22A861`, lilac `#ECE6FF`/`#7B5CF0`, rose `#FFE3EC`/`#F0507F`, sky `#DDF1FF`/`#1C9BD8` | Category tiles and rings, plan legend, choices |
+| `coin` | `#FFC93C` (rim `#E9A700`) | Good days |
+| `coral` | `#FF8080` | Over-budget days |
 
-**Category icons:** a round 38pt badge with a light tint and a coloured line glyph, as
-in Cashew, Apple Wallet and Revolut. Each category always shows its name next to the
-badge, so colour is never the only identifier. Fixed costs use neutral grey badges.
+Each category has a pastel and an emoji. Category names are always shown, so colour is
+never the only identifier.
 
-**Typography:** system font (SF Pro). Money uses SF Pro Display, bold, with tabular
-numbers. Large titles are 34 bold, section headers 22 bold with a blue "See all", rows
-17 regular with 13pt secondary lines (iOS sizes).
+**Typography:**
+- **Fredoka** for headings, numbers and buttons (rounded and friendly).
+- **Nunito** for body text.
+- Both are self-hosted (woff2 bundled with the app, no Google request at runtime), and
+  numbers use tabular figures.
 
-**Components:** iOS large-title headers; inset grouped lists (16pt radius) with inset
-separators; iOS segmented control (Week / Month, Expense / Income); a floating capsule
-tab bar (Home, Activity, Plan, Settings) with a separate round blue **+** button; sheets
-with blue **Cancel** and **Add** text buttons; the iOS decimal keypad; iOS checkmark rows
-for single choices.
+**Components:**
+- Rounded cards (28pt) and 2×2 pastel budget tiles, each with a progress ring.
+- A white floating tab bar (Home, Activity, Plan, Settings) with emoji icons that are
+  greyed out when inactive, and a raised blue rounded-square **+** in the middle.
+- Bottom sheets with a grab handle and a round ✕.
+- Pill toggles, pastel category tiles (56pt, 20pt radius) and rounded keypad keys.
+- A big blue primary button, 58pt high with a 22pt radius.
 
-**Charts:** blue bars, light blue for past values and full blue for today or this month,
-red only for an over-budget day, and a dashed line for the daily budget. Only today's or
-the highlighted bar gets a value label. Tapping a bar shows its value.
+**Screens (mockups):** Home (week), Add expense, Activity, Money plan, Payday sheet, and
+Pip's moods. The Month view, Settings and onboarding follow the same parts. Onboarding
+introduces Pip.
 
-**Motion and accessibility:** as in v1. iOS sheet and spring timing; respects Reduce
-Motion; WCAG AA text contrast; VoiceOver labels; Dynamic Type.
+**Motion:**
+- Pip bounces gently when its mood changes.
+- Coins flip when a day closes.
+- Confetti on payday.
+- Numbers count up.
+- All motion is off when Reduce Motion is on.
+
+**Accessibility:** WCAG AA contrast for text (navy on white and pastels); Pip and the
+coins have VoiceOver labels ("Wednesday: over budget"); status is always given in words
+too.
 
 ## 10. Data model (IndexedDB)
 
@@ -289,7 +318,7 @@ shared as a package, so each app stays simple to build on its own.
 
 ## 13. Mockups
 
-`design/mockups.html` (v2, rendered to `design/s1–s6.png` and `mockups-overview.png`; v1 kept as `mockups-v1*`) shows Home (week and month), Add
+`design/mockups-v3.html` (chosen, rendered to `mockups-v3-overview.png`); earlier rounds kept: `mockups-v1*`, `mockups.html` (v2), `styles.html` shows Home (week and month), Add
 expense, Activity, Plan, and Salary arrived. Numbers in the mockups are sample data.
 Number format: `€1,234.56`. The amount keypad uses `.` as the decimal key.
 
