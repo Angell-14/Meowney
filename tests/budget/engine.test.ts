@@ -109,3 +109,12 @@ test('mood: party on payday, worried at 85–100% of today, happy below', () => 
   expect(s.mood).toBe('happy');
   expect(worried.mood).toBe('worried');
 });
+
+test('statusForDays: each past day is ok or bad against its own allowance; today is now', async () => {
+  const { statusForDays } = await import('../../src/budget/engine');
+  const m = statusForDays(data('2026-12-17', WEEK), ['2026-12-14', '2026-12-16', '2026-12-17', '2026-11-20'], '2026-12-17');
+  expect(m.get('2026-12-14')).toBe('ok');
+  expect(m.get('2026-12-16')).toBe('bad');
+  expect(m.get('2026-12-17')).toBe('now');
+  expect(m.get('2026-11-20')).toBe('out');
+});

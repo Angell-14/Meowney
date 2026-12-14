@@ -211,3 +211,22 @@ export function summarize(input: EngineInput, today: DayKey): Summary | null {
     categories, streak, mood,
   };
 }
+
+/** Status of arbitrary days (e.g. for the Activity timeline): ok/bad against that day's own allowance. */
+export function statusForDays(input: EngineInput, days: DayKey[], today: DayKey): Map<DayKey, DayState> {
+  const c = makeCtx(input);
+  const out = new Map<DayKey, DayState>();
+  const smCache = new Map<number, Paise>();
+  for (const d of days) {
+    const i = c.indexFor(d);
+    if (i < 0) { out.set(d, 'out'); continue; }
+    if (d === today) { out.set(d, 'now'); continue; }
+    if (d > today) { out.set(d, 'fut'); continue; }
+    if (!smCache.has(i)) {
+      const p = c.periods[i];
+      smCache.set(i, c.spendingMoney(i, p.closedOn ?? today));
+    }
+    out.set(d, c.flex(d) > c.allowanceOn(i, d, smCache.get(i)!) ? 'bad' : 'ok');
+  }
+  return out;
+}
