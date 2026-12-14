@@ -43,7 +43,7 @@ export function Budgets() {
   };
   return (
     <div class="pad budgets">
-      <div class="title"><h1>Budget jars</h1></div>
+      <div class="title"><h1>Budgets</h1></div>
       <p class="hint">Give each category a monthly budget. Patchy shows this week's share in the basket on Home.</p>
       {visible.map((c, i) => row(c, i, visible))}
       <button class="btn ghost" style={{ marginTop: '14px' }} onClick={() => openCategorySheet()}>+ Add category</button>

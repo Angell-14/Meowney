@@ -50,10 +50,13 @@ export function RecurringSheet({ opts }: { opts: { recurring?: Recurring } }) {
       <div class="meta">
         <label class="pill-input"><Icon name="ui-pencil" /><input placeholder="Name" value={name} onInput={(e) => setName((e.target as HTMLInputElement).value)} /></label>
         <label class="pill-input" style={{ flex: 'none' }}>
-          <span class="small">Every</span>
-          <input type="number" inputMode="numeric" min={1} max={31} aria-label="Day of month" value={day} style={{ width: '38px', textAlign: 'center' }}
-            onInput={(e) => { const v = parseInt((e.target as HTMLInputElement).value, 10); if (v >= 1 && v <= 31) setDay(v); }} />
-          <span class="small">{ordinal(day).slice(String(day).length)}</span>
+          <Icon name="ui-cal" />
+          <span class="dayfix">
+            <span>Every</span>
+            <input type="number" inputMode="numeric" min={1} max={31} aria-label="Day of month" value={day}
+              onInput={(e) => { const v = parseInt((e.target as HTMLInputElement).value, 10); if (v >= 1 && v <= 31) setDay(v); }} />
+            <span>{ordinal(day).slice(String(day).length)}</span>
+          </span>
         </label>
       </div>
       {type === 'expense' && (

@@ -102,8 +102,9 @@ export async function seedDefaults(db: Db): Promise<void> {
 /** Create recurring entries that fell due while the app was closed. Returns how many were made. */
 export async function runCatchUp(db: Db, today: DayKey): Promise<number> {
   const { entries, recurring, settings } = await db.all();
-  const periods = derivePeriods(entries);
-  const from = periods.length ? periods[periods.length - 1].start : settings.firstUseDate;
+  // The period running today (a salary logged ahead of time must not push the start into the future).
+  const started = derivePeriods(entries).filter((p) => p.start <= today);
+  const from = started.length ? started[started.length - 1].start : settings.firstUseDate;
   if (!from) return 0;
   const due = dueOccurrences(recurring, entries, from, today);
   const now = Date.now();

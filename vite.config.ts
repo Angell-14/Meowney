@@ -12,6 +12,8 @@ export default defineConfig(({ mode }) => {
     resolve: preview ? { alias: { 'virtual:pwa-register': fileURLToPath(new URL('./src/pwa-stub.ts', import.meta.url)) } } : {},
     plugins: [
       preact(),
+      // Only the single-file preview inlines its script; the real app keeps a strict script policy.
+      { name: 'strict-csp', transformIndexHtml: (html: string) => (preview ? html : html.replace("script-src 'self' 'unsafe-inline'", "script-src 'self'")) },
       ...(preview
         ? [viteSingleFile()]
         : [VitePWA({

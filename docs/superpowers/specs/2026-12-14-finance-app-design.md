@@ -175,7 +175,8 @@ Each status always shows an icon and a word, never colour alone.
 - *First use partway through a period:* onboarding asks for the last salary amount, the
   date it arrived, and "Roughly how much have you spent on everyday things since then?"
   (one number, can be 0). That number is stored as a single flexible "Before Tally"
-  entry dated yesterday. Fixed costs whose day falls between the salary date and today
+  entry (category "Other") dated on the salary day. `firstUseDate` is the onboarding day:
+  days before it are never shown as over and the streak starts there. Fixed costs whose day falls between the salary date and today
   are created as already paid, and the onboarding summary lists them so they can be
   unticked.
 - *Leftover when a new salary is logged:* a sheet asks "You had ₹1,860 left last month.
@@ -205,8 +206,12 @@ Category editor.
 
 **Onboarding (first launch, 4 steps):** welcome and privacy promise → last salary
 (amount and date) → fixed costs (pick from common ones: rent, phone, internet, gym,
-streaming, insurance, or add your own) → savings amount → done, showing the first
-daily allowance. Step 5 is the tip for adding the app to the home screen, shown only when
+streaming, insurance, or add your own) → savings amount → spent since (only if the
+salary came before today) → everyday budgets (Groceries 20%, Eating out 10%, Transport 8%,
+Shopping 8% of spending money, rounded down to ₹100, each editable or clearable) → done,
+showing the first daily allowance. The Home basket always shows four balls: budgeted
+categories first, then unbudgeted ones as whole balls tagged "+ set budget" that open the
+category editor. Step 5 is the tip for adding the app to the home screen, shown only when
 the app is opened in a normal Safari tab.
 
 ## 9. Visual design — **Yarn** direction (chosen) · Home v14

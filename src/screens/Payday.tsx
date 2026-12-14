@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { useStore } from '../app/store';
 import { go } from '../app/router';
 import { Yarn } from '../art/Yarn';
@@ -16,7 +16,8 @@ export function Payday() {
   const s = store.summary.value;
   const d = store.data.value;
   const [choice, setChoice] = useState<'save' | 'carry'>(d.settings.leftoverDefault);
-  if (!s) { go('home'); return null; }
+  useEffect(() => { if (!s) go('home'); }, [s]);
+  if (!s) return null;
 
   const periods = derivePeriods(d.entries);
   const idx = periods.findIndex((p) => p.salary.id === s.period.salary.id);

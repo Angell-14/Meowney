@@ -86,7 +86,7 @@
 
 /* misc */
 .bubble{background:#fff;border-radius:16px 16px 16px 4px;padding:8px 12px;font:600 13px var(--head);color:var(--ink);box-shadow:0 6px 16px rgba(21,43,82,.12),0 0 0 1px rgba(21,43,82,.05)}
-.toast{position:fixed;left:50%;top:calc(14px + var(--safe-top));transform:translateX(-50%);background:var(--ink);color:#fff;font:600 14px var(--head);padding:10px 16px;border-radius:20px;z-index:60;animation:sheetin .25s ease-out}
+.toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-bottom));white-space:nowrap;box-shadow:0 6px 18px rgba(21,43,82,.18);transform:translateX(-50%);background:var(--ink);color:#fff;font:600 14px var(--head);padding:10px 16px;border-radius:20px;z-index:60;animation:sheetin .25s ease-out}
 .empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:30px 20px;color:var(--ink-2);font:700 14px var(--body)}
 .banner{display:flex;gap:10px;align-items:center;background:#FFF7DA;color:#7A5A00;border-radius:18px;padding:10px 14px;font:700 13px var(--body);margin-top:10px}
 
@@ -109,3 +109,9 @@
 .chip-toggle.on{background:var(--blue-bg);color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
 .meta .pill-input{min-width:0}.meta{align-items:center}
 .install-tip{margin:8px 0 0;align-items:center}.install-tip span{flex:1}
+
+.dayfix{display:inline-flex;align-items:center;font:700 15px var(--body);color:var(--ink)}
+.dayfix input{width:2.2ch;padding:0;margin:0 1px 0 6px;text-align:right;font:inherit;-moz-appearance:textfield;appearance:textfield}
+.dayfix input::-webkit-outer-spin-button,.dayfix input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+/* with a sheet open, the toast moves to the top so it never covers the sheet's buttons */
+body:has(.sheet-wrap) .toast{bottom:auto;top:calc(14px + var(--safe-top))}

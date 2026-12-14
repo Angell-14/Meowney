@@ -1,6 +1,6 @@
 import { useStore } from '../app/store';
 import { go } from '../app/router';
-import { openEntrySheet } from '../sheets/open';
+import { openEntrySheet, openCategorySheet } from '../sheets/open';
 import { Icon } from '../art/Icon';
 import { Yarn, ballRadius } from '../art/Yarn';
 import { KraftTag } from '../art/KraftTag';
@@ -19,7 +19,7 @@ function bubbleText(s: Summary, morning: boolean): string {
   if (s.isLate) return 'Salary late? Your budget is stretched to today.';
   if (s.leftToday < 0) return "It's ok, tomorrow adjusts";
   if (s.mood === 'party') return s.streak === 7 ? 'A whole week on budget! Woohoo!' : 'Payday! A brand-new ball of yarn!';
-  if (s.changeFromYesterday > 0) return `You saved ${inr(s.changeFromYesterday)} yesterday!`;
+  if (s.changeFromYesterday >= 100) return `Spent less, +${inr(s.changeFromYesterday)} today!`;
   if (morning && s.spentToday === 0) return 'Fresh ball today!';
   return 'Purr-fect day!';
 }
@@ -74,12 +74,16 @@ export function Home() {
     );
   }
 
-  const budgeted = s.categories.filter((c) => c.status !== 'none');
+  const pick = (id: string) => {
+    const c = s.categories.find((x) => x.category.id === id);
+    if (c && c.status === 'none') openCategorySheet(c.category); else go('budgets');
+  };
+  const header = s.isLate ? 'Salary expected any day' : s.daysToPayday === 0 ? 'Payday is near' : s.daysToPayday === 1 ? '1 day to payday' : `${s.daysToPayday} days to payday`;
   return (
     <div class="home">
       <div class="pad">
         <div class="h8">
-          <div><div class="t1">{formatDayLong(today)} · {s.daysToPayday} days to payday</div><div class="t2">{hello}</div></div>
+          <div><div class="t1">{formatDayLong(today)} · {header}</div><div class="t2">{hello}</div></div>
           {s.streak > 0 && <div class="streak" aria-label={`${s.streak}-day streak`}><Icon name="flame" />{s.streak}</div>}
         </div>
       </div>
@@ -88,18 +92,14 @@ export function Home() {
       <div class="pad">
         <div class="sec8" style={{ marginTop: '2px' }}>
           <h2>This week's scarf</h2>
-          <span class="secs">{s.week.left >= 0 ? `${inr(s.week.left)} left` : `${inr(-s.week.left)} over`}</span>
+          <span class="secs">{s.week.left >= 0 ? `${inr(s.week.left)} left` : `${inr(Math.ceil(-s.week.left / 100) * 100)} over`}</span>
         </div>
       </div>
       <Scarf days={s.week.days} />
       <div class="pad">
-        <div class="sec8" style={{ marginTop: '14px' }}><h2>Budget basket</h2><a href="#/budgets">See all</a></div>
+        <div class="sec8" style={{ marginTop: '14px' }}><h2>Budget basket</h2><a href="#/budgets">All budgets</a></div>
       </div>
-      {budgeted.length > 0 ? (
-        <Basket items={s.categories} onPick={() => go('budgets')} />
-      ) : (
-        <div class="pad"><button class="btn ghost" onClick={() => go('budgets')}>Give your categories a budget</button></div>
-      )}
+      <Basket items={s.categories} onPick={pick} />
     </div>
   );
 }

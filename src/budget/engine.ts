@@ -30,8 +30,13 @@ export interface Summary {
 export function derivePeriods(entries: Entry[]): Period[] {
   const sal = entries.filter((e) => e.type === 'income' && e.isSalary)
     .sort((a, b) => (a.date === b.date ? a.createdAt - b.createdAt : a.date < b.date ? -1 : 1));
+  // Salaries on the same day (a split salary, a bonus marked as salary) add up into one period,
+  // identified by the first one logged that day.
   const byDate = new Map<DayKey, Entry>();
-  for (const s of sal) byDate.set(s.date, s); // one salary per day; the latest wins
+  for (const s of sal) {
+    const prev = byDate.get(s.date);
+    byDate.set(s.date, prev ? { ...prev, amount: prev.amount + s.amount } : s);
+  }
   const list = [...byDate.values()];
   return list.map((s, i) => ({
     salary: s, start: s.date, plannedEnd: plannedEndFor(s.date),
@@ -142,6 +147,8 @@ export function summarize(input: EngineInput, today: DayKey): Summary | null {
   const yesterday = addDays(today, -1);
   const lastDay = p.closedOn ?? (today > p.plannedEnd ? today : p.plannedEnd);
 
+  // Days before the owner started using the app are never judged (their spending was a rough guess).
+  const firstUse = input.settings.firstUseDate ?? '';
   // week (Mon–Sun), only the part inside this period
   const mon = mondayOf(today);
   const inPeriod = (d: DayKey) => d >= p.start && d <= lastDay;
@@ -155,7 +162,7 @@ export function summarize(input: EngineInput, today: DayKey): Summary | null {
     const spent = c.flex(d);
     weekSpent += d <= today ? spent : 0;
     const al = d <= today ? c.allowanceOn(i, d, sm) : 0;
-    const state: DayState = d === today ? 'now' : d > today ? 'fut' : spent > al ? 'bad' : 'ok';
+    const state: DayState = d === today ? 'now' : d > today ? 'fut' : d < firstUse || spent <= al ? 'ok' : 'bad';
     days.push({ date: d, state, spent, allowance: al });
   }
   const weekBudget = c.allowanceOn(i, firstWeekDay, sm) * weekDaysIn;
@@ -204,7 +211,7 @@ export function summarize(input: EngineInput, today: DayKey): Summary | null {
     period: p, spendingMoney: sm, fixedReserved: c.fixedReserved(i, today), carriedIn: c.carriedIn(i),
     allowance, spentToday, leftToday: allowance - spentToday,
     daysLeft: Math.max(1, diffDays(today, p.plannedEnd) + 1), isLate: today > p.plannedEnd,
-    changeFromYesterday: yesterday >= p.start ? allowance - c.allowanceOn(i, yesterday, sm) : 0,
+    changeFromYesterday: yesterday >= p.start && yesterday >= firstUse ? allowance - c.allowanceOn(i, yesterday, sm) : 0,
     daysToPayday: Math.max(0, diffDays(today, p.plannedEnd)),
     periodSpent, periodLeft: sm - periodSpent,
     week: { start: mon, budget: weekBudget, spent: weekSpent, left: weekBudget - weekSpent, days },
@@ -222,6 +229,7 @@ export function statusForDays(input: EngineInput, days: DayKey[], today: DayKey)
     if (i < 0) { out.set(d, 'out'); continue; }
     if (d === today) { out.set(d, 'now'); continue; }
     if (d > today) { out.set(d, 'fut'); continue; }
+    if (d < (input.settings.firstUseDate ?? '')) { out.set(d, 'ok'); continue; }
     if (!smCache.has(i)) {
       const p = c.periods[i];
       smCache.set(i, c.spendingMoney(i, p.closedOn ?? today));

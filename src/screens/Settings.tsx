@@ -7,7 +7,7 @@ import { Icon } from '../art/Icon';
 import { Patchy } from '../art/Patchy';
 import { exportBackup, restoreFromText } from '../db/backup';
 import { formatINR } from '../money';
-import { todayKey } from '../dates';
+import { diffDays, todayKey } from '../dates';
 import './settings.css';
 
 export function Settings() {
@@ -15,21 +15,26 @@ export function Settings() {
   const d = store.data.value;
   const file = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState<string | null>(null);
-  const stale = d.entries.length > 0 && (!d.settings.lastBackupAt || Date.now() - d.settings.lastBackupAt > 30 * 86400000);
+  // Nag once the app has a week of data and the last backup is missing or over a month old.
+  const usedForAWeek = !!d.settings.firstUseDate && diffDays(d.settings.firstUseDate, store.today.value) >= 7;
+  const stale = d.entries.length > 0 && usedForAWeek && (!d.settings.lastBackupAt || store.now().getTime() - d.settings.lastBackupAt > 30 * 86400000);
 
   async function backup() {
     const blob = exportBackup(d);
     const name = `tally-backup-${todayKey()}.json`;
     const f = new File([blob], name, { type: 'application/json' });
     try {
-      if (navigator.canShare?.({ files: [f] })) await navigator.share({ files: [f], title: 'Tally backup' });
-      else {
+      if (navigator.canShare?.({ files: [f] })) {
+        await navigator.share({ files: [f], title: 'Tally backup' });
+        await store.saveSettings({ lastBackupAt: Date.now() });
+        toast('Backup saved');
+      } else {
+        // No share sheet: download instead. We can't tell if it landed, so don't mark it as backed up.
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob); a.download = name; a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        toast('Backup file downloaded');
       }
-      await store.saveSettings({ lastBackupAt: Date.now() });
-      toast('Backup saved');
     } catch { /* share sheet dismissed */ }
   }
   async function restore(ev: Event) {
