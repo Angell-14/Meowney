@@ -46,7 +46,7 @@ export function RecurringSheet({ opts }: { opts: { recurring?: Recurring } }) {
         </div>
         <div style={{ width: 38 }} />
       </div>
-      <div class="amtWrap" style={{ margin: '8px 0 6px' }}><div class="amt n" data-testid="amount"><span class="cur">₹</span>{keypadDisplay(amt)}</div></div>
+      <div class="amtWrap" style={{ margin: '8px 0' }}><div class="amt n" data-testid="amount"><span class="cur">₹</span>{keypadDisplay(amt)}</div></div>
       <div class="meta">
         <label class="pill-input"><Icon name="ui-pencil" /><input placeholder="Name" value={name} onInput={(e) => setName((e.target as HTMLInputElement).value)} /></label>
         <label class="pill-input" style={{ flex: 'none' }}>

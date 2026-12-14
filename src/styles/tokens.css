@@ -171,6 +171,10 @@
   --ink:#152B52; --ink-2:#5B6E8E; --ink-3:#9AA8BF; --line:#EDF1F7;
   --blue:#3B7BFF; --blue-d:#2558D6; --blue-l:#8DB4FF; --blue-bg:#EAF1FF;
   --green:#1E9E57; --red:#E5352B; --amber:#B77900;
+  /* Spacing: a 4/8-point scale (Material + iOS practice). 20 at the screen edges, 32 between sections. */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px; --sp-10:40px;
+  /* Corners: one scale; nested corners are concentric (inner = outer − gap). */
+  --r-sm:12px; --r-md:16px; --r-lg:24px; --r-xl:36px; --r-full:999px;
   --edge:#E3E8F0; --edge-2:#CBD3E0; --coral:#FF8A8A; --coral-d:#E05656; --flame:#FF8A00;
   --kraft:#EAD3AE; --kraft-d:#D9BC8E; --hand:#3A2E2A;
   --head: Fredoka, Nunito, system-ui, sans-serif;

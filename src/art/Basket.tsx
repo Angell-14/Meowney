@@ -1,6 +1,6 @@
 import type { CategoryStatus } from '../budget/engine';
 import { Yarn, ballRadius } from './Yarn';
-import { KRAFT, KRAFT_D, INK } from './colors';
+
 import { formatINR } from '../money';
 
 const BODY = 'M16 88 H374 L358 152 Q356 160 348 160 H42 Q34 160 32 152Z';
@@ -36,14 +36,15 @@ export function Basket({ items, onPick }: { items: CategoryStatus[]; onPick?: (i
         return (
           <g key={`t-${it.category.id}`} style={{ cursor: 'pointer' }} onClick={() => onPick?.(it.category.id)}>
             <g transform={`rotate(${k % 2 ? -3 : 3} ${x} 104)`}>
-              <path d={`M${x} 92 v8`} stroke="#B9956A" stroke-width="1.4" />
-              <rect x={x - 33} y="100" width="66" height="30" rx="5" fill={KRAFT} stroke={KRAFT_D} stroke-width="1.2" />
+              <path d={`M${x} 92 v8`} stroke="#C9D3E2" stroke-width="2" />
+              <rect x={x - 34} y="103" width="68" height="30" rx="9" fill="#DCE3EE" />
+              <rect x={x - 34} y="100" width="68" height="30" rx="9" fill="#fff" stroke="#E3E8F0" stroke-width="2" />
               {none ? (
-                <text x={x} y="120" text-anchor="middle" font-family="Caveat, Nunito, cursive" font-weight="700" font-size="15" fill="#2F6BEA">+ set budget</text>
+                <text x={x} y="119.5" text-anchor="middle" font-family="Fredoka, Nunito, system-ui" font-weight="700" font-size="12.5" fill="#3B7BFF">+ set budget</text>
               ) : (
                 <>
                   <use href={`#ic-${it.category.icon}`} x={x - 29} y="106" width="17" height="17" />
-                  <text x={x + 10} y="121" text-anchor="middle" font-family="Caveat, Nunito, cursive" font-weight="700" font-size={amt.length < 6 ? 15 : 13.5} fill={INK}>{amt}</text>
+                  <text x={x + 10} y="120" text-anchor="middle" font-family="Fredoka, Nunito, system-ui" font-weight="700" font-size={amt.length < 6 ? 14 : 12.5} fill={it.status === 'over' ? '#E05656' : '#152B52'}>{amt}</text>
                 </>
               )}
             </g>

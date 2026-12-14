@@ -71,7 +71,7 @@ export function Payday() {
       {prev && leftover < 0 && <div class="pdq">Last month went {inr(-leftover).replace('−', '')} over. That comes out of this month.</div>}
       {!prev && <div class="pdq">Your first month with Patchy. Let's make this yarn last!</div>}
       <div class="pdnew">New daily budget <b class="n">{inr(daily)}</b> <span>for {s.daysLeft} days</span></div>
-      <button class="btn" style={{ marginTop: '14px' }} onClick={start}>Start the new month</button>
+      <button class="btn" style={{ marginTop: '16px' }} onClick={start}>Start the new month</button>
     </div>
   );
 }

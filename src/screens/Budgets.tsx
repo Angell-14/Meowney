@@ -29,7 +29,7 @@ export function Budgets() {
       <div key={c.id} class="catrow">
         <button class="lrow" onClick={() => openCategorySheet(c)} aria-label={`${c.name}, ${sub}`}>
           <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><Yarn cx={24} cy={24} r={ballRadius(frac, 10, 20)} color={c.color} loose={false} /><circle cx="24" cy="24" r="9" fill="#fff" /><use href={`#ic-${c.icon}`} x="16" y="16" width="16" height="16" /></svg>
-          <div><div class="lt">{c.name}</div><div class="ls">{sub}</div></div>
+          <div><div class="lt">{c.name}</div><div class="ls">{c.monthlyBudget ? <>{formatINR(c.monthlyBudget, { wholeNoDecimals: true })} a month{st && <><br />{formatINR(Math.max(0, st.leftWeek), { rupees: true })} left this week</>}</> : 'No budget'}</div></div>
           <Icon name="ui-pencil" size={18} class="dim-ic" />
         </button>
         {list === visible && (
@@ -46,7 +46,7 @@ export function Budgets() {
       <div class="title"><h1>Budgets</h1></div>
       <p class="hint">Give each category a monthly budget. Patchy shows this week's share in the basket on Home.</p>
       <div class="card list">{visible.map((c, i) => row(c, i, visible))}</div>
-      <button class="btn ghost" style={{ marginTop: '14px' }} onClick={() => openCategorySheet()}>+ Add category</button>
+      <button class="btn ghost" style={{ marginTop: '16px' }} onClick={() => openCategorySheet()}>+ Add category</button>
       {hidden.length > 0 && <><div class="sec8"><h2>Hidden</h2></div><div class="card list">{hidden.map((c, i) => row(c, i, hidden))}</div></>}
     </div>
   );

@@ -4,7 +4,7 @@ import { go } from '../app/router';
 import { openEntrySheet, openCategorySheet } from '../sheets/open';
 import { Icon } from '../art/Icon';
 import { Yarn, ballRadius } from '../art/Yarn';
-import { KraftTag } from '../art/KraftTag';
+import { Tag, tagThread } from '../art/Tag';
 import { Patchy } from '../art/Patchy';
 import { KnotPath } from '../art/KnotPath';
 import { Basket } from '../art/Basket';
@@ -54,8 +54,10 @@ function Hero({ s, morning, hop }: { s: Summary; morning: boolean; hop: boolean 
   const big = over ? inrUp(-s.leftToday) : inr(s.leftToday);
   const small = over ? 'over today' : `left today · of ${inr(s.allowance)}`;
   // Patchy's bubble owns the top-left; the tag hangs top-right above the ball, so they never overlap.
-  const lx = cx + r * 1.06, ly = cy - r * 0.9;
-  const tagX = 262, tagY = Math.max(6, cy - r - 62);
+  const lx = cx + r * 1.06, ly = cy - r * 0.9;          // tip of the ball's loose end
+  const tagW = 122, tagH = 56, tagX = 254, tagY = Math.max(6, cy - r - 66);
+  const loopX = tagX + tagW * 0.74, loopY = tagY + tagH + 4;  // tied under the tag, right above the loose end
+  const tone = over ? 'coral' : 'ink';
   return (
     <div class="hero-wrap">
       <svg class="hero" viewBox="0 0 390 270" width="100%" role="img" aria-label={`${big} ${small}`}>
@@ -72,8 +74,10 @@ function Hero({ s, morning, hop }: { s: Summary; morning: boolean; hop: boolean 
         <g class="ball" style={{ transform: `scale(${(r / R_MAX).toFixed(3)})`, transformOrigin: `${cx}px ${floor}px` }}>
           <Yarn cx={cx} cy={floor - R_MAX} r={R_MAX} color={over ? 'coral' : 'blue'} />
         </g>
-        <path d={`M${lx.toFixed(1)} ${(ly + r * 0.2).toFixed(1)} Q${(lx + 10).toFixed(1)} ${(ly - 22).toFixed(1)} ${tagX + 2} ${tagY + 24}`} fill="none" stroke="#B9956A" stroke-width="1.5" />
-        <KraftTag x={tagX} y={tagY} rot={4} big={big} small={small} w={106} />
+        <path d={`M${lx.toFixed(1)} ${(ly + r * 0.2).toFixed(1)} Q${(lx + 16).toFixed(1)} ${((ly + r * 0.2 + loopY) / 2).toFixed(1)} ${loopX.toFixed(1)} ${loopY.toFixed(1)}`} fill="none" stroke={tagThread(over ? 'coral' : 'blue')} stroke-width="3" stroke-linecap="round" />
+        <g class="swing" style={{ transformOrigin: `${loopX}px ${loopY}px` }}>
+          <Tag x={tagX} y={tagY} w={tagW} h={tagH} big={big} small={small} tone={tone} loop="bottom" loopAt={loopX} bigSize={big.length > 7 ? 24 : 28} />
+        </g>
       </svg>
       <div class="bubble talk" aria-live="polite">{bubbleText(s, morning)}</div>
     </div>

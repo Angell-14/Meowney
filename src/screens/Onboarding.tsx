@@ -88,7 +88,7 @@ function AmountStep({ title, sub, value, onChange, children }: { title: string; 
     <>
       <h1>{title}</h1>
       {sub && <p class="ob-sub">{sub}</p>}
-      <div class="amtWrap" style={{ margin: '10px 0 4px' }}><div class="amt n" data-testid="amount"><span class="cur">₹</span>{keypadDisplay(value)}</div></div>
+      <div class="amtWrap" style={{ margin: '12px 0 4px' }}><div class="amt n" data-testid="amount"><span class="cur">₹</span>{keypadDisplay(value)}</div></div>
       {children}
       <Keypad onKey={(k) => onChange(parseKeypad(value, k))} />
     </>

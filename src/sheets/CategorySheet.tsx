@@ -40,7 +40,7 @@ export function CategorySheet({ opts }: { opts: { category?: Category } }) {
         <div class="sheet-title">{c ? c.name : 'New category'}</div>
         <div style={{ width: 38 }} />
       </div>
-      <div class="meta" style={{ marginTop: '10px' }}>
+      <div class="meta" style={{ marginTop: '12px' }}>
         <label class="pill-input"><Icon name="ui-pencil" /><input placeholder="Name" value={name} onInput={(e) => setName((e.target as HTMLInputElement).value)} /></label>
       </div>
       <div class="iconrow" role="radiogroup" aria-label="Colour">
@@ -53,7 +53,7 @@ export function CategorySheet({ opts }: { opts: { category?: Category } }) {
       <div class="iconrow" role="radiogroup" aria-label="Icon">
         {ICONS.map((ic) => <button key={ic} role="radio" aria-checked={icon === ic} aria-label={ic} class={`iconpick${icon === ic ? ' on' : ''}`} onClick={() => setIcon(ic)}><Icon name={ic} /></button>)}
       </div>
-      <div class="amtWrap" style={{ margin: '10px 0 0' }}>
+      <div class="amtWrap" style={{ margin: '12px 0 0' }}>
         <div class="small">Monthly budget (optional)</div>
         <div class="amt n" data-testid="amount" style={{ fontSize: '44px' }}><span class="cur" style={{ fontSize: '28px' }}>₹</span>{keypadDisplay(amt)}</div>
       </div>

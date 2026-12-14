@@ -229,6 +229,14 @@ Duolingo-inspired layer on the yarn direction; mockups in `design/mockups-v16.ht
   something yourself, a full-screen "Purr-fect day!" (or 3/7/14/30-day streak headline) with
   Saved / Streak / Today tiles. Shown once per day (`settings.celebratedFor`).
 - **Activity:** summary card with a thick progress bar, each day's entries in a card.
+- **Tags:** chunky white tags (2px edge, 4px bottom edge, Fredoka numbers) replace the kraft
+  tags everywhere. The Home tag ties onto the yarn's loose end and swings gently.
+- **Spacing and radius scales** (tokens in `src/styles/tokens.css`): spacing on a 4/8 scale
+  (4, 8, 12, 16, 20, 24, 32, 40); 20 at screen edges, 32 above a section heading and 12 below
+  it, 12 above and below list rows, 16 inside cards. Radii: 12 small controls (inputs, keys,
+  icon tiles), 16 buttons/tiles/bubbles, 24 cards, 36 sheets, full for pills. Nested corners
+  are concentric (sheet 36 − 20 padding = 16 for its buttons). Small controls get a 44×44pt
+  hit area.
 
 ## 9. Visual design — **Yarn** direction (chosen) · Home v14
 

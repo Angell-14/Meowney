@@ -1,12 +1,14 @@
 .tree,.line{display:block}
-.daypill{display:flex;align-items:center;gap:10px;margin:4px 0 0;padding:10px 14px 10px 8px;border-radius:20px;background:var(--blue-bg);border:2px solid #CFE0FF;border-bottom-width:4px;font:700 14px var(--body);color:var(--ink-2)}
+.plan .line{margin:0 0 var(--sp-4)}
+.plan .tree{margin-top:4px}
+.daypill{display:flex;align-items:center;gap:var(--sp-3);margin:var(--sp-4) 0 0;padding:var(--sp-3) var(--sp-4) var(--sp-3) var(--sp-2);border-radius:var(--r-lg);background:var(--blue-bg);border:2px solid #CFE0FF;border-bottom-width:4px;font:700 14px var(--body);color:var(--ink-2)}
 .daypill .face{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none}
 .daypill b{font:600 16px var(--head);color:var(--blue)}
-.carry{font:700 13px var(--body);color:var(--ink-2);margin:0 2px 8px}
-.savings-link{display:block;margin:4px auto 0;font-size:13px}
-.iconrow{display:flex;gap:6px;overflow-x:auto;margin:10px -20px 0;padding:2px 20px;scrollbar-width:none}
-.iconpick{flex:none;width:44px;height:44px;border-radius:14px;border:2px solid var(--edge);border-bottom-width:4px;background:#fff;display:grid;place-items:center}
+.carry{font:700 13px var(--body);color:var(--ink-2);margin:0 4px 8px}
+.savings-link{display:block;margin:var(--sp-2) auto 0;font-size:13px}
+.iconrow{display:flex;gap:8px;overflow-x:auto;margin:12px -20px 0;padding:4px 20px;scrollbar-width:none}
+.iconpick{flex:none;width:44px;height:44px;border-radius:var(--r-sm);border:2px solid var(--edge);border-bottom-width:4px;background:#fff;display:grid;place-items:center}
 .iconpick svg{width:26px;height:26px}
 .iconpick.on{background:var(--blue-bg);border-color:var(--blue-l)}
 .small{font:700 13px var(--body);color:var(--ink-3)}
-.plan .card.list{padding:2px 14px}
+.plan .card.list{padding:0 var(--sp-4)}

@@ -1,5 +1,6 @@
 import { Yarn } from './Yarn';
-import { KRAFT, KRAFT_D, INK, INK_2, type Wool } from './colors';
+import type { Wool } from './colors';
+import { Tag } from './Tag';
 import { formatINR } from '../money';
 
 type Part = 'fixed' | 'savings' | 'toSpend';
@@ -26,13 +27,8 @@ export function Tree({ salary, fixed, savings, toSpend, onPick }: { salary: numb
           </g>
         );
       })}
-      <path d="M228 44 q14 -10 20 -2" fill="none" stroke="#B9956A" stroke-width="1.5" />
-      <g transform="rotate(5 238 30)">
-        <path d="M238 18 h96 q4 0 4 4 v32 q0 4 -4 4 h-96 l-10 -20z" fill={KRAFT} stroke={KRAFT_D} stroke-width="1.2" stroke-linejoin="round" />
-        <circle cx="239" cy="38" r="3" fill="#fff" stroke={KRAFT_D} />
-        <text x="290" y="42" text-anchor="middle" font-family="Caveat, Nunito, cursive" font-weight="700" font-size={sal.length > 8 ? 21 : 25} fill={INK}>{sal}</text>
-        <text x="290" y="54" text-anchor="middle" font-family="Caveat, Nunito, cursive" font-weight="600" font-size="12" fill={INK_2}>your salary</text>
-      </g>
+      <path d="M234 46 Q 246 40 250 49" fill="none" stroke="#E0A800" stroke-width="3" stroke-linecap="round" />
+      <Tag x={250} y={22} w={110} h={54} big={sal} small="your salary" tone="gold" bigSize={sal.length > 8 ? 20 : 24} />
     </svg>
   );
 }

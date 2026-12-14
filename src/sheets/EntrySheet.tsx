@@ -86,7 +86,7 @@ export function EntrySheet({ opts }: { opts: EntrySheetOpts }) {
         </div>
         <div style={{ width: 38 }} />
       </div>
-      <div class="amtWrap" style={{ margin: '6px 0 0' }}>
+      <div class="amtWrap" style={{ margin: '8px 0 0' }}>
         <div class="amt n" data-testid="amount" aria-live="polite"><span class="cur">₹</span>{keypadDisplay(amt)}<span class="caret" aria-hidden="true" /></div>
       </div>
       {type === 'expense' ? (
