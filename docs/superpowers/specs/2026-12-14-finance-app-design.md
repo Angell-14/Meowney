@@ -248,6 +248,12 @@ Duolingo-inspired layer on the yarn direction; mockups in `design/mockups-v16.ht
   fixed. Anything matching a spend already in the app (same amount within 2 days) is a duplicate and
   left out. Real spends covering the "Before Meowney" period replace that guess. Every line is
   reviewed (tick, category) before saving; entries are marked `imported`.
+- **Statements that run into this month** (e.g. 1 Oct – 14 Dec): spends since this pay period
+  started count toward this month's budget, and the review says how many and how much. Bills
+  the app booked (incl. "not paid yet" at setup) match the real payment within 10 days; a hand-
+  logged spend matches the same day within 5%. Importing the same file twice adds nothing. The
+  "Before Meowney" guess is replaced automatically only when the statement reaches the day before
+  you started; otherwise the review asks, naming the days the statement doesn't cover.
 - **Check-up** (`#/checkup`, from Plan and Settings): last month or last 3 months, scaled to a month
   when less data exists (needs a week). Where everyday money goes by category; top places; small
   spends that add up (≤₹300, ~4+/month); subscriptions (same place, same amount, once a month on

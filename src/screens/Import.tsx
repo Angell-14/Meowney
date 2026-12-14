@@ -160,9 +160,20 @@ export function Import() {
         <ul class="notes">
           {plan.rows.some((r) => r.dup) && <li>{plan.rows.filter((r) => r.dup).length} already in Meowney, left out (you can tick them back).</li>}
           {plan.credits > 0 && <li>{plan.credits} money-in lines skipped. Your salary is already here.</li>}
-          {plan.replaceLump && <li>Your rough "Before Meowney" guess will be replaced by these real spends.</li>}
+          {plan.thisPeriod && plan.thisPeriod.count > 0 && (
+            <li><b>{plan.thisPeriod.count} {plan.thisPeriod.count === 1 ? 'spend' : 'spends'} ({inr(plan.thisPeriod.total)}) {plan.thisPeriod.count === 1 ? 'is' : 'are'} from this month</b>, since {formatDayShort(plan.thisPeriod.from)}. They count toward this month's budget, so your daily budget updates.</li>
+          )}
+          {plan.lump && !plan.lump.gapFrom && <li>Your rough "Before Meowney" guess ({inr(plan.lump.amount)}) will be replaced by these real spends.</li>}
           <li>Tap a category to change it. <button class="link" onClick={() => setStep('map')}>Columns wrong?</button></li>
         </ul>
+        {plan.lump?.gapFrom && (
+          <label class="card lumpq">
+            <input type="checkbox" checked={!!plan.replaceLump} onChange={(e) => setPlan({ ...plan, replaceLump: (e.target as HTMLInputElement).checked ? plan.lump!.id : null })} />
+            <span><b>Replace my "Before Meowney" guess ({inr(plan.lump.amount)})?</b>
+              This statement ends on {formatDayShort(plan.lump.statementEnds)}, so spends from {formatDayShort(plan.lump.gapFrom)} to {formatDayShort(plan.lump.gapTo!)} aren't in it.
+              Leave this off to keep the guess (some days may then count twice), or turn it on and add those days yourself.</span>
+          </label>
+        )}
         <div class="card list review">
           {plan.rows.map((r) => {
             const look = cats.find((c) => c.id === r.categoryId);
@@ -183,7 +194,7 @@ export function Import() {
             );
           })}
         </div>
-        <div class="stickybar"><button class="btn" disabled={busy || inc.length === 0} onClick={save}>{inc.length ? `Import ${inc.length} spends` : 'Nothing to import'}</button></div>
+        <div class="stickybar"><button class="btn" disabled={busy || inc.length === 0} onClick={save}>{inc.length ? `Import ${inc.length} ${inc.length === 1 ? 'spend' : 'spends'}` : 'Nothing to import'}</button></div>
       </div>
     );
   }

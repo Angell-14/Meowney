@@ -50,3 +50,7 @@
 .btn.small{height:44px;font-size:14px;width:auto;padding:0 var(--sp-4)}
 .tip .done{display:flex;align-items:center;gap:6px;margin-top:var(--sp-3);font:700 14px var(--head);color:var(--green)}
 .hero-c .found svg{width:28px;height:28px;flex:none}
+.notes b{color:var(--ink)}
+.card.lumpq{display:flex;gap:var(--sp-3);align-items:flex-start;padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-4);background:#FFF7DA;border-color:#F5DE8F;font:700 13px/1.45 var(--body);color:#7A5A00}
+.card.lumpq input{width:22px;height:22px;flex:none;accent-color:var(--blue);margin-top:2px}
+.card.lumpq b{display:block;color:#5C4300;font-size:14px;margin-bottom:var(--sp-1)}
