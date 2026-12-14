@@ -13,6 +13,11 @@ document.getElementById('sprite')!.innerHTML = sprite;
 async function boot() {
   const db = await openDb();
   await seedDefaults(db);
+  if ((import.meta.env.DEV || import.meta.env.MODE === 'preview') && new URLSearchParams(location.search).has('sample')) {
+    const { sampleData } = await import('./dev/sample');
+    await db.replaceAll(sampleData(new Date(), (await db.all()).categories));
+    history.replaceState(null, '', location.pathname + '#/home');
+  }
   const store = createStore(db);
   await store.load();
   if (!store.data.value.settings.onboardingDone) go('onboarding');

@@ -25,3 +25,9 @@ describe('keypadToPaise', () => {
   test('empty is zero', () => expect(keypadToPaise('')).toBe(0));
   test('trailing dot', () => expect(keypadToPaise('7.')).toBe(700));
 });
+
+describe('formatINR rupees mode (Home/Plan headline figures)', () => {
+  test('rounds money left down to whole rupees', () => expect(formatINR(121670, { rupees: true })).toBe('₹1,216'));
+  test('rounds money over up (conservative)', () => expect(formatINR(-12050, { rupees: true })).toBe('−₹121'));
+  test('sign still works', () => expect(formatINR(3610, { rupees: true, sign: true })).toBe('+₹36'));
+});

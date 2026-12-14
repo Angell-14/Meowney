@@ -1,0 +1,4 @@
+.hero-wrap{position:relative}
+.hero{display:block}
+.say{position:absolute;left:22px;top:22px;max-width:62%}
+.scarf,.basket{display:block}
