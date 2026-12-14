@@ -207,7 +207,41 @@ streaming, insurance, or add your own) → savings amount → done, showing the 
 daily allowance. Step 5 is the tip for adding the app to the home screen, shown only when
 the app is opened in a normal Safari tab.
 
-## 9. Visual design — v7 (current): polished layout, Patchy + custom icons on white
+## 9. Visual design — v9 (current): creative, card-free screens + fluffy Patchy
+
+**v9** (`design/mockups-v9.html`, built by `design/tools/build_v9.py`) is the owner's
+favourite direction ("I love this homescreen"). It's built around illustrations on
+plain white, with very few boxed cards.
+
+**Patchy v2** (`tools/patchy2.py`) is fluffier and cuter:
+- Fur drawn as a cloud outline (many overlapping circles), with cheek tufts, a chest
+  tuft and a tuft on top of the head.
+- Tabby stripes on the forehead and an orange patch over one eye and ear.
+- Bigger sparkly two-tone eyes and sparkly blush.
+- A fluffy orange tail with a white tip, and pink toe beans on raised paws.
+- The same moods, plus the peek/paws poses.
+
+**Screens:**
+- **Home:** the big blue amount on white; Patchy next to a glass **coin jar** for
+  today's money (it empties as you spend and refills each morning); a three-stat row
+  with no box; the **week as a garland** of 7 coins hanging on a string; and **budget
+  bubbles**, circles filled like small tanks where size is the budget and the water
+  level is what's left.
+- **Add expense:** a floating sheet with Patchy peeking over its top edge, saying
+  "After this you still have €X today"; round category buttons; a plain keypad.
+- **Activity:** this week as **coin stacks** per day (height = spending, red top coins
+  above the daily line, today in blue), then a **timeline**: a dashed line with day
+  coins as nodes and entries hanging off it.
+- **Money plan:** the salary as a big number that "splits into three jars" (fixed
+  costs lilac, savings mint, to spend blue; fill = share of salary); a Patchy pill
+  with the daily and weekly amounts; **bills on a month strip** (1–31 dots, bill icons
+  hanging over their days); then a plain list.
+- **Payday:** a full screen with confetti, party Patchy next to a jar filling with
+  falling coins, the salary amount, a "Save it" / "Spend it" choice as two big round
+  buttons, the new daily budget inline, and the main button.
+- **Patchy's moods:** four moods on soft colour blobs, each with a speech pill.
+
+### v7 notes (layout details superseded by v9 where they differ)
 
 **v7** (`design/mockups-v7.html`, built from `design/v7-src.html`) keeps v6's
 ingredients and reworks the layout to look more polished:
