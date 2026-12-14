@@ -7,6 +7,8 @@ import { createStore, StoreProvider } from './app/store';
 import { openDb, seedDefaults, runCatchUp } from './db/db';
 import { go } from './app/router';
 import { todayKey } from './dates';
+import { toast } from './app/Toast';
+import { registerSW } from 'virtual:pwa-register';
 
 document.getElementById('sprite')!.innerHTML = sprite;
 
@@ -25,5 +27,14 @@ async function boot() {
   store.start();
   void navigator.storage?.persist?.();
   render(<StoreProvider store={store}><App /></StoreProvider>, document.getElementById('root')!);
+  // New versions apply quietly the next time the app is put away, then say hello.
+  if (localStorage.getItem('tally-updated')) { localStorage.removeItem('tally-updated'); setTimeout(() => toast('Updated ✨'), 600); }
+  const updateSW = registerSW({
+    onNeedRefresh() {
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) { localStorage.setItem('tally-updated', '1'); void updateSW(true); }
+      }, { once: true });
+    },
+  });
 }
 void boot();

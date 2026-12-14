@@ -10,6 +10,7 @@ import { Basket } from '../art/Basket';
 import { formatINR } from '../money';
 import { formatDayLong, greeting } from '../dates';
 import type { Summary } from '../budget/engine';
+import { InstallTipHost } from './InstallTip';
 import './home.css';
 
 const inr = (p: number) => formatINR(p, { rupees: true });
@@ -82,6 +83,7 @@ export function Home() {
           {s.streak > 0 && <div class="streak" aria-label={`${s.streak}-day streak`}><Icon name="flame" />{s.streak}</div>}
         </div>
       </div>
+      <InstallTipHost />
       <Hero s={s} morning={hello === 'Good morning'} />
       <div class="pad">
         <div class="sec8" style={{ marginTop: '2px' }}>

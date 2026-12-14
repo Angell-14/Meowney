@@ -108,3 +108,4 @@
 .chip-toggle{flex:none;height:46px;padding:0 14px;border-radius:16px;background:#F5F7FB;font:700 14px var(--body);color:var(--ink-2)}
 .chip-toggle.on{background:var(--blue-bg);color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
 .meta .pill-input{min-width:0}.meta{align-items:center}
+.install-tip{margin:8px 0 0;align-items:center}.install-tip span{flex:1}
