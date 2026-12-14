@@ -74,3 +74,21 @@ test('Spools, Tree and Clothesline render with labels', () => {
   expect(c.container.textContent).toContain('1st');
   expect(c.container.textContent).toContain('₹21,000');
 });
+
+test('KnotPath: every knot, glow and flag stays inside the 20pt screen margins', () => {
+  for (const nowAt of [0, 6]) {
+    const week = WEEK.map((d, i) => ({ ...d, state: i === nowAt ? 'now' as const : i < nowAt ? 'ok' as const : 'fut' as const }));
+    const { container, unmount } = render(<KnotPath days={week} />);
+    for (const c of container.querySelectorAll('circle')) {
+      const cx = Number(c.getAttribute('cx') ?? 0), r = Number(c.getAttribute('r') ?? 0);
+      if (!c.getAttribute('cx') || c.closest('[clip-path]')) continue; // translated marks; shading clipped to the ball
+      expect(cx - r).toBeGreaterThanOrEqual(20);
+      expect(cx + r).toBeLessThanOrEqual(370);
+    }
+    const flag = container.querySelector('[data-state="now"] g[transform^="translate"]')!;
+    const fx = Number(flag.getAttribute('transform')!.match(/translate\(([\d.-]+)/)![1]);
+    expect(fx).toBeGreaterThanOrEqual(20);
+    expect(fx + 52).toBeLessThanOrEqual(370);
+    unmount();
+  }
+});

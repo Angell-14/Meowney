@@ -10,7 +10,8 @@ const BLUE = '#3B7BFF', BLUE_D = '#2558D6', GREY = '#E5EAF2', GREY_D = '#CBD3E0'
 
 /** "This week": one knot per day on a wavy path, like a lesson path. Done days are yarn knots with ✓ or !. */
 export function KnotPath({ days, firstUse }: { days: DayStatus[]; firstUse?: DayKey | null }) {
-  const xs = days.map((_, i) => 30 + i * 55);
+  // Inside the 20pt screen margins: today's glow (r 30) at either end still ends at 20 / 370.
+  const xs = days.map((_, i) => Math.round(50 + (i * 290) / 6));
   const ys = days.map((_, i) => 44 + 14 * Math.sin(i * 1.1));
   const states: KnotState[] = days.map((d) => (firstUse && d.date < firstUse && (d.state === 'ok' || d.state === 'bad') ? 'pre' : d.state));
   const seg = (to: number) => `M${xs[0]} ${ys[0].toFixed(1)} ` + xs.slice(1, to + 1).map((x, k) => {
@@ -39,7 +40,7 @@ export function KnotPath({ days, firstUse }: { days: DayStatus[]; firstUse?: Day
         } else if (st === 'now') {
           knot = (
             <>
-              <circle class="knot-glow" cx={x} cy={y} r="30" fill="none" stroke={BLUE} stroke-width="3" opacity=".25" />
+              <circle class="knot-glow" cx={x} cy={y} r="28" fill="none" stroke={BLUE} stroke-width="3" opacity=".25" />
               <Yarn cx={x} cy={y} r={24} color="blue" loose={false} />
               <g transform={`translate(${x - 26} ${(y - 62).toFixed(1)})`}>
                 <rect width="52" height="24" rx="8" fill={BLUE} /><path d="M20 23 l6 7 l6 -7z" fill={BLUE} />
