@@ -207,7 +207,47 @@ streaming, insurance, or add your own) → savings amount → done, showing the 
 daily allowance. Step 5 is the tip for adding the app to the home screen, shown only when
 the app is opened in a normal Safari tab.
 
-## 9. Visual design — Home v12 (current) + v9 other screens
+## 9. Visual design — **Yarn** direction (chosen) · Home v14
+
+The owner compared v12 (jar shelf) with v13 (yarn) and chose **yarn**, because it
+looks cleaner and less crowded. The polished version is **Home v14**
+(`design/mockups-v14-home.html`, `design/tools/build_v14.py`; yarn drawing in
+`design/tools/yarn.py`).
+
+**Home v14:**
+- **Header:** the date plus "N days to payday" on one small line, the greeting (time
+  of day), and the streak chip.
+- **Hero:** Patchy sits on a round rug, turned toward today's **ball of yarn** and
+  reaching a paw out to it.
+  - **The ball is today's money.** Its size follows what's left: big and full each
+    morning, smaller as you spend.
+  - **A loose thread unrolls across the rug** as money is spent; the longer the
+    thread, the more spent.
+  - **A kraft tag tied to the ball's loose end** gives the amount in handwriting:
+    "₹610 · left today · of ₹920".
+  - **Patchy's speech bubble** carries the rollover news ("You saved ₹45 yesterday!",
+    "Fresh ball today!").
+- **"This week's scarf":** a knitted scarf with one stripe per day, Monday to Sunday:
+  - blue knit for days within the allowance
+  - coral knit for days that went over
+  - today half-knitted, with two knitting needles stuck in it
+  - future days as dashed outlines
+  - a blue fringe at the start and a dashed fringe at the end
+  The week's remaining money is on the right of the title.
+- **"Budget basket":** a woven wicker basket with one yarn ball per category, in the
+  category's colour. **Ball size follows the share of the budget left**
+  (r = 16 + 26·√fraction). Kraft tags on the rim show the icon and amount left; the
+  name sits under the basket, with a warning ("nearly gone!") when needed. "See all"
+  opens every category.
+- **Yarn ball drawing:** wrapped bands of 4 light strands each, with each band hiding
+  the ones under it, darker groove lines, a soft shade at the bottom right, a dark
+  outline, a floor shadow and a curly loose end.
+
+The other screens (Add, Activity, Plan, Payday, moods) still need redrawing in the
+yarn language. Until then the v9 screens below are the reference for layout and
+content only.
+
+## Earlier Home: v12 "jar shelf" (runner-up, kept for reference)
 
 **Currency: Indian rupees (₹ / INR)**, replacing € everywhere:
 - Indian digit grouping (`₹1,24,500.00`); amounts can drop the paise on Home
