@@ -8,7 +8,7 @@ import { YARN } from '../art/colors';
 import { formatINR } from '../money';
 import { formatDayShort } from '../dates';
 import { detectColumns, readTable, toTransactions, type Mapping } from '../import/parse';
-import { buildImport, commitImport, type ImportPlan } from '../import/plan';
+import { buildImport, commitImport, type ImportPlan, type MoneyAs } from '../import/plan';
 import './checkup.css';
 
 const inr = (p: number) => formatINR(p, { wholeNoDecimals: true });
@@ -60,10 +60,11 @@ export function Import() {
     setBusy(true);
     if (map) saveMapping(sigOf(rows, map), map);
     const n = await commitImport(store, plan);
-    toast(`${n} spends imported`);
+    toast(`${n} ${n === 1 ? 'line' : 'lines'} imported`);
     go('checkup');
   }
   const setRow = (id: string, patch: Partial<ImportPlan['rows'][number]>) => plan && setPlan({ ...plan, rows: plan.rows.map((r) => (r.id === id ? { ...r, ...patch } : r)) });
+  const setMoney = (id: string, patch: Partial<ImportPlan['money'][number]>) => plan && setPlan({ ...plan, money: plan.money.map((r) => (r.id === id ? { ...r, ...patch } : r)) });
 
   if (step === 'pick') {
     return (
@@ -146,6 +147,7 @@ export function Import() {
 
   if (step === 'review' && plan) {
     const inc = plan.rows.filter((r) => r.include);
+    const moneyCount = plan.money.filter((m) => m.as !== 'skip').length;
     const total = inc.reduce((t, r) => t + r.txn.amount, 0);
     const first = plan.rows[0]?.txn.date, last = plan.rows[plan.rows.length - 1]?.txn.date;
     const catOptions = [...cats.map((c) => ({ id: c.id, name: c.name })), ...(cats.some((c) => c.id === 'other') ? [] : [{ id: 'other', name: 'Other' }])];
@@ -159,9 +161,9 @@ export function Import() {
         </div>
         <ul class="notes">
           {plan.rows.some((r) => r.dup) && <li>{plan.rows.filter((r) => r.dup).length} already in Meowney, left out (you can tick them back).</li>}
-          {plan.credits > 0 && <li>{plan.credits} money-in lines skipped. Your salary is already here.</li>}
+          {plan.money.length > 0 && <li>{plan.money.length} money-in {plan.money.length === 1 ? 'line is' : 'lines are'} sorted below: refunds lower your spending, money from people adds to your budget, and salary or transfers between your own accounts are skipped.</li>}
           {plan.thisPeriod && plan.thisPeriod.count > 0 && (
-            <li><b>{plan.thisPeriod.count} {plan.thisPeriod.count === 1 ? 'spend' : 'spends'} ({inr(plan.thisPeriod.total)}) {plan.thisPeriod.count === 1 ? 'is' : 'are'} from this month</b>, since {formatDayShort(plan.thisPeriod.from)}. They count toward this month's budget, so your daily budget updates.</li>
+            <li><b>{plan.thisPeriod.count} {plan.thisPeriod.count === 1 ? 'spend' : 'spends'} ({inr(plan.thisPeriod.total)}) {plan.thisPeriod.count === 1 ? 'is' : 'are'} from this month</b>, since {formatDayShort(plan.thisPeriod.from)}. They count toward this month's budget, so your daily budget updates.{plan.thisPeriod.moneyIn > 0 && <> Money in this month (+{inr(plan.thisPeriod.moneyIn)}) adds to it.</>}</li>
           )}
           {plan.lump && !plan.lump.gapFrom && <li>Your rough "Before Meowney" guess ({inr(plan.lump.amount)}) will be replaced by these real spends.</li>}
           <li>Tap a category to change it. <button class="link" onClick={() => setStep('map')}>Columns wrong?</button></li>
@@ -194,7 +196,35 @@ export function Import() {
             );
           })}
         </div>
-        <div class="stickybar"><button class="btn" disabled={busy || inc.length === 0} onClick={save}>{inc.length ? `Import ${inc.length} ${inc.length === 1 ? 'spend' : 'spends'}` : 'Nothing to import'}</button></div>
+        {plan.money.length > 0 && (
+          <>
+            <div class="sec8"><h2>Money in</h2><span class="secs">{inr(plan.money.filter((m) => m.as !== 'skip').reduce((t, m) => t + m.txn.amount, 0))} coming in</span></div>
+            <div class="card list review">
+              {plan.money.map((m) => (
+                <div key={m.id} class={`lrow plain irow money${m.as === 'skip' ? ' off' : ''}`}>
+                  <span class="lic" style={{ background: '#E9F8F0' }}><Icon name={m.why === 'salary' ? 'salary' : 'wallet'} /></span>
+                  <div>
+                    <div class="lt clip">{m.merchant}{m.dup && <span class="tagf dup">Already in</span>}</div>
+                    <div class="ls">{formatDayShort(m.txn.date)} ·{' '}
+                      <select class="catpick" aria-label={`What is ${m.merchant}?`} value={m.as} onChange={(e) => setMoney(m.id, { as: (e.target as HTMLSelectElement).value as MoneyAs })}>
+                        <option value="refund">Refund</option>
+                        <option value="income">Money in</option>
+                        <option value="skip">{m.why === 'salary' ? 'Salary · skip' : m.why === 'transfer' ? 'Own transfer · skip' : 'Skip'}</option>
+                      </select>
+                      {m.as === 'refund' && (
+                        <select class="catpick" aria-label={`Refund for which category?`} title="Which category was this refund for?" value={m.categoryId} onChange={(e) => setMoney(m.id, { categoryId: (e.target as HTMLSelectElement).value })}>
+                          {catOptions.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+                        </select>
+                      )}
+                    </div>
+                  </div>
+                  <div class="la n inc">+{inr(m.txn.amount)}</div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+        <div class="stickybar"><button class="btn" disabled={busy || inc.length + moneyCount === 0} onClick={save}>{inc.length + moneyCount ? `Import ${inc.length + moneyCount} ${inc.length + moneyCount === 1 ? 'line' : 'lines'}` : 'Nothing to import'}</button></div>
       </div>
     );
   }

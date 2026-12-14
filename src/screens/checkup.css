@@ -54,3 +54,7 @@
 .card.lumpq{display:flex;gap:var(--sp-3);align-items:flex-start;padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-4);background:#FFF7DA;border-color:#F5DE8F;font:700 13px/1.45 var(--body);color:#7A5A00}
 .card.lumpq input{width:22px;height:22px;flex:none;accent-color:var(--blue);margin-top:2px}
 .card.lumpq b{display:block;color:#5C4300;font-size:14px;margin-bottom:var(--sp-1)}
+.review .irow.money{grid-template-columns:44px 1fr auto}
+.review .irow.money .ls{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.review .irow.money .catpick{max-width:100%}
+.review .irow.money.off{opacity:.6}

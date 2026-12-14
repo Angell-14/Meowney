@@ -42,11 +42,14 @@ export function checkup(data: AppData, today: DayKey, months: 1 | 3): Checkup {
   const everydayTotal = everyday.reduce((t, e) => t + e.amount, 0);
 
   // where it goes (everyday spending)
+  const refunds = data.entries.filter((e) => e.type === 'income' && e.refund && e.date >= from && e.date <= today);
   const byCat = new Map<string, number>();
   for (const e of everyday) byCat.set(e.categoryId, (byCat.get(e.categoryId) ?? 0) + e.amount);
+  for (const e of refunds) if (byCat.has(e.categoryId)) byCat.set(e.categoryId, Math.max(0, byCat.get(e.categoryId)! - e.amount));
   const budgetOf = (id: string) => data.categories.find((c) => c.id === id)?.monthlyBudget ?? null;
-  const byCategory: CatSpend[] = [...byCat].sort((a, b) => b[1] - a[1])
-    .map(([categoryId, total]) => ({ categoryId, total, monthly: perMonth(total), share: everydayTotal ? total / everydayTotal : 0, budget: budgetOf(categoryId) }));
+  const netTotal = [...byCat.values()].reduce((t, v) => t + v, 0);
+  const byCategory: CatSpend[] = [...byCat].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1])
+    .map(([categoryId, total]) => ({ categoryId, total, monthly: perMonth(total), share: netTotal ? total / netTotal : 0, budget: budgetOf(categoryId) }));
 
   // places you spend at (everyday)
   const placeMap = new Map<string, Place>();
@@ -55,6 +58,10 @@ export function checkup(data: AppData, today: DayKey, months: 1 | 3): Checkup {
     const p = placeMap.get(k) ?? { name: nameOf(e), categoryId: e.categoryId, total: 0, count: 0, avg: 0, perMonth: 0 };
     p.total += e.amount; p.count++;
     placeMap.set(k, p);
+  }
+  for (const e of refunds) {
+    const p = placeMap.get(keyOf(nameOf(e)));
+    if (p) p.total = Math.max(0, p.total - e.amount);
   }
   const allPlaces = [...placeMap.values()].map((p) => ({ ...p, avg: Math.round(p.total / p.count), perMonth: (p.count * 30) / days }));
   const places = allPlaces.filter((p) => p.count >= 2).sort((a, b) => b.total - a.total).slice(0, 6);
@@ -128,7 +135,7 @@ export function checkup(data: AppData, today: DayKey, months: 1 | 3): Checkup {
 
   return {
     from, to: today, months, days, enough: days >= 7 && spends.length >= 5,
-    everydayMonthly: perMonth(everydayTotal), billsMonthly: perMonth(bills.reduce((t, e) => t + e.amount, 0)),
+    everydayMonthly: perMonth(netTotal), billsMonthly: perMonth(bills.reduce((t, e) => t + e.amount, 0)),
     byCategory, places, small, subscriptions, weekend, tips: top,
     couldSave: top.reduce((t, x) => t + x.saving, 0),
   };

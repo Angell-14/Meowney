@@ -100,3 +100,12 @@ test('the same price now and then (movie tickets) is not a subscription', () => 
   expect(r.subscriptions.map((s) => s.name)).not.toContain('BookMyShow');
   expect(r.subscriptions.map((s) => s.name)).toContain('Netflix');
 });
+
+test('refunds come off the category they were spent in', () => {
+  const es = [...threeMonths(), entry({ type: 'income', date: '2026-12-10', amount: 45000, categoryId: 'eating', note: 'Swiggy', refund: true })];
+  const plain = checkup({ ...data(TODAY, threeMonths()), categories: cats }, TODAY, 3);
+  const r = checkup({ ...data(TODAY, es), categories: cats }, TODAY, 3);
+  const eat = (x: typeof r) => x.byCategory.find((c) => c.categoryId === 'eating')!;
+  expect(eat(plain).total - eat(r).total).toBe(45000);
+  expect(r.places.find((p) => p.name === 'Swiggy')!.total).toBe(plain.places.find((p) => p.name === 'Swiggy')!.total - 45000);
+});

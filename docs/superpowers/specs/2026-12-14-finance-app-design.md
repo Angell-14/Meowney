@@ -254,6 +254,12 @@ Duolingo-inspired layer on the yarn direction; mockups in `design/mockups-v16.ht
   logged spend matches the same day within 5%. Importing the same file twice adds nothing. The
   "Before Meowney" guess is replaced automatically only when the statement reaches the day before
   you started; otherwise the review asks, naming the days the statement doesn't cover.
+- **Money in** from a statement is sorted, each line changeable in the review: salary → skipped
+  (already in the app; matched within 2% and 5 days and tagged "Already in"); transfers between
+  your own accounts / FDs → skipped; refunds and cashback → saved as income with `refund: true`
+  and the category it came back to (the check-up subtracts it there; this month it adds back to
+  the budget); money from people and interest → income (this month it raises the budget).
+  Money in already in the app is a duplicate.
 - **Check-up** (`#/checkup`, from Plan and Settings): last month or last 3 months, scaled to a month
   when less data exists (needs a week). Where everyday money goes by category; top places; small
   spends that add up (≤₹300, ~4+/month); subscriptions (same place, same amount, once a month on

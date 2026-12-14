@@ -15,6 +15,8 @@ export interface Entry {
   recurringId?: string;
   /** Came from a bank statement import. */
   imported?: boolean;
+  /** Income that is money back for a purchase (refund, cashback); categoryId is the category it came back to. */
+  refund?: boolean;
   createdAt: number;
   updatedAt: number;
 }

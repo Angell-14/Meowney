@@ -14,7 +14,7 @@ test('only spending is imported; categories guessed; future dates and credits le
   expect(plan.rows.map((r) => [r.merchant, r.categoryId, r.isBill, r.include])).toEqual([
     ['Swiggy', 'eating', false, true], ['Netflix', 'bills', true, true],
   ]);
-  expect(plan.credits).toBe(1);
+  expect(plan.money.map((m) => [m.merchant, m.as])).toEqual([['Salary', 'skip']]);
   expect(plan.future).toBe(1);
 });
 
@@ -36,7 +36,7 @@ test('commit saves the spends, and drops the "Before Meowney" guess when real sp
   const d = data('2026-12-17', [entry({ id: 'lump', date: '2026-12-02', amount: 500000, categoryId: 'other', note: 'Before Meowney' })]);
   d.settings.firstUseDate = '2026-12-10';
   const { store } = await makeStore(new Date(2026, 11, 17, 10), d);
-  const plan = buildImport([t('2026-12-05', 'UPI-ZOMATO-1', 380), t('2026-11-15', 'MYNTRA', 1999), t('2026-12-09', 'NEFT REFUND', 50, 'credit')], store.data.value, '2026-12-17');
+  const plan = buildImport([t('2026-12-05', 'UPI-ZOMATO-1', 380), t('2026-11-15', 'MYNTRA', 1999), t('2026-12-09', 'IMPS-SELF TRANSFER', 50, 'credit')], store.data.value, '2026-12-17');
   expect(plan.replaceLump).toBe('lump');
   const n = await commitImport(store, plan);
   expect(n).toBe(2);
@@ -72,7 +72,7 @@ describe('a statement that runs into this month (e.g. 1 Oct – 14 Dec)', () => 
   test('it says how much of this pay period the imported spends cover', () => {
     const d = data('2026-12-14'); // salary on 2 Dec
     const plan = buildImport([t('2026-11-28', 'MYNTRA', 999), t('2026-12-03', 'UPI-ZOMATO-1', 350), t('2026-12-09', 'UPI-UBER-1', 150)], d, '2026-12-14');
-    expect(plan.thisPeriod).toEqual({ from: '2026-12-02', count: 2, total: 50000 });
+    expect(plan.thisPeriod).toEqual({ from: '2026-12-02', count: 2, total: 50000, moneyIn: 0 });
   });
 
   test('the "Before Meowney" guess is only replaced automatically when the statement reaches the day you started', () => {
@@ -102,4 +102,46 @@ test('review screen: this-month note, and the guess question when the statement 
   const q = screen.getByRole('checkbox', { name: /Replace my "Before Meowney" guess/ }) as HTMLInputElement;
   expect(q.checked).toBe(false);
   expect(document.body.textContent).toContain('6 Dec to 13 Dec');
+});
+
+describe('money in', () => {
+  test('each kind of money in gets a sensible default', () => {
+    const d = data('2026-12-14'); // salary ₹65,000 on 2 Dec already in the app
+    const plan = buildImport([
+      t('2026-12-02', 'NEFT-SALARY DEC-ACME PVT LTD', 65000, 'credit'),   // already in the app
+      t('2026-11-01', 'SALARY NOV ACME', 65000, 'credit'),                 // an older salary
+      t('2026-12-06', 'AMAZON REFUND ORDER 402', 1299, 'credit'),           // refund
+      t('2026-12-07', 'UPI-RIYA SHARMA-RIYA@OKSBI-DINNER', 650, 'credit'),  // a friend paying back
+      t('2026-12-08', 'IMPS-SELF TRANSFER FROM SAVINGS', 10000, 'credit'),  // own money moving
+      t('2026-12-09', 'INT.PD:01-09-2026 TO 30-11-2026', 210, 'credit'),     // interest
+    ], d, '2026-12-14');
+    expect(plan.money.map((r) => [r.merchant, r.as, r.dup])).toEqual([
+      ['Salary', 'skip', false],
+      ['Salary', 'skip', true],
+      ['Amazon', 'refund', false],
+      ['Riya Sharma', 'income', false],
+      ['Own account transfer', 'skip', false],
+      ['Interest', 'income', false],
+    ]);
+    expect(plan.money.find((r) => r.as === 'refund')!.categoryId).toBe('other'); // fixture has no Shopping
+  });
+
+  test('refunds and money back are saved as income, and this month they raise the budget', async () => {
+    const { store } = await makeStore(new Date(2026, 11, 14, 10), data('2026-12-14'));
+    const before = store.summary.value!.allowance;
+    const plan = buildImport([t('2026-12-06', 'SWIGGY REFUND', 300, 'credit'), t('2026-12-07', 'UPI-RIYA-RIYA@OKSBI', 650, 'credit')], store.data.value, '2026-12-14');
+    expect(plan.thisPeriod).toMatchObject({ moneyIn: 95000 });
+    await commitImport(store, plan);
+    const inc = store.data.value.entries.filter((e) => e.imported && e.type === 'income');
+    const got = inc.map((e) => [e.note, e.refund ?? false, e.categoryId, e.isSalary]);
+    expect(got).toHaveLength(2);
+    expect(got).toEqual(expect.arrayContaining([['Swiggy', true, 'eating', false], ['Riya', false, 'income', false]]));
+    expect(store.summary.value!.allowance).toBeGreaterThan(before);
+  });
+
+  test('money in that is already in the app is not added again', () => {
+    const d = data('2026-12-14', [entry({ type: 'income', date: '2026-12-07', amount: 65000, categoryId: 'income', note: 'Riya' })]);
+    const plan = buildImport([t('2026-12-07', 'UPI-RIYA-RIYA@OKSBI', 650, 'credit')], d, '2026-12-14');
+    expect(plan.money[0]).toMatchObject({ dup: true, as: 'skip' });
+  });
 });

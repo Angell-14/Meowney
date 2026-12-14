@@ -15,7 +15,7 @@ type Filter = 'all' | 'spent' | 'income' | 'bills';
 const FILTERS: Array<[Filter, string]> = [['all', 'All'], ['spent', 'Spent'], ['income', 'Income'], ['bills', 'Bills']];
 
 export function catLook(e: Entry, cats: Category[]): { name: string; icon: string; color: Wool } {
-  if (e.type === 'income') return e.isSalary ? { name: 'Salary', icon: 'salary', color: 'mint' } : { name: 'Income', icon: 'wallet', color: 'mint' };
+  if (e.type === 'income') return e.isSalary ? { name: 'Salary', icon: 'salary', color: 'mint' } : e.refund ? { name: 'Refund', icon: 'wallet', color: 'mint' } : { name: 'Income', icon: 'wallet', color: 'mint' };
   const c = cats.find((x) => x.id === e.categoryId);
   return c ? { name: c.name, icon: c.icon, color: c.color } : { name: 'Other', icon: 'more', color: 'grey' };
 }
