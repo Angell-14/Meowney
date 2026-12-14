@@ -207,7 +207,30 @@ streaming, insurance, or add your own) → savings amount → done, showing the 
 daily allowance. Step 5 is the tip for adding the app to the home screen, shown only when
 the app is opened in a normal Safari tab.
 
-## 9. Visual design — v9 (current): creative, card-free screens + fluffy Patchy
+## 9. Visual design — v10 Home "Patchy's cozy corner" (current) + v9 other screens
+
+**Home v10** (`design/mockups-v10-home.html`, built by `design/tools/build_v10.py`)
+replaces v9 Home. The owner found the big floating blue amount "off" and asked for a
+more creative, real-world-inspired idea. Home is now a little illustrated room:
+- **Window shows the real time of day:**
+  - **Evening/night:** a navy sky, crescent moon, stars and dark clouds.
+  - **Morning/day:** a light sky with the sun and white clouds.
+  - The greeting matches ("Good morning" / "Good evening").
+- **The week as fairy lights:** 7 coins hang on a string above the window (gold = good
+  day, red ✕ = over, today glowing, future dashed), with a kraft-paper tag at the end
+  saying how much is left this week.
+- **A wooden shelf** with a small plant. Patchy sits on it, waving, with a speech
+  bubble ("Purr-fect day!", or "New day, full jar!" in the morning).
+- **The coin jar on the shelf is today's money:** it fills with coins each morning and
+  empties as you spend. **Today's amount is handwritten on a kraft label** tied to the
+  jar with twine ("€23.60 · left today · of €36.40"), in **Caveat** (a handwriting
+  font, self-hosted) with dark ink. There's no big blue number any more.
+- **Below the scene:** a three-stat row (spent today, days to payday, change from
+  yesterday), then the **budget bubbles**.
+
+The other screens stay as in v9 below.
+
+## v9 notes: creative, card-free screens + fluffy Patchy
 
 **v9** (`design/mockups-v9.html`, built by `design/tools/build_v9.py`) is the owner's
 favourite direction ("I love this homescreen"). It's built around illustrations on
