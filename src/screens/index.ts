@@ -6,9 +6,11 @@ import { Payday } from './Payday';
 import { Budgets } from './Budgets';
 import { Settings } from './Settings';
 import { Onboarding } from './Onboarding';
+import { Checkup } from './Checkup';
+import { Import } from './Import';
 
 /** Route → screen component. Each screen task replaces its placeholder. */
 export const SCREENS: Record<Route, () => preact.JSX.Element | null> = {
   home: Home, activity: Activity, plan: Plan, settings: Settings,
-  budgets: Budgets, onboarding: Onboarding, payday: Payday,
+  budgets: Budgets, onboarding: Onboarding, payday: Payday, checkup: Checkup, import: Import,
 };

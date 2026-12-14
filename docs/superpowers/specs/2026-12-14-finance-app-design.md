@@ -238,6 +238,24 @@ Duolingo-inspired layer on the yarn direction; mockups in `design/mockups-v16.ht
   are concentric (sheet 36 − 20 padding = 16 for its buttons). Small controls get a 44×44pt
   hit area.
 
+## 8c. Statement import and money check-up (built)
+
+- **Import** (`#/import`, from Settings and the check-up): CSV/TSV/TXT and Excel (.xlsx/.xls via SheetJS
+  0.20.3 from the SheetJS CDN, lazy-loaded). Read on the phone. Finds the header row and columns
+  (Withdrawal/Deposit, or Amount + Dr/Cr, or signed Amount); manual column picker as fallback,
+  remembered per header. Only spending is imported. Merchant names are cleaned from narrations
+  (UPI/POS strings) and categories guessed from a list of common Indian merchants; bills are marked
+  fixed. Anything matching a spend already in the app (same amount within 2 days) is a duplicate and
+  left out. Real spends covering the "Before Meowney" period replace that guess. Every line is
+  reviewed (tick, category) before saving; entries are marked `imported`.
+- **Check-up** (`#/checkup`, from Plan and Settings): last month or last 3 months, scaled to a month
+  when less data exists (needs a week). Where everyday money goes by category; top places; small
+  spends that add up (≤₹300, ~4+/month); subscriptions (same place, same amount, once a month on
+  about the same day, 2+ months; essentials like rent/internet/EMI listed but never told to cancel);
+  weekend vs weekday. Tips are ranked by monthly saving; budget tips apply with one tap.
+- **Second opinion:** "Share summary" sends category totals and shops (never people you paid) to the
+  iOS share sheet, e.g. the Claude or ChatGPT app. Nothing leaves the phone unless shared.
+
 ## 9. Visual design — **Yarn** direction (chosen) · Home v14
 
 The owner compared v12 (jar shelf) with v13 (yarn) and chose **yarn**, because it

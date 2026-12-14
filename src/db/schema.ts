@@ -13,6 +13,8 @@ export interface Entry {
   isFixed: boolean;
   isSalary: boolean;
   recurringId?: string;
+  /** Came from a bank statement import. */
+  imported?: boolean;
   createdAt: number;
   updatedAt: number;
 }

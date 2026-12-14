@@ -15,7 +15,8 @@
   "dependencies": {
     "@preact/signals": "^2.12.0",
     "idb": "^8.0.4",
-    "preact": "^11.3.0"
+    "preact": "^11.3.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",

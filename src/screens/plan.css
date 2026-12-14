@@ -12,3 +12,9 @@
 .iconpick.on{background:var(--blue-bg);border-color:var(--blue-l)}
 .small{font:700 13px var(--body);color:var(--ink-3)}
 .plan .card.list{padding:0 var(--sp-4)}
+.card.cta{display:flex;align-items:center;gap:var(--sp-3);width:100%;text-align:left;padding:var(--sp-3) var(--sp-4);margin-top:var(--sp-4)}
+.card.cta:active{transform:translateY(2px);border-bottom-width:2px;margin-bottom:2px}
+.card.cta b{display:block;font:700 16px var(--head)}
+.card.cta small{display:block;font:700 13px var(--body);color:var(--ink-3)}
+.card.cta>span:nth-child(2){flex:1}
+.card.cta .chev{transform:scaleX(-1);color:var(--ink-3)}

@@ -1,7 +1,7 @@
 import { signal } from '@preact/signals';
 
-export type Route = 'home' | 'activity' | 'plan' | 'settings' | 'budgets' | 'onboarding' | 'payday';
-const ROUTES: Route[] = ['home', 'activity', 'plan', 'settings', 'budgets', 'onboarding', 'payday'];
+export type Route = 'home' | 'activity' | 'plan' | 'settings' | 'budgets' | 'onboarding' | 'payday' | 'checkup' | 'import';
+const ROUTES: Route[] = ['home', 'activity', 'plan', 'settings', 'budgets', 'onboarding', 'payday', 'checkup', 'import'];
 
 const parse = (): Route => {
   const h = (typeof location !== 'undefined' ? location.hash : '').replace(/^#\/?/, '');

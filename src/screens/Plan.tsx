@@ -1,4 +1,5 @@
 import { useStore } from '../app/store';
+import { go } from '../app/router';
 import { openAmountSheet, openRecurringSheet } from '../sheets/open';
 import { ordinal } from '../sheets/RecurringSheet';
 import { Tree } from '../art/Tree';
@@ -44,6 +45,11 @@ export function Plan() {
         <div class="daypill"><span class="face"><svg width="36" height="30" aria-hidden="true"><use href="#cat-face" /></svg></span><span>That's about <b class="n">{inr(perDay)}</b> a day, or <b class="n">{inr(perDay * 7)}</b> a week</span></div>
         {budgetSum > s.spendingMoney && <div class="banner"><Icon name="ui-cal" size={18} />Your category budgets add up to more than your spending money.</div>}
         <button class="textbtn savings-link" onClick={() => openAmountSheet({ title: 'Savings each month', initial: settings.savingsPerPeriod, onSave: (v) => { void store.saveSettings({ savingsPerPeriod: v }); } })}>Change savings ({inr(settings.savingsPerPeriod)} a month)</button>
+        <button class="card cta" onClick={() => go('checkup')}>
+          <span class="lic" style={{ background: '#E9F8F0' }}><Icon name="savings" /></span>
+          <span><b>Money check-up</b><small>Where your money goes, and where you could cut</small></span>
+          <Icon name="ui-back" size={18} class="chev" />
+        </button>
         <div class="sec8"><h2>Bills on the line</h2><button class="pill" onClick={() => openRecurringSheet()}>+ Add</button></div>
       </div>
       <Clothesline bills={bills} />

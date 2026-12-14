@@ -71,6 +71,8 @@ export function Settings() {
       {msg && <div class="banner warn" role="alert">{msg}</div>}
       <div class="card list">
       <Row icon="groceries" label="Categories & budgets" onClick={() => go('budgets')} />
+      <Row icon="savings" label="Money check-up" sub="Where you could cut" onClick={() => go('checkup')} />
+      <Row icon="wallet" label="Import a bank statement" sub="Excel or CSV, read on this phone" onClick={() => go('import')} />
       <Row icon="savings" label="Savings each month" sub={formatINR(d.settings.savingsPerPeriod, { wholeNoDecimals: true })}
         onClick={() => openAmountSheet({ title: 'Savings each month', initial: d.settings.savingsPerPeriod, onSave: (v) => { void store.saveSettings({ savingsPerPeriod: v }); } })} />
       <Row icon="wallet" label="Back up now" sub={d.settings.lastBackupAt ? `Last backup ${new Date(d.settings.lastBackupAt).toLocaleDateString('en-IN')}` : 'Never backed up'} onClick={backup} />

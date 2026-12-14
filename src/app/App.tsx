@@ -28,7 +28,7 @@ export function App() {
           <div class="dock">
             <nav class="tabs" aria-label="Main">
               {TABS.map((t) => (
-                <a key={t.key} class={`tab${t.key === r || (r === 'budgets' && t.key === 'home') ? ' on' : ''}`} href={`#/${t.key}`} aria-current={t.key === r ? 'page' : undefined}>
+                <a key={t.key} class={`tab${t.key === r || (r === 'budgets' && t.key === 'home') || ((r === 'checkup' || r === 'import') && t.key === 'plan') ? ' on' : ''}`} href={`#/${t.key}`} aria-current={t.key === r ? 'page' : undefined}>
                   <Icon name={`tab-${t.key}`} />
                   {t.label}
                 </a>
