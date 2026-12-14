@@ -243,9 +243,41 @@ looks cleaner and less crowded. The polished version is **Home v14**
   the ones under it, darker groove lines, a soft shade at the bottom right, a dark
   outline, a floor shadow and a curly loose end.
 
-The other screens (Add, Activity, Plan, Payday, moods) still need redrawing in the
-yarn language. Until then the v9 screens below are the reference for layout and
-content only.
+**All screens in yarn** (`design/mockups-v15.html`, `design/tools/build_v15.py`).
+Sample data is Indian (Zepto, Swiggy, Myntra, metro card, chai):
+- **Add expense:**
+  - **Sheet:** a floating sheet with Patchy peeking over its top edge, and a bubble
+    saying "After this you still have ₹490 today".
+  - **Amount:** a big "₹120".
+  - **Categories are small yarn balls** in each category's colour, with the icon on a
+    white centre badge; the selected one has a blue ring and a tick.
+  - **Below:** note and date pills, a plain keypad, and the main button.
+- **Activity:**
+  - **This week as thread spools**, one per day. The thicker the thread, the more
+    spent; coral thread means the day went over, blue is today, and future days are
+    bare wooden reels. Each spool shows its amount.
+  - **Search and filters:** a search field and filter chips.
+  - **Timeline:** a wavy yarn thread runs down the side, with a small yarn "knot" per
+    day (blue if fine, coral if over) and the day's entries hanging off it.
+- **Money plan:**
+  - **The salary as a big gold yarn ball** with a kraft tag ("₹65,000 · your salary").
+    It splits along three threads into three balls sized by share: fixed costs
+    (lilac), savings (green) and to spend (blue), with amounts under them.
+  - **Daily amount:** a Patchy pill, "That's about ₹920 a day, or ₹6,440 a week".
+  - **"Bills on the line":** a clothesline with wooden pegs holding kraft tags, one
+    per due date (1st, 3rd, 15th, 19th), each with the bill icons and total, evenly
+    spaced. The bill list follows.
+- **Payday:** a full screen with confetti and party Patchy next to **a brand-new yarn
+  ball tied with a pink bow** ("A brand-new ball of yarn arrived · ₹65,000"); then
+  "You had ₹1,860 left last month. What should Patchy do with it?" with **Save it**
+  and **Spend it** buttons (+₹56 a day), the new daily budget (₹975 for 33 days), and
+  "Start the new month".
+- **Patchy's moods:** a 2×2 grid, each mood with a matching yarn state:
+  - happy: a full ball
+  - worried: a tiny ball
+  - sad: a tangled coral thread
+  - party: a gold ball
+  Each has a speech pill.
 
 ## Earlier Home: v12 "jar shelf" (runner-up, kept for reference)
 
