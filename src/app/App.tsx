@@ -4,6 +4,7 @@ import { Toast } from './Toast';
 import { activeSheet, openEntrySheet } from '../sheets/open';
 import { SheetHost } from '../sheets/SheetHost';
 import { SCREENS } from '../screens';
+import { useStore } from './store';
 
 const TABS: Array<{ key: Route; label: string }> = [
   { key: 'home', label: 'Home' },
@@ -16,8 +17,10 @@ export function App() {
   const r = route.value;
   const Screen = SCREENS[r];
   const showDock = r !== 'onboarding' && r !== 'payday';
+  const store = useStore();
   return (
     <div class="app">
+      {!store.db.persistent && <div class="pad"><div class="banner" role="note">This preview can't save on this device, so changes disappear when you close it.</div></div>}
       <main key={r} class="screen"><Screen /></main>
       {showDock && (
         <>

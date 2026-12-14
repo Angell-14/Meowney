@@ -4,7 +4,7 @@ import './styles/tokens.css';
 import './styles/app.css';
 import { App } from './app/App';
 import { createStore, StoreProvider } from './app/store';
-import { openDb, seedDefaults, runCatchUp } from './db/db';
+import { openDb, memoryDb, seedDefaults, runCatchUp, type Db } from './db/db';
 import { go } from './app/router';
 import { todayKey } from './dates';
 import { toast } from './app/Toast';
@@ -13,7 +13,8 @@ import { registerSW } from 'virtual:pwa-register';
 document.getElementById('sprite')!.innerHTML = sprite;
 
 async function boot() {
-  const db = await openDb();
+  let db: Db;
+  try { db = await openDb(); await db.all(); } catch { db = memoryDb(); }
   await seedDefaults(db);
   if ((import.meta.env.DEV || import.meta.env.MODE === 'preview') && new URLSearchParams(location.search).has('sample')) {
     const { sampleData } = await import('./dev/sample');

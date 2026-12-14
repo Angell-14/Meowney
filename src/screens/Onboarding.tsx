@@ -80,6 +80,12 @@ export function Onboarding() {
   const paid = step === 5 ? billsPaidSince(answers(), today) : [];
   const setBill = (i: number, patch: Partial<(typeof bills)[number]>) => setBills(bills.map((b, k) => (k === i ? { ...b, ...patch } : b)));
   const next = () => setStep((s) => (s === 3 && salaryDate >= today ? 5 : s + 1));
+  async function exploreSample() {
+    const { sampleData } = await import('../dev/sample');
+    await store.db.replaceAll(sampleData(store.now(), store.data.value.categories));
+    await store.load();
+    go('home');
+  }
   async function finish() { setBusy(true); await completeOnboarding(store, answers()); go('home'); }
 
   return (
@@ -92,6 +98,7 @@ export function Onboarding() {
           <p class="ob-sub">Tell me about your salary and bills, and I'll work out what you can spend each day, until the next payday.</p>
           <p class="ob-privacy"><Icon name="insurance" size={20} /> Your data stays on this phone. No accounts, no tracking.</p>
           <button class="btn" onClick={next}>Let's start</button>
+          {import.meta.env.MODE === 'preview' && <button class="textbtn" onClick={exploreSample}>Just looking? Explore with sample data</button>}
         </div>
       )}
       {step === 1 && (

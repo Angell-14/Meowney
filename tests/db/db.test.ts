@@ -55,3 +55,18 @@ test('clear() empties every store', async () => {
   expect(all.entries).toHaveLength(0);
   expect(all.categories).toHaveLength(0);
 });
+
+test('memoryDb behaves like the real store (fallback when the browser refuses storage)', async () => {
+  const { memoryDb } = await import('../../src/db/db');
+  const db = memoryDb();
+  await seedDefaults(db);
+  await db.putEntry(e({ id: 'm1' }));
+  await db.putRecurring({ id: 'rent', type: 'expense', amount: 1, categoryId: 'bills', note: 'Rent', dayOfMonth: 1, isFixed: true, active: true, startDate: '2026-11-01', skippedDates: [] });
+  await db.putEntry(e({ id: 'g', recurringId: 'rent', date: '2027-01-01' }));
+  await db.deleteEntry('g');
+  const all = await db.all();
+  expect(all.entries.map((x) => x.id)).toEqual(['m1']);
+  expect(all.recurring[0].skippedDates).toEqual(['2027-01-01']);
+  expect(all.categories[0].name).toBe('Groceries');
+  expect(db.persistent).toBe(false);
+});

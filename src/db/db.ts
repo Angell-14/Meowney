@@ -11,6 +11,8 @@ export const uid = () =>
   (globalThis.crypto && 'randomUUID' in globalThis.crypto ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`);
 
 export interface Db {
+  /** false for the in-memory fallback, which forgets everything on reload. */
+  persistent: boolean;
   all(): Promise<AppData>;
   putEntry(e: Entry): Promise<void>;
   putEntries(es: Entry[]): Promise<void>;
@@ -35,6 +37,7 @@ export async function openDb(name = 'tally-v1'): Promise<Db> {
     },
   });
   const db: Db = {
+    persistent: true,
     async all() {
       const [entries, categories, recurring, choices, settings] = await Promise.all([
         idb.getAll('entries'), idb.getAll('categories'), idb.getAll('recurring'), idb.getAll('choices'), idb.get('settings', 'settings'),
@@ -106,4 +109,39 @@ export async function runCatchUp(db: Db, today: DayKey): Promise<number> {
   const now = Date.now();
   await db.putEntries(due.map((d) => ({ ...d, id: uid(), createdAt: now, updatedAt: now })));
   return due.length;
+}
+
+/** In-memory stand-in used when the browser refuses IndexedDB (e.g. a sandboxed preview). */
+export function memoryDb(): Db {
+  const st = { entries: new Map<string, Entry>(), categories: new Map<string, Category>(), recurring: new Map<string, Recurring>(), choices: new Map<string, PeriodChoice>() };
+  let settings: Settings = { ...DEFAULT_SETTINGS };
+  const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v));
+  return {
+    persistent: false,
+    async all() {
+      return clone({ entries: [...st.entries.values()], categories: [...st.categories.values()].sort((a, b) => a.order - b.order), recurring: [...st.recurring.values()], choices: [...st.choices.values()], settings });
+    },
+    async putEntry(e) { st.entries.set(e.id, clone(e)); },
+    async putEntries(es) { for (const e of es) st.entries.set(e.id, clone(e)); },
+    async deleteEntry(id) {
+      const e = st.entries.get(id);
+      const r = e?.recurringId ? st.recurring.get(e.recurringId) : undefined;
+      if (e && r && !r.skippedDates.includes(e.date)) r.skippedDates.push(e.date);
+      st.entries.delete(id);
+    },
+    async putCategory(c) { st.categories.set(c.id, clone(c)); },
+    async putRecurring(r) { st.recurring.set(r.id, clone(r)); },
+    async deleteRecurring(id) { st.recurring.delete(id); },
+    async putChoice(c) { st.choices.set(c.salaryEntryId, clone(c)); },
+    async putSettings(s2) { settings = clone(s2); },
+    async replaceAll(d) {
+      for (const m of Object.values(st)) m.clear();
+      d.entries.forEach((e) => st.entries.set(e.id, clone(e)));
+      d.categories.forEach((c) => st.categories.set(c.id, clone(c)));
+      d.recurring.forEach((r) => st.recurring.set(r.id, clone(r)));
+      d.choices.forEach((c) => st.choices.set(c.salaryEntryId, clone(c)));
+      settings = clone(d.settings);
+    },
+    async clear() { for (const m of Object.values(st)) m.clear(); settings = { ...DEFAULT_SETTINGS }; },
+  };
 }
