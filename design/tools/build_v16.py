@@ -26,6 +26,24 @@ def stats(streak='5', days='19', week='₹3,420'):
     </div>'''
 
 
+def hero16():
+    # Patchy's bubble has the top-left corner, the price tag hangs top-right above the ball: they never meet.
+    r, cx, floor = 60, 282, 240
+    cy = floor - r
+    lx, ly = cx + r * 1.06, cy - r * 0.9
+    tx, ty = 262, cy - r - 62
+    thread = f'M{cx-r*0.7:.0f} {floor-6} C {cx-r-20:.0f} {floor+14}, 190 {floor+16}, 150 {floor+10} S 70 {floor-2}, 40 {floor+14} S 8 {floor+24}, -6 {floor+18}'
+    return f'''<svg class="hero14" viewBox="0 0 390 270">
+      <ellipse cx="196" cy="{floor+4}" rx="182" ry="22" fill="#F1F6FF"/>
+      <ellipse cx="196" cy="{floor+4}" rx="160" ry="15" fill="none" stroke="#DCE8FF" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>
+      <path d="{thread}" fill="none" stroke="{BLUE}" stroke-width="3.4" stroke-linecap="round"/>
+      <g transform="translate(206 78) scale(-1 1)"><use href="#cat-happy" width="164" height="182"/></g>
+      {yarn(cx, cy, r, BLUE, BLUE_D, BLUE_L)}
+      <path d="M{lx:.1f} {ly+r*0.2:.1f} Q{lx+10:.1f} {ly-22:.1f} {tx+2} {ty+24}" fill="none" stroke="#B9956A" stroke-width="1.5"/>
+      {inner['tag'](tx, ty, 4, '₹610', 'left today · of ₹920', 106)}
+    </svg>'''
+
+
 # ---------- the week as a path of knots (Duolingo-path style) ----------
 def knot_path():
     days = [('M', 'ok'), ('T', 'ok'), ('W', 'bad'), ('T', 'now'), ('F', 'fut'), ('S', 'fut'), ('S', 'fut')]
@@ -55,7 +73,7 @@ home = f'''<div><div class="cap">Home<small>yarn, alive</small></div>
 <div class="phone">{SB}
   <div class="pad">{stats()}
     <div class="t2" style="margin-top:12px">Good evening</div></div>
-  <div class="herowrap14" style="margin-top:-18px">{inner['hero']('evening')}<div class="say16">Spent less yesterday, <b>+₹45</b> today!</div></div>
+  <div class="herowrap14" style="margin-top:2px">{hero16()}<div class="say16 talk">Spent less yesterday, <b>+₹45</b> today!</div></div>
   <div class="pad"><div class="sec16"><h2>This week</h2><span class="pill16 ok">₹3,420 left</span></div></div>
   {knot_path()}
   <div class="pad"><div class="sec16" style="margin-top:2px"><h2>Budget basket</h2><span class="pill16">All budgets</span></div></div>
@@ -242,7 +260,9 @@ css16 = v15css + '''
 .stats16 b{font:700 19px var(--head)}
 .stats16 .st span{max-width:56px;line-height:1.05}
 .say16{position:absolute;left:22px;top:26px;background:#fff;border:2px solid #E3E8F0;border-bottom-width:4px;border-radius:16px;padding:7px 12px;font:600 13.5px var(--head);color:var(--ink);z-index:42}
-.say16 b{color:#22A861}
+.say16 b{color:#22A861;display:inline!important}
+.say16.talk{top:4px;max-width:196px;line-height:1.25;text-align:left!important;border-radius:16px 16px 16px 4px}
+.say16.talk:after{content:'';position:absolute;left:40px;bottom:-12px;width:14px;height:14px;background:#fff;border-right:2px solid #E3E8F0;border-bottom:4px solid #E3E8F0;transform:rotate(45deg) skew(8deg,8deg);border-radius:0 0 4px 0}
 .say16.pop b{color:var(--blue)}
 .sec16{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 0}
 .sec16 h2{font:700 20px var(--head)}
