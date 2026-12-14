@@ -230,3 +230,13 @@ export function statusForDays(input: EngineInput, days: DayKey[], today: DayKey)
   }
   return out;
 }
+
+/** Flexible spending per salary period (oldest first, last n) for the "Last 6 months" spools. */
+export function periodHistory(input: EngineInput, n: number, today: DayKey): Array<{ start: DayKey; spent: Paise; current: boolean }> {
+  const c = makeCtx(input);
+  const cur = c.indexFor(today);
+  return c.periods
+    .map((p, i) => ({ start: p.start, spent: c.flexSum(p.start, p.closedOn ?? today), current: i === cur }))
+    .filter((_, i) => i <= cur)
+    .slice(-n);
+}

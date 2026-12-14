@@ -118,3 +118,12 @@ test('statusForDays: each past day is ok or bad against its own allowance; today
   expect(m.get('2026-12-17')).toBe('now');
   expect(m.get('2026-11-20')).toBe('out');
 });
+
+test('periodHistory: flexible spending per salary period, oldest first, last n', async () => {
+  const { periodHistory } = await import('../../src/budget/engine');
+  const d = data('2027-01-10', [flex('2026-12-20', 1200), flex('2027-01-05', 300)], ['2026-12-02', '2027-01-04']);
+  expect(periodHistory(d, 6, '2027-01-10')).toEqual([
+    { start: '2026-12-02', spent: 120000, current: false },
+    { start: '2027-01-04', spent: 30000, current: true },
+  ]);
+});

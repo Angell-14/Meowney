@@ -38,6 +38,8 @@ export interface Recurring {
   active: boolean;
   startDate: DayKey;
   skippedDates: DayKey[];
+  /** Icon from the icon set, for the bills clothesline (optional). */
+  icon?: string;
 }
 
 export interface PeriodChoice {

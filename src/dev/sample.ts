@@ -13,10 +13,10 @@ export function sampleData(now: Date, categories: Category[]): AppData {
   });
   const budgets: Record<string, number> = { groceries: 560000, eating: 280000, transport: 140000, fun: 210000, coffee: 100000 };
   const cats = categories.map((c) => ({ ...c, monthlyBudget: budgets[c.id] ?? c.monthlyBudget }));
-  const rec = (id: string, note: string, amount: number, dayOfMonth: number, icon = 'bills'): Recurring =>
-    ({ id, type: 'expense', amount, categoryId: icon, note, dayOfMonth, isFixed: true, active: true, startDate: addDays(salaryDate, -40), skippedDates: [] });
-  const recurring = [rec('rent', 'Rent', 1800000, 1), rec('insurance', 'Insurance', 150000, 1), rec('gym', 'Gym', 150000, 1),
-    rec('internet', 'Internet', 79900, 3), rec('phone', 'Phone', 39900, 15), rec('netflix', 'Netflix', 64900, 19)];
+  const rec = (id: string, note: string, amount: number, dayOfMonth: number, icon: string): Recurring =>
+    ({ id, type: 'expense', amount, categoryId: 'bills', note, dayOfMonth, isFixed: true, active: true, startDate: addDays(salaryDate, -40), skippedDates: [], icon });
+  const recurring = [rec('rent', 'Rent', 1800000, 1, 'home'), rec('insurance', 'Insurance', 150000, 1, 'insurance'), rec('gym', 'Gym', 150000, 1, 'gym'),
+    rec('internet', 'Internet', 79900, 3, 'internet'), rec('phone', 'Phone', 39900, 15, 'phone'), rec('netflix', 'Netflix', 64900, 19, 'tv')];
   const spends: Array<[number, number, string, string]> = [
     [-6, 82000, 'groceries', 'Zepto'], [-5, 45000, 'eating', 'Swiggy · dosa'], [-5, 24000, 'transport', 'Metro card'],
     [-4, 64000, 'eating', 'Swiggy · biryani'], [-4, 42000, 'shopping', 'Myntra'], [-3, 18000, 'coffee', 'Chai & samosa'],
