@@ -229,7 +229,7 @@ Duolingo-inspired layer on the yarn direction; mockups in `design/mockups-v16.ht
   something yourself, a full-screen "Purr-fect day!" (or 3/7/14/30-day streak headline) with
   Saved / Streak / Today tiles. Shown once per day (`settings.celebratedFor`).
 - **Activity:** summary card with a thick progress bar, each day's entries in a card.
-- **Tags:** chunky white tags (2px edge, 4px bottom edge, Fredoka numbers) replace the kraft
+- **Tags:** chunky white tags (2px edge, 4px bottom edge, bold Nunito numbers) replace the kraft
   tags everywhere. The Home tag ties onto the yarn's loose end and swings gently.
 - **Font:** Nunito everywhere (self-hosted, latin + latin-ext so ₹ is drawn in the same font as the
   numbers; Fredoka had no ₹). Headings and numbers 800, screen titles 900, body 700.
@@ -348,13 +348,7 @@ Sample data is Indian (Zepto, Swiggy, Myntra, metro card, chai):
 - Indian digit grouping (`₹1,24,500.00`); amounts can drop the paise on Home
   (`₹610`).
 - Coins carry a ₹ mark.
-- Fredoka has no ₹ glyph, so every font stack is `Fredoka, Nunito, …` and the ₹ falls
-  back to Nunito. Caveat and Nunito include ₹ in their latin-ext subsets, which are
-  bundled.
-
-**Home v12** (`design/mockups-v12-home.html`, `design/tools/build_v12.py`). The owner
-liked v11's thinking (the "jar method": money lives in jars on Patchy's shelves) but
-found it crowded, so v12 keeps the idea with less on screen:
+- (Superseded by v16: the app now uses Nunito everywhere, which has a ₹ glyph.)
 - **Week garland:** the 7 coins only. The week-total tag moved to a sticky note.
 - **Window:** a plain arched window with the time-of-day sky and little rooftops. No
   curtains, rod or books; one small plant.
