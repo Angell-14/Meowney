@@ -4,7 +4,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import { fileURLToPath } from 'node:url';
 
-const PREVIEW_DESCRIPTION = 'Tally is a cosy money app for an iPhone where Patchy the cat shows how much you can spend today as a ball of yarn. You log expenses on a keypad, see your week as a knitted scarf and budgets as yarn balls in a basket, and plan your salary until the next payday. Also called a budget tracker or daily allowance app.';
+const PREVIEW_DESCRIPTION = 'Meowney is a cosy money app for an iPhone where Patchy the cat shows how much you can spend today as a ball of yarn. You log expenses on a keypad, see your week as a knitted scarf and budgets as yarn balls in a basket, and plan your salary until the next payday. Also called a budget tracker or daily allowance app.';
 
 // default: installable PWA for GitHub Pages · `--mode preview`: one self-contained HTML file for the private test link
 export default defineConfig(({ mode }) => {
@@ -29,7 +29,7 @@ export default defineConfig(({ mode }) => {
             injectRegister: null,
             includeAssets: ['icons/apple-touch-icon.png'],
             manifest: {
-              name: 'Tally', short_name: 'Tally', description: 'A cosy money app with Patchy the cat.',
+              name: 'Meowney', short_name: 'Meowney', description: 'A cosy money app with Patchy the cat.',
               display: 'standalone', background_color: '#ffffff', theme_color: '#ffffff', start_url: './', scope: './',
               icons: [
                 { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },

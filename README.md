@@ -1,4 +1,4 @@
-# Tally
+# Meowney
 
 A cosy money app for iPhone. Patchy the cat shows what you can spend today as a ball of yarn,
 your week as a knitted scarf, and your budgets as yarn balls in a basket.
@@ -11,7 +11,7 @@ your week as a knitted scarf, and your budgets as yarn balls in a basket.
 
 1. Open the app's GitHub Pages link in **Safari**.
 2. Tap **Share**, then **Add to Home Screen**.
-3. Open Tally from the home screen. Back up from Settings now and then: deleting the app deletes its data.
+3. Open Meowney from the home screen. Back up from Settings now and then: deleting the app deletes its data.
 
 ## Develop
 

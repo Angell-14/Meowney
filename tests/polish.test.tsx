@@ -39,7 +39,7 @@ test('onboarding saves chosen budgets, books the "spent since" guess on the sala
   const { store } = await makeStore(new Date(2026, 11, 17, 10));
   await completeOnboarding(store, { salary: 6500000, salaryDate: '2026-12-02', bills: [], savings: 0, spentSince: 500000, unpaid: [], budgets: { groceries: 600000 } });
   expect(store.data.value.categories.find((c) => c.id === 'groceries')!.monthlyBudget).toBe(600000);
-  expect(store.data.value.entries.find((e) => e.note === 'Before Tally')!.date).toBe('2026-12-02');
+  expect(store.data.value.entries.find((e) => e.note === 'Before Meowney')!.date).toBe('2026-12-02');
   expect(store.data.value.settings.firstUseDate).toBe('2026-12-17');
 });
 

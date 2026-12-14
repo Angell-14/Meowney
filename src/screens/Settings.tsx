@@ -21,11 +21,11 @@ export function Settings() {
 
   async function backup() {
     const blob = exportBackup(d);
-    const name = `tally-backup-${todayKey()}.json`;
+    const name = `meowney-backup-${todayKey()}.json`;
     const f = new File([blob], name, { type: 'application/json' });
     try {
       if (navigator.canShare?.({ files: [f] })) {
-        await navigator.share({ files: [f], title: 'Tally backup' });
+        await navigator.share({ files: [f], title: 'Meowney backup' });
         await store.saveSettings({ lastBackupAt: Date.now() });
         toast('Backup saved');
       } else {
@@ -41,7 +41,7 @@ export function Settings() {
     const f = (ev.target as HTMLInputElement).files?.[0];
     (ev.target as HTMLInputElement).value = '';
     if (!f) return;
-    if (!confirm('Replace everything in Tally with this backup?')) return;
+    if (!confirm('Replace everything in Meowney with this backup?')) return;
     try {
       const res = await restoreFromText(store.db, await f.text());
       if (res.ok) { await store.load(); setMsg(null); toast('Backup restored'); }
@@ -51,7 +51,7 @@ export function Settings() {
     }
   }
   async function reset() {
-    if (!confirm('Delete all your Tally data on this phone?')) return;
+    if (!confirm('Delete all your Meowney data on this phone?')) return;
     if (!confirm('Really? This cannot be undone. Make a backup first if you might need it.')) return;
     await store.db.clear();
     location.hash = '#/onboarding';

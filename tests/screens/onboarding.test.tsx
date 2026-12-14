@@ -27,7 +27,7 @@ test('completing onboarding sets everything up and Home has an allowance', async
   expect(d.settings.savingsPerPeriod).toBe(1000000);
   expect(d.settings.firstUseDate).toBe('2026-12-17'); // judged from the day you start
   expect(d.entries.filter((e) => e.isSalary)).toHaveLength(1);
-  expect(d.entries.find((e) => e.note === 'Before Tally')).toMatchObject({ amount: 500000, date: '2026-12-02', isFixed: false });
+  expect(d.entries.find((e) => e.note === 'Before Meowney')).toMatchObject({ amount: 500000, date: '2026-12-02', isFixed: false });
   expect(d.entries.filter((e) => e.recurringId).map((e) => [e.note, e.date])).toEqual([['Internet', '2026-12-03']]);
   // spending money = 65000 − (799 paid + 18000 Jan 1 + 799 Jan 3) − 10000 = 35402 → minus 5000 spent, over 20 days
   expect(store.summary.value!.allowance).toBe(Math.floor((3540200 - 500000) / 20));

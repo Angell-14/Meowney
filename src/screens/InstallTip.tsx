@@ -9,7 +9,7 @@ export function InstallTip({ onClose }: { onClose: () => void }) {
   return (
     <div class="banner install-tip" role="note">
       <Icon name="paw" size={22} />
-      <span>Make Tally an app: Tap Share, then Add to Home Screen. It'll work offline, like a real app.</span>
+      <span>Make Meowney an app: Tap Share, then Add to Home Screen. It'll work offline, like a real app.</span>
       <button class="textbtn" onClick={onClose}>Got it</button>
     </div>
   );

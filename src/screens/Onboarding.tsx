@@ -61,7 +61,7 @@ export async function completeOnboarding(store: Store, a: OnboardingAnswers): Pr
   await store.saveSettings({ savingsPerPeriod: a.savings, firstUseDate: today });
   await store.saveEntry({ type: 'income', amount: a.salary, categoryId: 'salary', note: 'Salary', date: a.salaryDate, isFixed: false, isSalary: true });
   if (a.spentSince > 0) {
-    await store.saveEntry({ type: 'expense', amount: a.spentSince, categoryId: 'other', note: 'Before Tally', date: a.salaryDate, isFixed: false, isSalary: false });
+    await store.saveEntry({ type: 'expense', amount: a.spentSince, categoryId: 'other', note: 'Before Meowney', date: a.salaryDate, isFixed: false, isSalary: false });
   }
   for (const c of store.data.value.categories) {
     const b = a.budgets?.[c.id];

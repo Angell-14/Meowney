@@ -1,10 +1,10 @@
 {
-  "name": "tally",
+  "name": "meowney",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Tally — a cosy, offline money app with Patchy the cat.",
-  "license": "MIT",
+  "description": "Meowney — a cosy, offline money app with Patchy the cat.",
+  "license": "Apache-2.0",
   "scripts": {
     "dev": "vite",
     "test": "vitest run",

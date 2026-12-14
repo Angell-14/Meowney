@@ -43,9 +43,9 @@ function checkRecurring(r: Recurring, i: number): string | null {
 
 export function parseBackup(text: string): ParseResult {
   let j: any;
-  try { j = JSON.parse(text); } catch { return { ok: false, reason: "This file isn't a Tally backup (it couldn't be read)." }; }
-  if (!j || j.app !== 'tally') return { ok: false, reason: "This file isn't a Tally backup." };
-  if (j.version !== 1) return { ok: false, reason: 'This backup is from a newer version of Tally.' };
+  try { j = JSON.parse(text); } catch { return { ok: false, reason: "This file isn't a Meowney backup (it couldn't be read)." }; }
+  if (!j || j.app !== 'tally') return { ok: false, reason: "This file isn't a Meowney backup." };
+  if (j.version !== 1) return { ok: false, reason: 'This backup is from a newer version of Meowney.' };
   for (const k of ['entries', 'categories', 'recurring', 'choices']) if (!Array.isArray(j[k])) return { ok: false, reason: `The backup is missing ${k}.` };
   const problem =
     (j.entries as Entry[]).map(checkEntry).find(Boolean) ??
