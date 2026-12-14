@@ -23,7 +23,7 @@ export interface Store {
   removeRecurring(id: string): Promise<void>;
   saveCategory(c: Omit<Category, 'id'> & { id?: string }): Promise<Category>;
   saveSettings(patch: Partial<Settings>): Promise<void>;
-  chooseLeftover(salaryEntryId: string, choice: 'save' | 'carry'): Promise<void>;
+  chooseLeftover(salaryEntryId: string, choice: 'save' | 'carry', remember?: boolean): Promise<void>;
   refreshDay(): Promise<void>;
   start(): void;
   stop(): void;
@@ -47,12 +47,24 @@ export function createStore(db: Db, clock: () => Date = () => new Date()): Store
       const prev = e.id ? data.value.entries.find((x) => x.id === e.id) : undefined;
       const full: Entry = { ...e, id: e.id ?? uid(), createdAt: prev?.createdAt ?? now, updatedAt: now } as Entry;
       await db.putEntry(full);
+      // A generated bill moved to another day: remember its original date so catch-up doesn't recreate it.
+      if (prev?.recurringId && prev.date !== full.date) {
+        const r = data.value.recurring.find((x) => x.id === prev.recurringId);
+        if (r && !r.skippedDates.includes(prev.date)) await db.putRecurring({ ...r, skippedDates: [...r.skippedDates, prev.date] });
+      }
+      // Each new salary freezes its leftover choice at today's default, so later default changes never rewrite old periods.
+      if (!prev && full.isSalary && full.type === 'income') {
+        await db.putChoice({ salaryEntryId: full.id, leftoverChoice: data.value.settings.leftoverDefault });
+      }
       await reload();
       return full;
     },
     async removeEntry(id) { await db.deleteEntry(id); await reload(); },
     async saveRecurring(r) {
+      const old = r.id ? data.value.recurring.find((x) => x.id === r.id) : undefined;
       const full: Recurring = { skippedDates: [], ...r, id: r.id ?? uid() } as Recurring;
+      // A new due day applies from today on; otherwise catch-up would invent a past occurrence on the new day.
+      if (old && old.dayOfMonth !== full.dayOfMonth) full.startDate = today.value;
       await db.putRecurring(full);
       await runCatchUp(db, today.value);
       await reload();
@@ -66,9 +78,9 @@ export function createStore(db: Db, clock: () => Date = () => new Date()): Store
       return full;
     },
     async saveSettings(patch) { await db.putSettings({ ...data.value.settings, ...patch }); await reload(); },
-    async chooseLeftover(salaryEntryId, choice) {
+    async chooseLeftover(salaryEntryId, choice, remember = true) {
       await db.putChoice({ salaryEntryId, leftoverChoice: choice });
-      await db.putSettings({ ...data.value.settings, leftoverDefault: choice });
+      if (remember) await db.putSettings({ ...data.value.settings, leftoverDefault: choice });
       await reload();
     },
     async refreshDay() {

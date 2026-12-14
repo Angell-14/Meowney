@@ -33,10 +33,10 @@ test('completing onboarding sets everything up and Home has an allowance', async
   expect(store.summary.value!.allowance).toBe(Math.floor((3540200 - 500000) / 20));
 });
 
-test('an unticked bill is not counted as paid', async () => {
+test('an unticked bill is not counted as paid on its old date, but stays owed (due today)', async () => {
   const { store } = await makeStore(new Date(2026, 11, 17, 10));
   await completeOnboarding(store, { ...answers, unpaid: ['Internet|2026-12-03'] });
-  expect(store.data.value.entries.filter((e) => e.recurringId)).toHaveLength(0);
+  expect(store.data.value.entries.filter((e) => e.recurringId).map((e) => [e.note, e.date])).toEqual([['Internet', '2026-12-17']]);
   expect(store.data.value.recurring.find((r) => r.note === 'Internet')!.skippedDates).toEqual(['2026-12-03']);
 });
 

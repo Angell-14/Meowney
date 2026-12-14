@@ -30,7 +30,7 @@ export function Payday() {
 
   async function start() {
     if (prev && leftover >= 0) await store.chooseLeftover(s!.period.salary.id, choice);
-    else if (prev) await store.chooseLeftover(s!.period.salary.id, 'carry');
+    else if (prev) await store.chooseLeftover(s!.period.salary.id, 'carry', false);
     await store.saveSettings({ partyShownFor: store.today.value });
     go('home');
   }

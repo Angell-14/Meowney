@@ -5,7 +5,7 @@ import { Patchy } from '../art/Patchy';
 import { Icon } from '../art/Icon';
 import { Keypad, keypadDisplay } from '../sheets/Keypad';
 import { occurrenceDates } from '../budget/recurring';
-import { runCatchUp } from '../db/db';
+import { runCatchUp, uid } from '../db/db';
 import { formatINR, keypadToPaise, parseKeypad, type Paise } from '../money';
 import { addDays, formatDayShort, type DayKey } from '../dates';
 import type { Recurring } from '../db/schema';
@@ -18,8 +18,8 @@ export interface OnboardingAnswers {
   unpaid: string[];
 }
 
-const asRecurring = (b: OnboardingBill, startDate: DayKey): Recurring => ({
-  id: `r-${b.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`, type: 'expense', amount: b.amount, categoryId: 'bills', note: b.name,
+const asRecurring = (b: OnboardingBill, startDate: DayKey, id = 'preview'): Recurring => ({
+  id, type: 'expense', amount: b.amount, categoryId: 'bills', note: b.name,
   dayOfMonth: b.day, isFixed: true, active: true, startDate, skippedDates: [], icon: b.icon,
 });
 
@@ -37,9 +37,13 @@ export async function completeOnboarding(store: Store, a: OnboardingAnswers): Pr
     await store.saveEntry({ type: 'expense', amount: a.spentSince, categoryId: 'groceries', note: 'Before Tally', date: y >= a.salaryDate ? y : today, isFixed: false, isSalary: false });
   }
   for (const b of a.bills) {
-    const r = asRecurring(b, a.salaryDate);
+    const r = asRecurring(b, a.salaryDate, uid());
+    // "Not paid yet" occurrences are still owed: book them as due today (kept aside), not on their past date.
     r.skippedDates = a.unpaid.filter((k) => k.startsWith(`${b.name}|`)).map((k) => k.split('|')[1]);
     await store.db.putRecurring(r);
+    for (const _ of r.skippedDates) {
+      await store.saveEntry({ type: 'expense', amount: b.amount, categoryId: 'bills', note: b.name, date: today, isFixed: true, isSalary: false, recurringId: r.id });
+    }
   }
   await runCatchUp(store.db, today);
   await store.saveSettings({ onboardingDone: true });
@@ -132,7 +136,7 @@ export function Onboarding() {
           <h1>All set!</h1>
           {paid.length > 0 ? (
             <>
-              <p class="ob-sub">These bills were due since your salary. Untick any you haven't paid yet.</p>
+              <p class="ob-sub">These bills were due since your salary. Untick any you haven't paid yet; Patchy will keep that money aside as due today.</p>
               {paid.map((p) => (
                 <label key={p.key} class="switch-row ob-paid">
                   <input type="checkbox" checked={!unpaid.includes(p.key)} onChange={(e) => setUnpaid((e.target as HTMLInputElement).checked ? unpaid.filter((k) => k !== p.key) : [...unpaid, p.key])} />

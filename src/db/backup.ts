@@ -13,8 +13,10 @@ const isDay = (v: unknown) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.tes
 const isInt = (v: unknown) => Number.isInteger(v);
 const isStr = (v: unknown) => typeof v === 'string';
 const isBool = (v: unknown) => typeof v === 'boolean';
+const isObj = (v: unknown) => typeof v === 'object' && v !== null && !Array.isArray(v);
 
 function checkEntry(e: Entry, i: number): string | null {
+  if (!isObj(e)) return `entry ${i + 1} is not readable`;
   if (!isStr(e.id)) return `entry ${i + 1} has no id`;
   if (e.type !== 'expense' && e.type !== 'income') return `entry ${i + 1} has an unknown type`;
   if (!isInt(e.amount) || e.amount < 0) return `entry ${i + 1} has an invalid amount`;
@@ -23,12 +25,14 @@ function checkEntry(e: Entry, i: number): string | null {
   return null;
 }
 function checkCategory(c: Category, i: number): string | null {
+  if (!isObj(c)) return `category ${i + 1} is not readable`;
   if (!isStr(c.id) || !isStr(c.name) || !isStr(c.icon) || !isStr(c.color)) return `category ${i + 1} is incomplete`;
   if (c.monthlyBudget !== null && !isInt(c.monthlyBudget)) return `category ${i + 1} has an invalid budget amount`;
   if (typeof c.order !== 'number' || !isBool(c.archived)) return `category ${i + 1} is incomplete`;
   return null;
 }
 function checkRecurring(r: Recurring, i: number): string | null {
+  if (!isObj(r)) return `bill ${i + 1} is not readable`;
   if (!isStr(r.id) || (r.type !== 'expense' && r.type !== 'income')) return `bill ${i + 1} is incomplete`;
   if (!isInt(r.amount) || r.amount < 0) return `bill ${i + 1} has an invalid amount`;
   if (!isInt(r.dayOfMonth) || r.dayOfMonth < 1 || r.dayOfMonth > 31) return `bill ${i + 1} has an invalid day`;
@@ -47,9 +51,19 @@ export function parseBackup(text: string): ParseResult {
     (j.entries as Entry[]).map(checkEntry).find(Boolean) ??
     (j.categories as Category[]).map(checkCategory).find(Boolean) ??
     (j.recurring as Recurring[]).map(checkRecurring).find(Boolean) ??
-    ((j.choices as PeriodChoice[]).some((c) => !isStr(c.salaryEntryId) || (c.leftoverChoice !== 'save' && c.leftoverChoice !== 'carry')) ? 'a saved choice is invalid' : null);
+    ((j.choices as PeriodChoice[]).some((c) => !isObj(c) || !isStr(c.salaryEntryId) || (c.leftoverChoice !== 'save' && c.leftoverChoice !== 'carry')) ? 'a saved choice is invalid' : null);
   if (problem) return { ok: false, reason: `The backup looks damaged: ${problem}.` };
-  if (j.settings !== undefined && (typeof j.settings !== 'object' || j.settings === null)) return { ok: false, reason: 'The backup looks damaged: settings are invalid.' };
+  if (j.settings !== undefined) {
+    const st = j.settings;
+    const badSettings = !isObj(st)
+      || (st.savingsPerPeriod !== undefined && (!isInt(st.savingsPerPeriod) || st.savingsPerPeriod < 0))
+      || (st.leftoverDefault !== undefined && st.leftoverDefault !== 'save' && st.leftoverDefault !== 'carry')
+      || (st.lastBackupAt !== undefined && st.lastBackupAt !== null && typeof st.lastBackupAt !== 'number')
+      || (st.onboardingDone !== undefined && !isBool(st.onboardingDone))
+      || (st.firstUseDate !== undefined && st.firstUseDate !== null && !isDay(st.firstUseDate))
+      || (st.partyShownFor !== undefined && st.partyShownFor !== null && !isStr(st.partyShownFor));
+    if (badSettings) return { ok: false, reason: 'The backup looks damaged: settings are invalid.' };
+  }
   return {
     ok: true,
     data: { entries: j.entries, categories: j.categories, recurring: j.recurring, choices: j.choices, settings: { ...DEFAULT_SETTINGS, ...(j.settings ?? {}) } },

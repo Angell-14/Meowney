@@ -37,9 +37,13 @@ export function Settings() {
     (ev.target as HTMLInputElement).value = '';
     if (!f) return;
     if (!confirm('Replace everything in Tally with this backup?')) return;
-    const res = await restoreFromText(store.db, await f.text());
-    if (res.ok) { await store.load(); setMsg(null); toast('Backup restored'); }
-    else setMsg(res.reason);
+    try {
+      const res = await restoreFromText(store.db, await f.text());
+      if (res.ok) { await store.load(); setMsg(null); toast('Backup restored'); }
+      else setMsg(res.reason);
+    } catch {
+      setMsg("That file couldn't be restored. Your data hasn't been changed.");
+    }
   }
   async function reset() {
     if (!confirm('Delete all your Tally data on this phone?')) return;
