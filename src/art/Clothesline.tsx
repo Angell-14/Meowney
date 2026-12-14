@@ -25,7 +25,7 @@ export function Clothesline({ bills }: { bills: Bill[] }) {
             <rect x={x - w / 2} y={y + 8} width={w} height="62" rx="11" fill="#fff" stroke="#E3E8F0" stroke-width="2" />
             <text x={x} y={y + 25} text-anchor="middle" font-family="Nunito, system-ui" font-weight="800" font-size="10.5" fill="#3B7BFF">{b.dayLabel}</text>
             {icons.map((ic, k) => <use key={k} href={`#ic-${ic}`} x={x - icons.length * 9.5 + k * 19} y={y + 29} width="18" height="18" />)}
-            <text x={x} y={y + 64} text-anchor="middle" font-family="Fredoka, Nunito, system-ui" font-weight="700" font-size="14" fill="#152B52">{formatINR(b.total, { wholeNoDecimals: true })}</text>
+            <text x={x} y={y + 64} text-anchor="middle" font-family="Nunito, system-ui" font-weight="800" font-size="14" fill="#152B52">{formatINR(b.total, { wholeNoDecimals: true })}</text>
             <rect x={x - 4} y={y - 5} width="8" height="18" rx="3" fill="#FFC93C" stroke="#E0A800" stroke-width="1.2" />
           </g>
         );

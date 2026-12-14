@@ -231,6 +231,8 @@ Duolingo-inspired layer on the yarn direction; mockups in `design/mockups-v16.ht
 - **Activity:** summary card with a thick progress bar, each day's entries in a card.
 - **Tags:** chunky white tags (2px edge, 4px bottom edge, Fredoka numbers) replace the kraft
   tags everywhere. The Home tag ties onto the yarn's loose end and swings gently.
+- **Font:** Nunito everywhere (self-hosted, latin + latin-ext so ₹ is drawn in the same font as the
+  numbers; Fredoka had no ₹). Headings and numbers 800, screen titles 900, body 700.
 - **Spacing and radius scales** (tokens in `src/styles/tokens.css`): spacing on a 4/8 scale
   (4, 8, 12, 16, 20, 24, 32, 40); 20 at screen edges, 32 above a section heading and 12 below
   it, 12 above and below list rows, 16 inside cards. Radii: 12 small controls (inputs, keys,

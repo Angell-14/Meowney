@@ -1,5 +1,5 @@
 .onboarding{padding-top:var(--sp-4);padding-bottom:var(--sp-8);display:flex;flex-direction:column;min-height:calc(100dvh - var(--safe-top))}
-.onboarding h1{font:700 26px/1.2 var(--head);margin-top:12px}
+.onboarding h1{font:900 26px/1.2 var(--head);margin-top:12px}
 .ob-sub{font:700 14px var(--body);color:var(--ink-2);margin-top:8px}
 .ob-dots{display:flex;height:16px;border-radius:var(--r-full);background:#EEF1F6;overflow:hidden;margin-top:4px}
 .ob-dots i{flex:1;height:100%;transition:background .3s}
@@ -22,10 +22,10 @@
 .onboarding .pill-input{flex:none}.onboarding .amtWrap,.onboarding .keys{flex:none}
 .ob-budgets{margin-top:16px}
 .ob-bud{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
-.ob-bud .nm{flex:1;font:600 16px var(--head)}
+.ob-bud .nm{flex:1;font:800 16px var(--head)}
 .ob-bud .ob-in.amt{width:104px;text-align:right}
 .ob-note{font:700 13px var(--body);color:var(--ink-3);margin-top:12px}
 .ob-first{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:12px;font:700 15px var(--body);color:var(--ink-2)}
-.ob-first b{font:600 44px/1.1 var(--head);color:var(--ink)}
+.ob-first b{font:800 44px/1.1 var(--head);color:var(--ink)}
 .ob-in:focus{border-color:var(--blue-l)}
 .ob-bill,.ob-bud{border-bottom-width:2px}

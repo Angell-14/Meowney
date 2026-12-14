@@ -26,7 +26,7 @@ export function Spools({ days, labels }: { days: DayStatus[]; labels?: string[] 
             {!empty && <><rect x={x - half} y={top + 6} width={2 * half} height={bot - top - 12} rx="6" fill={col} />{lines}<path d={`M${x - half + 4} ${top + 10} V${bot - 10}`} stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round" /></>}
             <rect x={x - 19} y={top} width="38" height="8" rx="4" fill="#E2C08F" stroke="#C99D6B" stroke-width="1.2" />
             <rect x={x - 19} y={bot - 8} width="38" height="8" rx="4" fill="#E2C08F" stroke="#C99D6B" stroke-width="1.2" />
-            {!(d.state === 'fut' || d.state === 'out') && <text x={x} y={top - 5} text-anchor="middle" font-family="Fredoka, Nunito, system-ui" font-weight="600" font-size="11.5" fill={valCol}>{formatINR(d.spent, { wholeNoDecimals: true })}</text>}
+            {!(d.state === 'fut' || d.state === 'out') && <text x={x} y={top - 5} text-anchor="middle" font-family="Nunito, system-ui" font-weight="800" font-size="11.5" fill={valCol}>{formatINR(d.spent, { wholeNoDecimals: true })}</text>}
             <text x={x} y={bot + 16} text-anchor="middle" font-family="Nunito, system-ui" font-weight="800" font-size="11" fill={d.state === 'now' ? '#3B7BFF' : '#A9B5C8'}>{lab}</text>
           </g>
         );

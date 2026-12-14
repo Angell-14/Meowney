@@ -34,7 +34,7 @@ export function KnotPath({ days, firstUse }: { days: DayStatus[]; firstUse?: Day
             <>
               <circle cx={x} cy={y + 4} r="19" fill={GREY_D} />
               <circle cx={x} cy={y} r="19" fill={st === 'pre' ? '#EEF1F6' : GREY} />
-              <text x={x} y={y + 6} text-anchor="middle" font-family="Fredoka, Nunito, system-ui" font-weight="600" font-size="16" fill="#A9B5C8">{name[0]}</text>
+              <text x={x} y={y + 6} text-anchor="middle" font-family="Nunito, system-ui" font-weight="800" font-size="16" fill="#A9B5C8">{name[0]}</text>
             </>
           );
         } else if (st === 'now') {
@@ -44,7 +44,7 @@ export function KnotPath({ days, firstUse }: { days: DayStatus[]; firstUse?: Day
               <Yarn cx={x} cy={y} r={24} color="blue" loose={false} />
               <g transform={`translate(${x - 26} ${(y - 62).toFixed(1)})`}>
                 <rect width="52" height="24" rx="8" fill={BLUE} /><path d="M20 23 l6 7 l6 -7z" fill={BLUE} />
-                <text x="26" y="17" text-anchor="middle" font-family="Fredoka, Nunito, system-ui" font-weight="600" font-size="13" fill="#fff">Today</text>
+                <text x="26" y="17" text-anchor="middle" font-family="Nunito, system-ui" font-weight="800" font-size="13" fill="#fff">Today</text>
               </g>
             </>
           );

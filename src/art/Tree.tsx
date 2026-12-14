@@ -22,7 +22,7 @@ export function Tree({ salary, fixed, savings, toSpend, onPick }: { salary: numb
         return (
           <g key={`b-${k}`} onClick={() => onPick?.(k)} style={onPick ? { cursor: 'pointer' } : undefined}>
             <Yarn cx={x} cy={y} r={r} color={col} loose={false} />
-            <text x={x} y={Math.round(y + r + 22)} text-anchor="middle" font-family="Fredoka, Nunito, system-ui" font-weight="600" font-size="17" fill="#152B52">{formatINR(v, { wholeNoDecimals: true })}</text>
+            <text x={x} y={Math.round(y + r + 22)} text-anchor="middle" font-family="Nunito, system-ui" font-weight="800" font-size="17" fill="#152B52">{formatINR(v, { wholeNoDecimals: true })}</text>
             <text x={x} y={Math.round(y + r + 37)} text-anchor="middle" font-family="Nunito, system-ui" font-weight="800" font-size="11.5" fill="#9AA8BF">{name}</text>
           </g>
         );

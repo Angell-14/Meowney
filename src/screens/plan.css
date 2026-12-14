@@ -3,7 +3,7 @@
 .plan .tree{margin-top:4px}
 .daypill{display:flex;align-items:center;gap:var(--sp-3);margin:var(--sp-4) 0 0;padding:var(--sp-3) var(--sp-4) var(--sp-3) var(--sp-2);border-radius:var(--r-lg);background:var(--blue-bg);border:2px solid #CFE0FF;border-bottom-width:4px;font:700 14px var(--body);color:var(--ink-2)}
 .daypill .face{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none}
-.daypill b{font:600 16px var(--head);color:var(--blue)}
+.daypill b{font:800 16px var(--head);color:var(--blue)}
 .carry{font:700 13px var(--body);color:var(--ink-2);margin:0 4px 8px}
 .savings-link{display:block;margin:var(--sp-2) auto 0;font-size:13px}
 .iconrow{display:flex;gap:8px;overflow-x:auto;margin:12px -20px 0;padding:4px 20px;scrollbar-width:none}
@@ -14,7 +14,7 @@
 .plan .card.list{padding:0 var(--sp-4)}
 .card.cta{display:flex;align-items:center;gap:var(--sp-3);width:100%;text-align:left;padding:var(--sp-3) var(--sp-4);margin-top:var(--sp-4)}
 .card.cta:active{transform:translateY(2px);border-bottom-width:2px;margin-bottom:2px}
-.card.cta b{display:block;font:700 16px var(--head)}
+.card.cta b{display:block;font:800 16px var(--head)}
 .card.cta small{display:block;font:700 13px var(--body);color:var(--ink-3)}
 .card.cta>span:nth-child(2){flex:1}
 .card.cta .chev{transform:scaleX(-1);color:var(--ink-3)}

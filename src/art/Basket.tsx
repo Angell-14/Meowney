@@ -40,15 +40,15 @@ export function Basket({ items, onPick }: { items: CategoryStatus[]; onPick?: (i
               <rect x={x - 34} y="103" width="68" height="30" rx="9" fill="#DCE3EE" />
               <rect x={x - 34} y="100" width="68" height="30" rx="9" fill="#fff" stroke="#E3E8F0" stroke-width="2" />
               {none ? (
-                <text x={x} y="119.5" text-anchor="middle" font-family="Fredoka, Nunito, system-ui" font-weight="700" font-size="12.5" fill="#3B7BFF">+ set budget</text>
+                <text x={x} y="119.5" text-anchor="middle" font-family="Nunito, system-ui" font-weight="800" font-size="12.5" fill="#3B7BFF">+ set budget</text>
               ) : (
                 <>
                   <use href={`#ic-${it.category.icon}`} x={x - 29} y="106" width="17" height="17" />
-                  <text x={x + 10} y="120" text-anchor="middle" font-family="Fredoka, Nunito, system-ui" font-weight="700" font-size={amt.length < 6 ? 14 : 12.5} fill={it.status === 'over' ? '#E05656' : '#152B52'}>{amt}</text>
+                  <text x={x + 10} y="120" text-anchor="middle" font-family="Nunito, system-ui" font-weight="800" font-size={amt.length < 6 ? 14 : 12.5} fill={it.status === 'over' ? '#E05656' : '#152B52'}>{amt}</text>
                 </>
               )}
             </g>
-            <text x={x} y="182" text-anchor="middle" font-family="Fredoka, Nunito, system-ui" font-weight="600" font-size="13.5" fill="#152B52">{it.category.name}</text>
+            <text x={x} y="182" text-anchor="middle" font-family="Nunito, system-ui" font-weight="800" font-size="13.5" fill="#152B52">{it.category.name}</text>
             {warn && <text x={x} y="197" text-anchor="middle" font-family="Nunito, system-ui" font-weight="800" font-size="10.5" fill="#B77900">{warn}</text>}
           </g>
         );

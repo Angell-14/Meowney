@@ -20,7 +20,7 @@ export function Tag({ x, y, w, h = 54, big, small, tone = 'ink', loop = 'left', 
       {loop === 'left' && <circle cx={x} cy={y + h / 2} r="5" fill="#fff" stroke={THREAD[tone]} stroke-width="2.6" />}
       {loop === 'bottom' && <circle cx={loopAt ?? x + w / 2} cy={y + h + 4} r="5" fill="#fff" stroke={THREAD[tone]} stroke-width="2.6" />}
       {big !== undefined && (
-        <text x={cx} y={y + (small ? h * 0.52 : h * 0.64)} text-anchor="middle" font-family="Fredoka, Nunito, system-ui" font-weight="700" font-size={bigSize} fill={TONE[tone]}>{big}</text>
+        <text x={cx} y={y + (small ? h * 0.52 : h * 0.64)} text-anchor="middle" font-family="Nunito, system-ui" font-weight="800" font-size={bigSize} fill={TONE[tone]}>{big}</text>
       )}
       {small && <text x={cx} y={y + h * 0.82} text-anchor="middle" font-family="Nunito, system-ui" font-weight="800" font-size="11" fill="#9AA8BF">{small}</text>}
       {children}

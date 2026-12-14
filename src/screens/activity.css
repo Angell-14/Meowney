@@ -1,7 +1,7 @@
 .sum{padding:var(--sp-4);margin-bottom:var(--sp-4)}
 .sumtop{display:flex;justify-content:space-between;align-items:flex-end}
 .sumtop span{display:block;font:700 13px var(--body);color:var(--ink-3)}
-.sumtop b{font:700 28px var(--head)}
+.sumtop b{font:800 28px var(--head)}
 .sumtop .r{text-align:right}.sumtop .r b{font-size:18px;color:var(--ink-2)}
 .bar{height:16px;border-radius:var(--r-full);background:#EEF1F6;margin:var(--sp-3) 0 var(--sp-2);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:var(--r-full);background:var(--blue);box-shadow:inset 0 -4px 0 rgba(0,0,0,.12),inset 0 5px 0 -1px rgba(255,255,255,.35);transition:width .6s cubic-bezier(.3,1.2,.5,1)}
@@ -12,8 +12,8 @@
 .tlday{margin-bottom:var(--sp-5)}
 .tlh{display:flex;align-items:center;gap:var(--sp-2);margin:0 var(--sp-1) var(--sp-2)}
 .tlh .knot{width:26px;height:26px;flex:none}
-.tlh h3{font:700 16px var(--head)}
-.tlh .net{margin-left:auto;font:600 15px var(--head);color:var(--ink-2)}
+.tlh h3{font:800 16px var(--head)}
+.tlh .net{margin-left:auto;font:800 15px var(--head);color:var(--ink-2)}
 .days .card{padding:0 var(--sp-4)}
 .days .lrow{padding:var(--sp-3) 0}
 .tagf{font:700 11px var(--body);color:#6B4FE0;background:#F1EDFF;border:2px solid #DCD3FF;border-radius:8px;padding:2px 8px;margin-left:8px;vertical-align:2px}
