@@ -25,7 +25,7 @@ A second app (wellbeing) comes later and will be built and installed the same wa
 
 **Non-goals (first version)**
 - Bank or payment-app connections (no open banking, no Apple Pay import, no CSV import).
-- Multiple currencies (€ only), multiple users or sync, savings goals, multiple accounts,
+- Multiple currencies (₹ only), multiple users or sync, savings goals, multiple accounts,
   CSV export, app lock. Savings goals, accounts, CSV export and app lock are candidates
   for later.
 - Dark theme. The design uses tokens so it can be added later.
@@ -207,7 +207,32 @@ streaming, insurance, or add your own) → savings amount → done, showing the 
 daily allowance. Step 5 is the tip for adding the app to the home screen, shown only when
 the app is opened in a normal Safari tab.
 
-## 9. Visual design — v10 Home "Patchy's cozy corner" (current) + v9 other screens
+## 9. Visual design — Home v12 (current) + v9 other screens
+
+**Currency: Indian rupees (₹ / INR)**, replacing € everywhere:
+- Indian digit grouping (`₹1,24,500.00`); amounts can drop the paise on Home
+  (`₹610`).
+- Coins carry a ₹ mark.
+- Fredoka has no ₹ glyph, so every font stack is `Fredoka, Nunito, …` and the ₹ falls
+  back to Nunito. Caveat and Nunito include ₹ in their latin-ext subsets, which are
+  bundled.
+
+**Home v12** (`design/mockups-v12-home.html`, `design/tools/build_v12.py`). The owner
+liked v11's thinking (the "jar method": money lives in jars on Patchy's shelves) but
+found it crowded, so v12 keeps the idea with less on screen:
+- **Week garland:** the 7 coins only. The week-total tag moved to a sticky note.
+- **Window:** a plain arched window with the time-of-day sky and little rooftops. No
+  curtains, rod or books; one small plant.
+- **Patchy and today's jar:** Patchy sits facing today's jar and waves at it. The
+  kraft label reads "₹610 · left today · of ₹920". **Patchy's speech bubble carries the
+  rollover news** ("You saved ₹45 yesterday!" or "New day, full jar!").
+- **Two sticky notes only:** "19 days · till payday" and "₹3,420 · left this week".
+- **Budget jars:** one shelf of small category jars, each with a coloured lid, a liquid
+  fill for what's left, and a kraft label with the icon and amount. Only the name sits
+  under the shelf, plus a warning ("nearly gone!") when there is one. The shelf scrolls
+  sideways; "See all" opens every jar.
+
+## Earlier Home: v10 "Patchy's cozy corner" (kept for reference)
 
 **Home v10** (`design/mockups-v10-home.html`, built by `design/tools/build_v10.py`)
 replaces v9 Home. The owner found the big floating blue amount "off" and asked for a
