@@ -207,7 +207,19 @@ streaming, insurance, or add your own) → savings amount → done, showing the 
 daily allowance. Step 5 is the tip for adding the app to the home screen, shown only when
 the app is opened in a normal Safari tab.
 
-## 9. Visual design — v5 (chosen): Patchy + glass, custom icons, flat background
+## 9. Visual design — v6 (chosen): Patchy + glass + custom icons on plain white
+
+**v6 change on top of v5** (`design/mockups-v6.html`):
+- **Background is plain white** (`#FFFFFF`).
+- **Glass surfaces stay**, retuned so they read on white:
+  - **Cards, chips, search, fields and keys:** a very light cool-grey frosted fill
+    (`rgba(246,249,253,.92)` → `rgba(238,243,250,.8)`), a white top highlight, a 1px
+    hairline (`rgba(20,48,92,.05)`) and a soft blue-grey shadow.
+  - **Tab bar:** a white glass capsule with a stronger shadow; the active tab is a
+    `#EAF2FF` lens.
+  - **Pastel tiles and the blue buttons:** unchanged.
+
+### v5 notes
 
 **v5 changes on top of v4** (`design/mockups-v5.html`):
 - **No emoji anywhere in the UI.** A custom "sticker" icon set replaces them:
