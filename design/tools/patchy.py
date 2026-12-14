@@ -84,9 +84,19 @@ party = base() + \
 
 face = base(tail=False) + eyes_open() + blush + nose + mouth_happy + whiskers
 
+
+# Peeking pose: head only (sits behind a card edge) + paws drawn on top of the card.
+peek_head = ears() + f'<path d="{head}" fill="{W}" stroke="{LINE}" stroke-width="1.6"/>' + \
+    f'<path d="M96 40 Q122 40 128 70 Q118 64 108 66 Q98 56 96 40Z" fill="{OR}"/>' + \
+    f'<path d="M74 36 Q80 30 86 36 Q82 42 80 48 Q78 42 74 36Z" fill="{OR}" opacity=".9"/>' + \
+    eyes_open() + blush + nose + mouth_happy + whiskers
+peek_paws = f'<ellipse cx="58" cy="10" rx="13" ry="9" fill="{W}" stroke="{LINE}" stroke-width="1.6"/><path d="M53 6v5M58 5v6M63 6v5" stroke="{LINE}" stroke-width="1.4" stroke-linecap="round"/>' + \
+    f'<ellipse cx="102" cy="10" rx="13" ry="9" fill="{OR}" stroke="{OR_D}" stroke-width="1.6"/><path d="M97 6v5M102 5v6M107 6v5" stroke="{OR_D}" stroke-width="1.4" stroke-linecap="round"/>'
+
 defs = "\n".join([
     sym("cat-happy", happy), sym("cat-worried", worried), sym("cat-sad", sad),
     sym("cat-party", party, "0 0 160 170"), sym("cat-face", face, "24 16 112 96"),
+    sym("cat-peek", peek_head, "0 0 160 120"), sym("cat-paws", peek_paws, "0 0 160 22"),
 ])
 if __name__ == "__main__":
     import sys

@@ -207,7 +207,47 @@ streaming, insurance, or add your own) → savings amount → done, showing the 
 daily allowance. Step 5 is the tip for adding the app to the home screen, shown only when
 the app is opened in a normal Safari tab.
 
-## 9. Visual design — v6 (chosen): Patchy + glass + custom icons on plain white
+## 9. Visual design — v7 (current): polished layout, Patchy + custom icons on white
+
+**v7** (`design/mockups-v7.html`, built from `design/v7-src.html`) keeps v6's
+ingredients and reworks the layout to look more polished:
+- **Home hero:**
+  - **Card:** a solid blue (`#3B7BFF`) card, 32pt radius, with faint white paw prints.
+  - **Patchy:** peeks over the card's top edge, head behind the card, paws resting on
+    it (`cat-peek` + `cat-paws` in `tools/patchy.py`), with a speech pill such as
+    "Purr-fect day!" next to them.
+  - **Content:** today's amount in big Fredoka, an "of your €X daily budget" chip and an
+    8-segment progress bar.
+  - **Three mini stats:** spent today, days to payday, and the change from yesterday.
+- **Header:** a round Patchy avatar, the date and "Good evening" (greeting by time of
+  day), and a flame streak chip.
+- **Week:** the coins sit on a thin track, blue up to today; today's coin is larger and
+  glows.
+- **Budget tiles:** a pastel tile with the category icon in a white circle *inside* its
+  progress ring, then the name, the amount left and "left of €X" (or a warning line).
+- **Dock (iOS 26 style):** a floating glass capsule with four tabs (Home, Activity,
+  Plan, Settings), and a separate round blue **+** button to its right.
+- **Add expense:**
+  - **Sheet:** a floating sheet 8pt in from the edges.
+  - **Amount and feedback:** a big amount, then a mint pill with a Patchy face saying
+    "After this you still have €X".
+  - **Categories:** round pastel category buttons; the selected one gets a blue ring and
+    a tick badge.
+  - **Keypad:** plain number keys with no boxes, and a pressed state.
+  - **Button:** a pill-shaped primary button.
+- **Activity:**
+  - **Top card:** "Spent this week" with a 7-day bar chart and a daily-budget line.
+  - **Search and filters:** a pill search field and dark selected filter chips.
+  - **List:** day groups with that day's coin; rows show a round pastel icon, the name,
+    the category and time, and the amount.
+- **Money plan:** a donut chart of salary → fixed costs, savings and money to spend,
+  with a legend; a pill saying "That's €X a day, or €Y a week"; and the list of fixed
+  costs.
+- **Payday:** party Patchy with confetti, the salary amount, side-by-side "Save it" /
+  "Spend it" choice cards with ticks, a blue "New daily budget" card and the main button.
+- **Patchy's moods:** a 2×2 grid of mood cards, each with a speech quote.
+
+### v6 notes
 
 **v6 change on top of v5** (`design/mockups-v6.html`):
 - **Background is plain white** (`#FFFFFF`).
