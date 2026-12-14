@@ -69,11 +69,13 @@ export function Settings() {
       <div class="title"><h1>Settings</h1></div>
       {stale && <div class="banner">It's been a while since your last backup. Save one to Files or iCloud, just in case.</div>}
       {msg && <div class="banner warn" role="alert">{msg}</div>}
+      <div class="card list">
       <Row icon="groceries" label="Categories & budgets" onClick={() => go('budgets')} />
       <Row icon="savings" label="Savings each month" sub={formatINR(d.settings.savingsPerPeriod, { wholeNoDecimals: true })}
         onClick={() => openAmountSheet({ title: 'Savings each month', initial: d.settings.savingsPerPeriod, onSave: (v) => { void store.saveSettings({ savingsPerPeriod: v }); } })} />
       <Row icon="wallet" label="Back up now" sub={d.settings.lastBackupAt ? `Last backup ${new Date(d.settings.lastBackupAt).toLocaleDateString('en-IN')}` : 'Never backed up'} onClick={backup} />
       <Row icon="ui-cal" label="Restore from a backup" sub="Replaces what's on this phone" onClick={() => file.current?.click()} />
+      </div>
       <input ref={file} type="file" accept="application/json,.json" hidden onChange={restore} />
       <div class="about">
         <Patchy mood="happy" width={90} height={100} />

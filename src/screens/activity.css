@@ -1,11 +1,19 @@
-.spoolsh{display:flex;align-items:baseline;gap:6px;font:700 13px var(--body);color:var(--ink-3)}
-.spoolsh b{font:600 24px var(--head);color:var(--ink)}
-.spools{display:block;margin-top:10px}
-.thread{position:relative;padding-left:40px}
-.threadline{position:absolute;left:5px;top:8px;width:20px;height:calc(100% - 8px)}
-.tlday{position:relative;margin-bottom:10px}
-.knot{position:absolute;left:-42px;top:-4px;width:30px;height:30px}
-.tlh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
-.tlh h3{font:600 16px var(--head)}
-.tlh span{font:600 14px var(--head);color:var(--ink-2)}
-.tagf{font:700 11px var(--body);color:#6B4FE0;background:#F1EDFF;border-radius:8px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+.sum{padding:14px 16px 12px;margin-bottom:12px}
+.sumtop{display:flex;justify-content:space-between;align-items:flex-end}
+.sumtop span{display:block;font:700 13px var(--body);color:var(--ink-3)}
+.sumtop b{font:700 28px var(--head)}
+.sumtop .r{text-align:right}.sumtop .r b{font-size:18px;color:var(--ink-2)}
+.bar{height:18px;border-radius:9px;background:#EEF1F6;margin:10px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--blue);box-shadow:inset 0 -4px 0 rgba(0,0,0,.12),inset 0 5px 0 -1px rgba(255,255,255,.35);transition:width .6s cubic-bezier(.3,1.2,.5,1)}
+.bar.over i{background:var(--coral)}
+.sumdays{display:flex;justify-content:space-between;font:800 11px var(--body);color:var(--ink-3)}
+.sumdays .bad{color:var(--coral-d)}.sumdays .now{color:var(--blue)}.sumdays .fut,.sumdays .out{color:#C9D2E0}
+.days{padding-bottom:6px}
+.tlday{margin-bottom:12px}
+.tlh{display:flex;align-items:center;gap:8px;margin:4px 2px 6px}
+.tlh .knot{width:26px;height:26px;flex:none}
+.tlh h3{font:700 16px var(--head)}
+.tlh .net{margin-left:auto;font:600 15px var(--head);color:var(--ink-2)}
+.days .card{padding:0 14px}
+.days .lrow{padding:10px 0}
+.tagf{font:700 11px var(--body);color:#6B4FE0;background:#F1EDFF;border:2px solid #DCD3FF;border-radius:8px;padding:1px 6px;margin-left:6px;vertical-align:2px}

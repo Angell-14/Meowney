@@ -94,3 +94,23 @@ test('no "spent less" cheer on the first day', async () => {
   const { store } = await makeStore(new Date(2026, 11, 17, 20), d);
   expect(store.summary.value!.changeFromYesterday).toBe(0);
 });
+
+test('summary reports how yesterday went (for the celebration)', () => {
+  const d = data('2026-12-17', [flex('2026-12-16', 300)]);
+  const s = summarize(d, '2026-12-17')!;
+  expect(s.yesterday).toMatchObject({ date: '2026-12-16', spent: 30000, good: true, logged: true });
+  expect(s.yesterday!.allowance).toBeGreaterThan(30000);
+  const over = summarize(data('2026-12-17', [flex('2026-12-16', 9000)]), '2026-12-17')!;
+  expect(over.yesterday!.good).toBe(false);
+  const quiet = summarize(data('2026-12-17'), '2026-12-17')!;
+  expect(quiet.yesterday!.logged).toBe(false);
+  const first = data('2026-12-17'); first.settings.firstUseDate = '2026-12-17';
+  expect(summarize(first, '2026-12-17')!.yesterday).toBeNull();
+});
+
+test('a bill added automatically does not count as you logging the day', () => {
+  // the fixture has the Internet bill generated on the 3rd
+  const s = summarize(data('2026-12-04'), '2026-12-04')!;
+  expect(s.yesterday!.date).toBe('2026-12-03');
+  expect(s.yesterday!.logged).toBe(false);
+});

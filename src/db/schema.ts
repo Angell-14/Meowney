@@ -54,6 +54,8 @@ export interface Settings {
   onboardingDone: boolean;
   partyShownFor: string | null;
   firstUseDate: DayKey | null;
+  /** The last day a "Purr-fect day!" celebration was shown for. */
+  celebratedFor: DayKey | null;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -63,6 +65,7 @@ export const DEFAULT_SETTINGS: Settings = {
   onboardingDone: false,
   partyShownFor: null,
   firstUseDate: null,
+  celebratedFor: null,
 };
 
 export interface AppData {

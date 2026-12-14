@@ -1,17 +1,17 @@
 .onboarding{padding-top:16px;padding-bottom:30px;display:flex;flex-direction:column;min-height:calc(100dvh - var(--safe-top))}
-.onboarding h1{font:600 26px/1.2 var(--head);margin-top:8px}
+.onboarding h1{font:700 26px/1.2 var(--head);margin-top:12px}
 .ob-sub{font:700 14px var(--body);color:var(--ink-2);margin-top:6px}
-.ob-dots{display:flex;gap:6px;justify-content:center}
-.ob-dots i{width:8px;height:8px;border-radius:4px;background:#E2E8F1}
-.ob-dots i.on{background:var(--blue);width:20px}
+.ob-dots{display:flex;height:16px;border-radius:8px;background:#EEF1F6;overflow:hidden;margin-top:4px}
+.ob-dots i{flex:1;height:100%;transition:background .3s}
+.ob-dots i.on{background:var(--blue);box-shadow:inset 0 -4px 0 rgba(0,0,0,.12),inset 0 5px 0 -1px rgba(255,255,255,.35)}
 .ob-hello{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-top:20px}
-.ob-privacy{display:flex;gap:8px;align-items:center;font:700 13px var(--body);color:var(--green);background:#E9F8F0;border-radius:16px;padding:8px 12px}
+.ob-privacy{display:flex;gap:8px;align-items:center;font:700 13px var(--body);color:var(--green);background:#E9F8F0;border:2px solid #BFE9D2;border-radius:16px;padding:8px 12px}
 .ob-date{margin:6px 0;flex:none}
 .ob-date input{text-align:right}
 .ob-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .ob-chips .chip-toggle{display:flex;align-items:center;gap:6px;height:40px}
 .ob-bill{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
-.ob-in{border:0;background:#F5F7FB;border-radius:12px;height:40px;padding:0 10px;font:700 16px var(--body);color:var(--ink);min-width:0}
+.ob-in{border:2px solid var(--edge);background:#fff;border-radius:12px;height:42px;outline:none;padding:0 10px;font:700 16px var(--body);color:var(--ink);min-width:0}
 .ob-in.name{flex:1}
 .ob-in.amt{width:84px}
 .ob-in.day{width:44px;text-align:center}
@@ -27,3 +27,5 @@
 .ob-note{font:700 13px var(--body);color:var(--ink-3);margin-top:12px}
 .ob-first{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:10px;font:700 15px var(--body);color:var(--ink-2)}
 .ob-first b{font:600 44px/1.1 var(--head);color:var(--ink)}
+.ob-in:focus{border-color:var(--blue-l)}
+.ob-bill,.ob-bud{border-bottom-width:2px}

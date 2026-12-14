@@ -3,12 +3,11 @@ import { useStore } from '../app/store';
 import { openEntrySheet } from '../sheets/open';
 import { Icon } from '../art/Icon';
 import { Yarn } from '../art/Yarn';
-import { Spools } from '../art/Spools';
 import { Patchy } from '../art/Patchy';
 import { YARN, type Wool } from '../art/colors';
 import { statusForDays } from '../budget/engine';
 import { formatINR } from '../money';
-import { formatDayLong, todayKey, addDays } from '../dates';
+import { formatDayLong, todayKey, addDays, weekdayShort } from '../dates';
 import type { Category, Entry } from '../db/schema';
 import './activity.css';
 
@@ -57,39 +56,50 @@ export function Activity() {
       <div class="pad">
         <div class="title"><h1>Activity</h1><div class="chipb"><Icon name="ui-cal" size={16} />This week</div></div>
         {s && (
-          <>
-            <div class="spoolsh"><span>Spent this week</span><b class="n">{formatINR(s.week.spent, { wholeNoDecimals: true })}</b><span>of {formatINR(s.week.budget, { rupees: true })}</span></div>
-            <Spools days={s.week.days} />
-          </>
+          <div class="card sum">
+            <div class="sumtop">
+              <div><span>Spent this week</span><b class="n">{formatINR(s.week.spent, { wholeNoDecimals: true })}</b></div>
+              <div class="r"><span>of</span><b class="n">{formatINR(s.week.budget, { rupees: true })}</b></div>
+            </div>
+            <div class={`bar${s.week.spent > s.week.budget ? ' over' : ''}`} role="progressbar" aria-label="Spent this week" aria-valuemin={0} aria-valuemax={100}
+              aria-valuenow={s.week.budget > 0 ? Math.min(100, Math.round((s.week.spent / s.week.budget) * 100)) : 0}>
+              <i style={{ width: `${s.week.budget > 0 ? Math.min(100, (s.week.spent / s.week.budget) * 100) : 0}%` }} />
+            </div>
+            <div class="sumdays">{s.week.days.map((d) => <span key={d.date} class={d.state}>{weekdayShort(d.date)}</span>)}</div>
+          </div>
         )}
-        <label class="search" style={{ marginTop: '8px' }}><Icon name="ui-search" /><input type="search" role="searchbox" placeholder="Search shops, notes…" value={q} onInput={(e) => setQ((e.target as HTMLInputElement).value)} /></label>
+        <label class="search"><Icon name="ui-search" /><input type="search" role="searchbox" placeholder="Search shops, notes…" value={q} onInput={(e) => setQ((e.target as HTMLInputElement).value)} /></label>
         <div class="filters">
           {FILTERS.map(([k, label]) => <button key={k} class={filter === k ? 'on' : ''} aria-pressed={filter === k} onClick={() => setFilter(k)}>{label}</button>)}
         </div>
         {days.length === 0 ? (
           <div class="empty"><Patchy mood="happy" width={120} height={134} /><p>{needle || filter !== 'all' ? 'Nothing matches that.' : 'Nothing here yet. Tap + to add your first expense.'}</p></div>
         ) : (
-          <div class="thread">
-            <svg class="threadline" viewBox="0 0 20 600" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0 C 2 40, 18 80, 10 120 S 2 200, 10 240 S 18 320, 10 360 S 2 440, 10 480 S 18 560, 10 600" fill="none" stroke="#8DB4FF" stroke-width="2.4" stroke-linecap="round" /></svg>
+          <div class="days">
             {days.map((d) => {
               const list = byDay.get(d)!;
               const net = list.reduce((t, e) => t + (e.type === 'income' ? e.amount : -e.amount), 0);
               const st = states.get(d);
               return (
                 <section key={d} class="tlday">
-                  <svg class="knot" viewBox="0 0 30 30" aria-hidden="true"><Yarn cx={15} cy={15} r={11} color={st === 'bad' ? 'coral' : 'blue'} loose={false} /></svg>
-                  <div class="tlh"><h3>{dayTitle(d)}</h3><span class="n">{formatINR(net, { wholeNoDecimals: true, sign: net > 0 })}</span></div>
+                  <div class="tlh">
+                    <svg class="knot" viewBox="0 0 30 30" aria-hidden="true"><Yarn cx={15} cy={15} r={12} color={st === 'bad' ? 'coral' : 'blue'} loose={false} /></svg>
+                    <h3>{dayTitle(d)}</h3>{st === 'bad' && <span class="pill small bad">over</span>}
+                    <span class="n net">{formatINR(net, { wholeNoDecimals: true, sign: net > 0 })}</span>
+                  </div>
+                  <div class="card">
                   {list.map((e) => {
                     const look = catLook(e, categories);
                     const amount = e.type === 'income' ? formatINR(e.amount, { wholeNoDecimals: true, sign: true }) : formatINR(-e.amount, { wholeNoDecimals: true });
                     return (
-                      <button key={e.id} class="lrow" onClick={() => openEntrySheet({ entry: e })} aria-label={`${e.note || look.name}, ${look.name}, ${amount}`}>
-                        <div class="lic" style={{ background: YARN[look.color].pastel }}><Icon name={look.icon} /></div>
+                      <button key={e.id} class="lrow plain" onClick={() => openEntrySheet({ entry: e })} aria-label={`${e.note || look.name}, ${look.name}, ${amount}`}>
+                        <div class="lic" style={{ background: YARN[look.color].pastel, borderColor: YARN[look.color].l }}><Icon name={look.icon} /></div>
                         <div><div class="lt">{e.note || look.name}{e.isFixed && <span class="tagf">Bill</span>}</div><div class="ls">{look.name}{timeOf(e)}</div></div>
                         <div class={`la n${e.type === 'income' ? ' inc' : ''}`}>{amount}</div>
                       </button>
                     );
                   })}
+                  </div>
                 </section>
               );
             })}

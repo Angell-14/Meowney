@@ -45,9 +45,9 @@ export function Budgets() {
     <div class="pad budgets">
       <div class="title"><h1>Budgets</h1></div>
       <p class="hint">Give each category a monthly budget. Patchy shows this week's share in the basket on Home.</p>
-      {visible.map((c, i) => row(c, i, visible))}
+      <div class="card list">{visible.map((c, i) => row(c, i, visible))}</div>
       <button class="btn ghost" style={{ marginTop: '14px' }} onClick={() => openCategorySheet()}>+ Add category</button>
-      {hidden.length > 0 && <><div class="sec8"><h2>Hidden</h2></div>{hidden.map((c, i) => row(c, i, hidden))}</>}
+      {hidden.length > 0 && <><div class="sec8"><h2>Hidden</h2></div><div class="card list">{hidden.map((c, i) => row(c, i, hidden))}</div></>}
     </div>
   );
 }

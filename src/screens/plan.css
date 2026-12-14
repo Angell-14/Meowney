@@ -1,11 +1,12 @@
 .tree,.line{display:block}
-.daypill{display:flex;align-items:center;gap:10px;margin:4px 0 0;padding:10px 14px 10px 8px;border-radius:22px;background:var(--blue-bg);font:700 14px var(--body);color:var(--ink-2)}
+.daypill{display:flex;align-items:center;gap:10px;margin:4px 0 0;padding:10px 14px 10px 8px;border-radius:20px;background:var(--blue-bg);border:2px solid #CFE0FF;border-bottom-width:4px;font:700 14px var(--body);color:var(--ink-2)}
 .daypill .face{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none}
 .daypill b{font:600 16px var(--head);color:var(--blue)}
 .carry{font:700 13px var(--body);color:var(--ink-2);margin:0 2px 8px}
 .savings-link{display:block;margin:4px auto 0;font-size:13px}
 .iconrow{display:flex;gap:6px;overflow-x:auto;margin:10px -20px 0;padding:2px 20px;scrollbar-width:none}
-.iconpick{flex:none;width:44px;height:44px;border-radius:14px;background:#F5F7FB;display:grid;place-items:center}
+.iconpick{flex:none;width:44px;height:44px;border-radius:14px;border:2px solid var(--edge);border-bottom-width:4px;background:#fff;display:grid;place-items:center}
 .iconpick svg{width:26px;height:26px}
-.iconpick.on{background:var(--blue-bg);box-shadow:inset 0 0 0 2px var(--blue)}
+.iconpick.on{background:var(--blue-bg);border-color:var(--blue-l)}
 .small{font:700 13px var(--body);color:var(--ink-3)}
+.plan .card.list{padding:2px 14px}

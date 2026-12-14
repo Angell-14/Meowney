@@ -61,7 +61,8 @@ export function parseBackup(text: string): ParseResult {
       || (st.lastBackupAt !== undefined && st.lastBackupAt !== null && typeof st.lastBackupAt !== 'number')
       || (st.onboardingDone !== undefined && !isBool(st.onboardingDone))
       || (st.firstUseDate !== undefined && st.firstUseDate !== null && !isDay(st.firstUseDate))
-      || (st.partyShownFor !== undefined && st.partyShownFor !== null && !isStr(st.partyShownFor));
+      || (st.partyShownFor !== undefined && st.partyShownFor !== null && !isStr(st.partyShownFor))
+      || (st.celebratedFor !== undefined && st.celebratedFor !== null && !isDay(st.celebratedFor));
     if (badSettings) return { ok: false, reason: 'The backup looks damaged: settings are invalid.' };
   }
   return {

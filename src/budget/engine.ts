@@ -25,6 +25,8 @@ export interface Summary {
   changeFromYesterday: Paise; daysToPayday: number; periodSpent: Paise; periodLeft: Paise;
   week: { start: DayKey; budget: Paise; spent: Paise; left: Paise; days: DayStatus[] };
   categories: CategoryStatus[]; streak: number; mood: Mood;
+  /** Yesterday, if it counts (inside a pay period and on or after the first day of use). */
+  yesterday: { date: DayKey; spent: Paise; allowance: Paise; good: boolean; logged: boolean } | null;
 }
 
 export function derivePeriods(entries: Entry[]): Period[] {
@@ -206,6 +208,14 @@ export function summarize(input: EngineInput, today: DayKey): Summary | null {
     mood = r < 0.85 ? 'happy' : r <= 1 ? 'worried' : 'sad';
   }
 
+  let yday: Summary['yesterday'] = null;
+  const yi = c.indexFor(yesterday);
+  if (yi >= 0 && yesterday >= firstUse) {
+    const smy = yi === i ? sm : c.spendingMoney(yi, c.periods[yi].closedOn ?? yesterday);
+    const al = c.allowanceOn(yi, yesterday, smy), spent = c.flex(yesterday);
+    yday = { date: yesterday, spent, allowance: al, good: spent <= al, logged: input.entries.some((e) => e.date === yesterday && !e.recurringId) };
+  }
+
   const periodSpent = c.flexSum(p.start, today);
   return {
     period: p, spendingMoney: sm, fixedReserved: c.fixedReserved(i, today), carriedIn: c.carriedIn(i),
@@ -215,7 +225,7 @@ export function summarize(input: EngineInput, today: DayKey): Summary | null {
     daysToPayday: Math.max(0, diffDays(today, p.plannedEnd)),
     periodSpent, periodLeft: sm - periodSpent,
     week: { start: mon, budget: weekBudget, spent: weekSpent, left: weekBudget - weekSpent, days },
-    categories, streak, mood,
+    categories, streak, mood, yesterday: yday,
   };
 }
 

@@ -1,6 +1,6 @@
 import { render } from '@testing-library/preact';
 import { ballRadius } from '../../src/art/Yarn';
-import { Scarf } from '../../src/art/Scarf';
+import { KnotPath } from '../../src/art/KnotPath';
 import { Basket } from '../../src/art/Basket';
 import { Spools } from '../../src/art/Spools';
 import { Tree } from '../../src/art/Tree';
@@ -31,12 +31,19 @@ test('Review Focus 2: a negative share never gives a smaller-than-minimum (or ne
   expect(ballRadius(NaN, 16, 42)).toBe(16);
 });
 
-test('Scarf: 7 labelled stripes, the over day marked, readable label', () => {
-  const { container } = render(<Scarf days={WEEK} />);
+test('KnotPath: the week as 7 knots on a path, the over day marked, today flagged', () => {
+  const { container } = render(<KnotPath days={WEEK} />);
   const text = container.textContent!;
-  for (const d of ['Mon', 'Tue', 'Wed', 'Today', 'Fri', 'Sat', 'Sun']) expect(text).toContain(d);
+  for (const d of ['Mon', 'Tue', 'Wed', 'Thu', 'Today', 'Fri', 'Sat', 'Sun']) expect(text).toContain(d);
+  expect(container.querySelectorAll('[data-state]').length).toBe(7);
   expect(container.querySelectorAll('[data-state="bad"]').length).toBe(1);
   expect(container.querySelector('svg')!.getAttribute('aria-label')).toMatch(/Wednesday over budget/);
+});
+
+test('KnotPath: days before you started are shown plain, not as wins', () => {
+  const { container } = render(<KnotPath days={WEEK} firstUse="2026-12-16" />);
+  expect(container.querySelectorAll('[data-state="pre"]').length).toBe(2);
+  expect(container.querySelector('svg')!.getAttribute('aria-label')).toMatch(/Monday before you started/);
 });
 
 test('Basket: up to four budgeted categories as balls with their amount left', () => {

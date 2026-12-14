@@ -214,6 +214,22 @@ categories first, then unbudgeted ones as whole balls tagged "+ set budget" that
 category editor. Step 5 is the tip for adding the app to the home screen, shown only when
 the app is opened in a normal Safari tab.
 
+## 8b. "Yarn, alive" (v16, built)
+
+Duolingo-inspired layer on the yarn direction; mockups in `design/mockups-v16.html`.
+- **Tactile pieces:** buttons, keys, chips, tiles, pills and cards have a 2px edge and a solid
+  4–5px bottom edge, and sink when pressed. Primary buttons are uppercase. The dock is a solid
+  white bar with the active tab as a highlighted tile and a rounded-square + button.
+- **Home:** a stats row (streak, days to payday, left this week), greeting with date, the hero
+  (Patchy's bubble top-left, the price tag top-right above the ball, never overlapping), "This
+  week" as a path of yarn knots (✓ good, ! over, glowing today, grey future, plain before first
+  use), then the basket. Section headings get 28px above them.
+- **Motion:** Patchy breathes, hops when you log something for today; the ball shrinks smoothly.
+- **Celebration:** the first time the app opens after a day under budget on which you logged
+  something yourself, a full-screen "Purr-fect day!" (or 3/7/14/30-day streak headline) with
+  Saved / Streak / Today tiles. Shown once per day (`settings.celebratedFor`).
+- **Activity:** summary card with a thick progress bar, each day's entries in a card.
+
 ## 9. Visual design — **Yarn** direction (chosen) · Home v14
 
 The owner compared v12 (jar shelf) with v13 (yarn) and chose **yarn**, because it

@@ -1,4 +1,45 @@
-.hero-wrap{position:relative}
-.hero{display:block}
-.say{position:absolute;left:22px;top:22px;max-width:62%}
-.scarf,.basket{display:block}
+.home{padding-bottom:8px}
+.stats{display:flex;gap:16px;align-items:center;padding-top:10px}
+.stats .st{display:flex;align-items:center;gap:5px;font:700 12px/1.05 var(--body);color:var(--ink-3)}
+.stats .st svg{width:24px;height:24px;flex:none}
+.stats .st b{font:700 19px var(--head);color:var(--blue)}
+.stats .st b.flame{color:var(--flame)}
+.stats .st b.zero{color:var(--ink-3)}
+.stats .st b.over{color:var(--coral-d)}
+.stats .st span{max-width:60px}
+.stats .st span.late{max-width:96px;color:var(--amber)}
+.greet{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.greet .t2{font:700 22px var(--head)}
+.greet .t1{font:700 13px var(--body);color:var(--ink-3)}
+.hero-wrap{position:relative;margin-top:2px}
+.hero{display:block;overflow:visible}
+.bubble.talk{position:absolute;left:20px;top:4px;max-width:196px;z-index:2}
+.bubble.talk::after{content:'';position:absolute;left:38px;bottom:-11px;width:14px;height:14px;background:#fff;border-right:2px solid var(--edge);border-bottom:4px solid var(--edge);transform:rotate(45deg);border-radius:0 0 4px 0}
+/* Patchy breathes; hops when you log something. The ball shrinks smoothly as you spend. */
+.patchy{transform-origin:124px 252px;animation:breathe 3.6s ease-in-out infinite}
+.patchy.hop{animation:hop .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes breathe{50%{transform:scale(1.012,.988)}}
+@keyframes hop{0%{transform:none}30%{transform:translateY(-16px) scale(.98,1.03)}55%{transform:translateY(0) scale(1.04,.95)}75%{transform:translateY(-4px)}100%{transform:none}}
+.ball{transition:transform .7s cubic-bezier(.3,1.35,.5,1)}
+.thread{transition:stroke-dasharray .7s ease}
+.knots{display:block;margin:2px 0 4px}
+.knot-glow{transform-box:fill-box;transform-origin:center;animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{opacity:.08;transform:scale(1.12)}}
+.basket{display:block}
+.sec8 .pill{font-size:13px}
+
+/* celebration */
+.celebrate{position:fixed;inset:0;z-index:70;background:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(40px + var(--safe-top)) 20px calc(24px + var(--safe-bottom));animation:fadein .25s ease-out;overflow:hidden}
+.celebrate h1{font:700 32px var(--head);color:#22A861;margin-top:6px}
+.celebrate p{font:700 16px var(--body);color:var(--ink-2);margin-top:6px;max-width:300px}
+.cel-cat{animation:hop 1.1s cubic-bezier(.3,1.6,.5,1) .2s 2}
+.ctiles{display:flex;gap:10px;margin-top:26px;width:100%;max-width:400px}
+.ctile{flex:1;border:2px solid;border-radius:16px;overflow:hidden}
+.ctile .ch{font:800 11px var(--body);letter-spacing:.08em;color:#fff;padding:5px 0}
+.ctile .cv{background:#fff;display:flex;align-items:center;justify-content:center;gap:5px;padding:12px 4px;border-radius:13px 13px 0 0}
+.ctile svg{width:20px;height:20px;flex:none}
+.ctile b{font:700 16px var(--head);white-space:nowrap}
+.celebrate .btn{margin-top:auto;max-width:400px}
+.confetti{position:absolute;inset:0;pointer-events:none}
+.confetti i{position:absolute;top:-20px;width:9px;height:15px;border-radius:3px;animation:fall 3s linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}

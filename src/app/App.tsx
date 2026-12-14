@@ -25,7 +25,6 @@ export function App() {
       <main key={r} class="screen"><Screen /></main>
       {showDock && (
         <>
-          <div class="dock-fade" />
           <div class="dock">
             <nav class="tabs" aria-label="Main">
               {TABS.map((t) => (

@@ -44,18 +44,18 @@ export function Plan() {
         <div class="daypill"><span class="face"><svg width="36" height="30" aria-hidden="true"><use href="#cat-face" /></svg></span><span>That's about <b class="n">{inr(perDay)}</b> a day, or <b class="n">{inr(perDay * 7)}</b> a week</span></div>
         {budgetSum > s.spendingMoney && <div class="banner"><Icon name="ui-cal" size={18} />Your category budgets add up to more than your spending money.</div>}
         <button class="textbtn savings-link" onClick={() => openAmountSheet({ title: 'Savings each month', initial: settings.savingsPerPeriod, onSave: (v) => { void store.saveSettings({ savingsPerPeriod: v }); } })}>Change savings ({inr(settings.savingsPerPeriod)} a month)</button>
-        <div class="sec8"><h2>Bills on the line</h2><button class="link" onClick={() => openRecurringSheet()}>+ Add</button></div>
+        <div class="sec8"><h2>Bills on the line</h2><button class="pill" onClick={() => openRecurringSheet()}>+ Add</button></div>
       </div>
       <Clothesline bills={bills} />
       <div class="pad">
         {active.length === 0 && <p class="empty">No bills yet. Add rent, phone, subscriptions…</p>}
-        {active.map((r) => (
+        {active.length > 0 && <div class="card list">{active.map((r) => (
           <button key={r.id} class="lrow plain" onClick={() => openRecurringSheet(r)}>
             <div class="lic" style={{ background: r.type === 'income' ? '#E9F8F0' : '#F3EFFF' }}><Icon name={r.type === 'income' ? 'salary' : r.icon ?? 'more'} /></div>
             <div><div class="lt">{r.note}</div><div class="ls">{ordinal(r.dayOfMonth)} of every month{r.type === 'income' ? ' · income' : ''}</div></div>
             <div class={`la n${r.type === 'income' ? ' inc' : ''}`}>{formatINR(r.amount, { wholeNoDecimals: true })}</div>
           </button>
-        ))}
+        ))}</div>}
         {hist.length > 0 && <div class="sec8"><h2>Last 6 months</h2><span class="secs">everyday spending</span></div>}
       </div>
       {hist.length > 0 && <div class="pad"><Spools days={histDays} labels={hist.map((h) => monthShort(h.start))} /></div>}

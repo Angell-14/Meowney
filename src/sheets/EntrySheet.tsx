@@ -14,14 +14,13 @@ import { formatDayShort } from '../dates';
 
 const fromPaise = (p: number) => (p % 100 === 0 ? String(p / 100) : (p / 100).toFixed(2));
 
-function BallButton({ cat, on, onPick }: { cat: Category; on: boolean; onPick: () => void }) {
+function Tile({ cat, on, onPick }: { cat: Category; on: boolean; onPick: () => void }) {
   return (
-    <button type="button" role="radio" aria-checked={on} aria-label={cat.name} class={`bb${on ? ' on' : ''}`} onClick={onPick}>
-      <svg viewBox="0 0 60 62" width="56" height="58" aria-hidden="true">
-        <Yarn cx={30} cy={30} r={24} color={cat.color} loose={false} />
-        <circle cx="30" cy="30" r="13.5" fill="#fff" />
-        <use href={`#ic-${cat.icon}`} x="20" y="20" width="20" height="20" />
-        {on && <><circle cx="30" cy="30" r="29" fill="none" stroke="#3B7BFF" stroke-width="2.5" /><circle cx="51" cy="10" r="8" fill="#3B7BFF" stroke="#fff" stroke-width="2" /><path d="m47.5 10 2.4 2.4 4.4-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></>}
+    <button type="button" role="radio" aria-checked={on} aria-label={cat.name} class={`tile${on ? ' on' : ''}`} onClick={onPick}>
+      <svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true">
+        <Yarn cx={22} cy={22} r={17} color={cat.color} loose={false} />
+        <circle cx="22" cy="22" r="10" fill="#fff" />
+        <use href={`#ic-${cat.icon}`} x="14.5" y="14.5" width="15" height="15" />
       </svg>
       <span>{cat.name}</span>
     </button>
@@ -87,15 +86,15 @@ export function EntrySheet({ opts }: { opts: EntrySheetOpts }) {
         </div>
         <div style={{ width: 38 }} />
       </div>
-      <div class="amtWrap" style={{ margin: '8px 0 4px' }}>
+      <div class="amtWrap" style={{ margin: '6px 0 0' }}>
         <div class="amt n" data-testid="amount" aria-live="polite"><span class="cur">₹</span>{keypadDisplay(amt)}<span class="caret" aria-hidden="true" /></div>
       </div>
       {type === 'expense' ? (
-        <div class="bbs" role="radiogroup" aria-label="Category">
-          {cats.slice(0, 9).map((c) => <BallButton key={c.id} cat={c} on={c.id === catId} onPick={() => setCatId(c.id)} />)}
-          <button type="button" class="bb" onClick={() => { closeSheet(); go('budgets'); }}>
-            <svg viewBox="0 0 60 62" width="56" height="58" aria-hidden="true"><circle cx="30" cy="30" r="24" fill={YARN.grey.pastel} /><use href="#ic-more" x="18" y="18" width="24" height="24" /></svg>
-            <span>More</span>
+        <div class="tiles" role="radiogroup" aria-label="Category">
+          {cats.map((c) => <Tile key={c.id} cat={c} on={c.id === catId} onPick={() => setCatId(c.id)} />)}
+          <button type="button" class="tile" onClick={() => { closeSheet(); go('budgets'); }}>
+            <svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true"><circle cx="22" cy="22" r="17" fill={YARN.grey.pastel} /><use href="#ic-more" x="12" y="12" width="20" height="20" /></svg>
+            <span>Edit list</span>
           </button>
         </div>
       ) : (
