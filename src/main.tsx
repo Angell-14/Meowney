@@ -3,6 +3,22 @@ import sprite from './art/sprite.svg?raw';
 import './styles/tokens.css';
 import './styles/app.css';
 import { App } from './app/App';
+import { createStore, StoreProvider } from './app/store';
+import { openDb, seedDefaults, runCatchUp } from './db/db';
+import { go } from './app/router';
+import { todayKey } from './dates';
 
 document.getElementById('sprite')!.innerHTML = sprite;
-render(<App />, document.getElementById('root')!);
+
+async function boot() {
+  const db = await openDb();
+  await seedDefaults(db);
+  const store = createStore(db);
+  await store.load();
+  if (!store.data.value.settings.onboardingDone) go('onboarding');
+  else { await runCatchUp(db, todayKey()); await store.load(); }
+  store.start();
+  void navigator.storage?.persist?.();
+  render(<StoreProvider store={store}><App /></StoreProvider>, document.getElementById('root')!);
+}
+void boot();
